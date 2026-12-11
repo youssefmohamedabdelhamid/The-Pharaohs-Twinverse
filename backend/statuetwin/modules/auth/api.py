@@ -1,6 +1,6 @@
 """Auth & Access Control (X1): authentication, role permissions, separation of duties.
 
-The permission matrix follows Table 3.5 of the corrected graduation document.
+The permission matrix follows the role and checkpoint rules of ADR-010 and the Milestone 2 RBAC design.
 Every check runs on the server; the web client only mirrors it for usability.
 """
 from __future__ import annotations

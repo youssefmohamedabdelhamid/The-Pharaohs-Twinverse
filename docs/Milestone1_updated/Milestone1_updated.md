@@ -31,8 +31,6 @@ This is the Milestone 1 document brought up to date with the decisions taken in 
 | Project | StatueTwin (submitted as *The Pharaohs' Twinverse*) |
 | Team name | The Pharaohs |
 | Milestone | M1: Proposal & architectural requirements (updated version) |
-| Instructor | Dr. Nada Mahmoud Hassan |
-| Teaching assistant | Eng. Mohamed Fareh |
 
 | # | Name | ID |
 |---|---|---|

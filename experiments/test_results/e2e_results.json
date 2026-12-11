@@ -1,15 +1,15 @@
 {
   "base": "http://127.0.0.1:8000",
-  "started": "2026-12-10T22:30:08Z",
-  "seconds": 113.0,
-  "checks_total": 177,
-  "checks_passed": 177,
+  "started": "2026-12-11T20:01:48Z",
+  "seconds": 119.4,
+  "checks_total": 205,
+  "checks_passed": 205,
   "cases": [
     {
       "case_id": "1",
       "title": "Large Seated Statue of Hatshepsut",
-      "session_id": "1172198a-ae37-4c6f-a431-478433a8addb",
-      "epoch_no": 2,
+      "session_id": "72e906bc-95ab-4252-bbca-127e0044bf69",
+      "epoch_no": 5,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 930,
@@ -24,14 +24,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 1.0,
+      "qc_job_seconds": 0.0,
       "segmentation_job": {
-        "created_at": "2026-12-10T22:30:09.683025+00:00",
-        "started_at": "2026-12-10T22:30:09.695221+00:00",
-        "first_progress_at": "2026-12-10T22:30:09.708212+00:00",
-        "finished_at": "2026-12-10T22:30:13.924719+00:00",
+        "created_at": "2026-12-11T20:01:50.203965+00:00",
+        "started_at": "2026-12-11T20:01:50.213558+00:00",
+        "first_progress_at": "2026-12-11T20:01:50.224332+00:00",
+        "finished_at": "2026-12-11T20:01:54.440932+00:00",
         "attempt": 1,
-        "worker_id": "analysis-a176436c41b2"
+        "worker_id": "analysis-25e7626654ae"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -63,7 +63,7 @@
         "mask_kind": "ai",
         "mask_sha256": "6d003c72c8515e40079d9e0fdf34b6f638f7b289447e3dad962e6e7b34542feb"
       },
-      "report_pdf_bytes": 4845,
+      "report_pdf_bytes": 4857,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -83,15 +83,15 @@
         "inside_changed_pixels": 1681
       },
       "publication": {
-        "package_id": "407af267-a298-4cf6-ac1f-4459f1b32bd7",
+        "package_id": "8ee45a6a-2b9b-4622-a67c-0454a541968d",
         "job": "COMPLETED"
       }
     },
     {
       "case_id": "2",
       "title": "Statue of a Seated Man in a Cloak",
-      "session_id": "82d904ae-41a3-4564-8d38-3d0c32fdef3f",
-      "epoch_no": 2,
+      "session_id": "281423f2-10b2-4e4f-ae6b-75c2cfc44798",
+      "epoch_no": 6,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1067,
@@ -108,12 +108,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-10T22:30:32.052680+00:00",
-        "started_at": "2026-12-10T22:30:32.064026+00:00",
-        "first_progress_at": "2026-12-10T22:30:32.074800+00:00",
-        "finished_at": "2026-12-10T22:30:36.278160+00:00",
+        "created_at": "2026-12-11T20:02:15.570066+00:00",
+        "started_at": "2026-12-11T20:02:15.577951+00:00",
+        "first_progress_at": "2026-12-11T20:02:15.585847+00:00",
+        "finished_at": "2026-12-11T20:02:19.755726+00:00",
         "attempt": 1,
-        "worker_id": "analysis-a176436c41b2"
+        "worker_id": "analysis-5bfe6eeafc80"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -145,7 +145,7 @@
         "mask_kind": "edited",
         "mask_sha256": "28b0b3091933ee1d58142d83b01e30937d7d040df45c1712a8bea6c7a283dca9"
       },
-      "report_pdf_bytes": 4877,
+      "report_pdf_bytes": 4888,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -162,18 +162,18 @@
       },
       "restoration": {
         "outside_changed_pixels": 0,
-        "inside_changed_pixels": 1761
+        "inside_changed_pixels": 1242
       },
       "publication": {
-        "package_id": "344a72c6-573e-4d6b-a398-3957d2576a8a",
+        "package_id": "f23024c9-f080-4966-a3c0-5dbedc33aef1",
         "job": "COMPLETED"
       }
     },
     {
       "case_id": "3",
       "title": "Seated Statue of King Menkaure",
-      "session_id": "ae0984e2-ef9c-4810-9ae7-368a6fa75a18",
-      "epoch_no": 2,
+      "session_id": "872cb62f-2301-4ed6-b549-515ba2984840",
+      "epoch_no": 5,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1048,
@@ -190,12 +190,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-10T22:30:54.636688+00:00",
-        "started_at": "2026-12-10T22:30:54.645960+00:00",
-        "first_progress_at": "2026-12-10T22:30:54.657783+00:00",
-        "finished_at": "2026-12-10T22:30:58.874830+00:00",
+        "created_at": "2026-12-11T20:02:40.627416+00:00",
+        "started_at": "2026-12-11T20:02:40.634139+00:00",
+        "first_progress_at": "2026-12-11T20:02:40.640333+00:00",
+        "finished_at": "2026-12-11T20:02:44.826355+00:00",
         "attempt": 1,
-        "worker_id": "analysis-f3e111e064e4"
+        "worker_id": "analysis-5bfe6eeafc80"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -227,7 +227,7 @@
         "mask_kind": "edited",
         "mask_sha256": "d7a57071899210a6accc9d32bd3885131e64d1fc610d596dade700a35745ecd5"
       },
-      "report_pdf_bytes": 4832,
+      "report_pdf_bytes": 4845,
       "mapping": {
         "outcome": "Complete (empty layer)",
         "stats": {
@@ -242,20 +242,17 @@
         },
         "job": "COMPLETED"
       },
-      "restoration": {
-        "outside_changed_pixels": 0,
-        "inside_changed_pixels": 606
-      },
+      "restoration": "not applicable (validated empty mask)",
       "publication": {
-        "package_id": "daa8a92d-cb2a-44a9-a8ea-27c6aa971c2e",
+        "package_id": "f4f91f40-f77a-410c-acbf-086562b37331",
         "job": "COMPLETED"
       }
     },
     {
       "case_id": "4",
       "title": "Large Kneeling Statue of Hatshepsut",
-      "session_id": "b6f0afcd-350c-437b-92e3-bda032080764",
-      "epoch_no": 2,
+      "session_id": "b0e50d49-8353-4deb-82c3-679d9195420e",
+      "epoch_no": 5,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 912,
@@ -272,12 +269,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-10T22:31:16.994730+00:00",
-        "started_at": "2026-12-10T22:31:17.005336+00:00",
-        "first_progress_at": "2026-12-10T22:31:17.015873+00:00",
-        "finished_at": "2026-12-10T22:31:21.197177+00:00",
+        "created_at": "2026-12-11T20:03:01.789691+00:00",
+        "started_at": "2026-12-11T20:03:01.798110+00:00",
+        "first_progress_at": "2026-12-11T20:03:01.804316+00:00",
+        "finished_at": "2026-12-11T20:03:05.967427+00:00",
         "attempt": 1,
-        "worker_id": "analysis-f3e111e064e4"
+        "worker_id": "analysis-25e7626654ae"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -309,7 +306,7 @@
         "mask_kind": "ai",
         "mask_sha256": "a881fe95474f64b91f72b724c9ed7d87888e557854c33412972db039bf66a26d"
       },
-      "report_pdf_bytes": 4848,
+      "report_pdf_bytes": 4862,
       "mapping": {
         "outcome": "Partial",
         "stats": {
@@ -329,15 +326,15 @@
         "inside_changed_pixels": 1453
       },
       "publication": {
-        "package_id": "88976aa4-88be-4fe6-a36a-6e7a3ad0bed5",
+        "package_id": "1c16ba9b-a94b-4ea3-9d11-3ee5360e1965",
         "job": "COMPLETED"
       }
     },
     {
       "case_id": "5",
       "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
-      "session_id": "15eb5b13-0ee1-4d87-860a-5ebe47192c3b",
-      "epoch_no": 2,
+      "session_id": "7e754a95-ec88-4309-981b-e04f3c7f5ef5",
+      "epoch_no": 5,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 713,
@@ -352,14 +349,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 0.0,
+      "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-10T22:31:39.337747+00:00",
-        "started_at": "2026-12-10T22:31:39.347178+00:00",
-        "first_progress_at": "2026-12-10T22:31:39.357277+00:00",
-        "finished_at": "2026-12-10T22:31:43.542682+00:00",
+        "created_at": "2026-12-11T20:03:26.743579+00:00",
+        "started_at": "2026-12-11T20:03:26.750736+00:00",
+        "first_progress_at": "2026-12-11T20:03:26.756680+00:00",
+        "finished_at": "2026-12-11T20:03:30.906818+00:00",
         "attempt": 1,
-        "worker_id": "analysis-f3e111e064e4"
+        "worker_id": "analysis-25e7626654ae"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -391,7 +388,7 @@
         "mask_kind": "ai",
         "mask_sha256": "f09b0f9c704f3f9672f93d351a7a64819fd8519dc31c378a7577b88d6d953c1f"
       },
-      "report_pdf_bytes": 4883,
+      "report_pdf_bytes": 4896,
       "mapping": {
         "outcome": "Failed",
         "stats": {
@@ -410,13 +407,13 @@
         "outside_changed_pixels": 0,
         "inside_changed_pixels": 743
       },
-      "publication": "not published (prerequisite missing: crack layer Failed)"
+      "publication": "not published (crack layer Failed; request cancelled)"
     },
     {
       "case_id": "6",
       "title": "Recumbent Lion",
-      "session_id": "e76dac5e-fdd6-47e5-aa47-f1a92d2b05ed",
-      "epoch_no": 2,
+      "session_id": "22621685-7ea2-4620-985e-455eb55571f6",
+      "epoch_no": 4,
       "qc": {
         "verdict": "unusable",
         "width": 520,
@@ -432,7 +429,7 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 1.0,
+      "qc_job_seconds": 0.0,
       "outcome": "rejected at B1 QC (recapture required)"
     }
   ],
@@ -441,9 +438,9 @@
   },
   "audit_chain": {
     "valid": true,
-    "checked": 222,
+    "checked": 723,
     "first_bad_seq": null,
-    "head": "684d50d2a426a3aa656fc5406b741b03a80fb99a1c63d3a891691ce830093152"
+    "head": "98dbea3c00026334e1804a246dff0e4a3280524771d96da60042745a7d254d76"
   },
   "checks": [
     {
@@ -585,6 +582,15 @@
     },
     {
       "case": "1",
+      "check": "publication request waits for missing prerequisites",
+      "passed": true,
+      "detail": [
+        "validated documentation twin",
+        "suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
+      ]
+    },
+    {
+      "case": "1",
       "check": "approved report exports as PDF",
       "passed": true,
       "detail": null
@@ -633,13 +639,45 @@
     },
     {
       "case": "1",
+      "check": "twin-surface re-measurement only after Complete/Partial mapping",
+      "passed": true,
+      "detail": [
+        "not_supported"
+      ]
+    },
+    {
+      "case": "1",
+      "check": "image-plane measurement unchanged next to the twin-surface basis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "approved report version stays frozen and unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "refreshed version needs and receives its own GC approval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
       "check": "restoration candidate changes 0 pixels outside the mask",
       "passed": true,
       "detail": 0
     },
     {
       "case": "1",
-      "check": "restoration source is the raw B2 AI mask",
+      "check": "restoration source is the GF-validated mask",
       "passed": true,
       "detail": null
     },
@@ -661,9 +699,9 @@
     },
     {
       "case": "1",
-      "check": "visitor pack prepared",
+      "check": "pending request filled when prerequisites arrived",
       "passed": true,
-      "detail": "{\"id\":\"cb25e6eb-0916-4aef-9e8a-91e835dd3dda\",\"session_id\":\"1172198a-ae37-4c6f-a431-478433a8addb\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Large Seated Statue of Hatshepsut\",\"ar\":\"تمثا"
+      "detail": "draft"
     },
     {
       "case": "1",
@@ -761,6 +799,16 @@
     },
     {
       "case": "2",
+      "check": "GF cannot accept a superseded mask version",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "superseded",
+        "title": "Mask v1 is superseded by v2"
+      }
+    },
+    {
+      "case": "2",
       "check": "GF froze the validated version",
       "passed": true,
       "detail": null
@@ -836,6 +884,15 @@
     },
     {
       "case": "2",
+      "check": "publication request waits for missing prerequisites",
+      "passed": true,
+      "detail": [
+        "validated documentation twin",
+        "suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
+      ]
+    },
+    {
+      "case": "2",
       "check": "approved report exports as PDF",
       "passed": true,
       "detail": null
@@ -884,13 +941,45 @@
     },
     {
       "case": "2",
+      "check": "twin-surface re-measurement only after Complete/Partial mapping",
+      "passed": true,
+      "detail": [
+        "not_supported"
+      ]
+    },
+    {
+      "case": "2",
+      "check": "image-plane measurement unchanged next to the twin-surface basis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "approved report version stays frozen and unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "refreshed version needs and receives its own GC approval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
       "check": "restoration candidate changes 0 pixels outside the mask",
       "passed": true,
       "detail": 0
     },
     {
       "case": "2",
-      "check": "restoration source is the raw B2 AI mask",
+      "check": "restoration source is the GF-validated mask",
       "passed": true,
       "detail": null
     },
@@ -912,9 +1001,9 @@
     },
     {
       "case": "2",
-      "check": "visitor pack prepared",
+      "check": "pending request filled when prerequisites arrived",
       "passed": true,
-      "detail": "{\"id\":\"dac664b4-d9c9-4521-966d-84fe691c2cf6\",\"session_id\":\"82d904ae-41a3-4564-8d38-3d0c32fdef3f\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Statue of a Seated Man in a Cloak\",\"ar\":\"تمثا"
+      "detail": "draft"
     },
     {
       "case": "2",
@@ -1012,6 +1101,16 @@
     },
     {
       "case": "3",
+      "check": "GF cannot accept a superseded mask version",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "superseded",
+        "title": "Mask v1 is superseded by v2"
+      }
+    },
+    {
+      "case": "3",
       "check": "GF froze the validated version",
       "passed": true,
       "detail": null
@@ -1084,6 +1183,15 @@
       "check": "GC approved by an independent Lead Conservator",
       "passed": true,
       "detail": null
+    },
+    {
+      "case": "3",
+      "check": "publication request waits for missing prerequisites",
+      "passed": true,
+      "detail": [
+        "validated documentation twin",
+        "suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
+      ]
     },
     {
       "case": "3",
@@ -1135,37 +1243,51 @@
     },
     {
       "case": "3",
-      "check": "restoration candidate changes 0 pixels outside the mask",
+      "check": "twin-surface re-measurement only after Complete/Partial mapping",
       "passed": true,
-      "detail": 0
+      "detail": [
+        "measured"
+      ]
     },
     {
       "case": "3",
-      "check": "restoration source is the raw B2 AI mask",
+      "check": "image-plane measurement unchanged next to the twin-surface basis",
       "passed": true,
       "detail": null
     },
     {
       "case": "3",
-      "check": "Conservator cannot decide GR (role)",
+      "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "approved report version stays frozen and unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "refreshed version needs and receives its own GC approval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "restoration refused for a validated empty mask",
       "passed": true,
       "detail": {
-        "status": 403,
-        "code": "forbidden_role",
-        "title": "Role lacks permission restoration.review"
+        "status": 409,
+        "code": "empty_mask",
+        "title": "The GF-validated mask is empty, so there is no damage region to restore"
       }
     },
     {
       "case": "3",
-      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "check": "pending request filled when prerequisites arrived",
       "passed": true,
-      "detail": null
-    },
-    {
-      "case": "3",
-      "check": "visitor pack prepared",
-      "passed": true,
-      "detail": "{\"id\":\"377d46f0-db6d-42b6-895f-733f5b5307f8\",\"session_id\":\"ae0984e2-ef9c-4810-9ae7-368a6fa75a18\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Seated Statue of King Menkaure\",\"ar\":\"تمثال ج"
+      "detail": "draft"
     },
     {
       "case": "3",
@@ -1319,6 +1441,15 @@
       "check": "GC approved by an independent Lead Conservator",
       "passed": true,
       "detail": null
+    },
+    {
+      "case": "4",
+      "check": "publication request waits for missing prerequisites",
+      "passed": true,
+      "detail": [
+        "validated documentation twin",
+        "suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
+      ]
     },
     {
       "case": "4",
@@ -1370,13 +1501,45 @@
     },
     {
       "case": "4",
+      "check": "twin-surface re-measurement only after Complete/Partial mapping",
+      "passed": true,
+      "detail": [
+        "not_supported"
+      ]
+    },
+    {
+      "case": "4",
+      "check": "image-plane measurement unchanged next to the twin-surface basis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "approved report version stays frozen and unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "refreshed version needs and receives its own GC approval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
       "check": "restoration candidate changes 0 pixels outside the mask",
       "passed": true,
       "detail": 0
     },
     {
       "case": "4",
-      "check": "restoration source is the raw B2 AI mask",
+      "check": "restoration source is the GF-validated mask",
       "passed": true,
       "detail": null
     },
@@ -1398,9 +1561,9 @@
     },
     {
       "case": "4",
-      "check": "visitor pack prepared",
+      "check": "pending request filled when prerequisites arrived",
       "passed": true,
-      "detail": "{\"id\":\"7d2b7bad-929b-41c5-949e-995e08ba53da\",\"session_id\":\"b6f0afcd-350c-437b-92e3-bda032080764\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Large Kneeling Statue of Hatshepsut\",\"ar\":\"تم"
+      "detail": "draft"
     },
     {
       "case": "4",
@@ -1557,6 +1720,15 @@
     },
     {
       "case": "5",
+      "check": "publication request waits for missing prerequisites",
+      "passed": true,
+      "detail": [
+        "validated documentation twin",
+        "suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
+      ]
+    },
+    {
+      "case": "5",
       "check": "approved report exports as PDF",
       "passed": true,
       "detail": null
@@ -1605,13 +1777,35 @@
     },
     {
       "case": "5",
+      "check": "twin-surface re-measurement only after Complete/Partial mapping",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "5",
+      "check": "image-plane measurement unchanged next to the twin-surface basis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "failed mapping adds no new report evidence",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "no_new_evidence",
+        "title": "The evidence has not changed since the latest version"
+      }
+    },
+    {
+      "case": "5",
       "check": "restoration candidate changes 0 pixels outside the mask",
       "passed": true,
       "detail": 0
     },
     {
       "case": "5",
-      "check": "restoration source is the raw B2 AI mask",
+      "check": "restoration source is the GF-validated mask",
       "passed": true,
       "detail": null
     },
@@ -1633,13 +1827,15 @@
     },
     {
       "case": "5",
-      "check": "visitor pack refused without a suitable crack layer",
+      "check": "request still pending: crack layer Failed",
       "passed": true,
-      "detail": {
-        "status": 409,
-        "code": "publication_prerequisites",
-        "title": "Visitor pack prerequisites are not met"
-      }
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "pending publication request cancelled",
+      "passed": true,
+      "detail": null
     },
     {
       "case": "6",
@@ -1707,9 +1903,9 @@
       "passed": true,
       "detail": {
         "valid": true,
-        "checked": 222,
+        "checked": 723,
         "first_bad_seq": null,
-        "head": "684d50d2a426a3aa656fc5406b741b03a80fb99a1c63d3a891691ce830093152"
+        "head": "98dbea3c00026334e1804a246dff0e4a3280524771d96da60042745a7d254d76"
       }
     },
     {

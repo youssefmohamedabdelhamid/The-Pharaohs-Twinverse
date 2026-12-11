@@ -138,6 +138,8 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
                 and ed["parent_id"] == ai["id"])
         r = R.req("co.demo", "POST", f"mask-versions/{ed['id']}/gf", json={"decision": "accept"})
         R.expect_status(cid, "editor cannot validate own edit (separation of duties)", r, 403, "separation_of_duties")
+        r = R.req("co2.demo", "POST", f"mask-versions/{ai['id']}/gf", json={"decision": "accept"})
+        R.expect_status(cid, "GF cannot accept a superseded mask version", r, 409, "superseded")
         final = R.ok("co2.demo", "POST", f"mask-versions/{ed['id']}/gf", json={"decision": "accept"})
         out["review"] = "edited by Conservator A, GF-accepted by independent Conservator B"
     R.check(cid, "GF froze the validated version", final["status"] == "validated" and final["frozen"])
@@ -175,6 +177,11 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
     R.expect_status(cid, "Conservator cannot approve GC (role)", r, 403, "forbidden_role")
     gc = R.ok("lc.demo", "POST", f"reports/{rr['id']}/versions/{v['version_no']}/decision", json={"decision": "approve"})
     R.check(cid, "GC approved by an independent Lead Conservator", gc["current_approved_version_id"] == v["id"])
+    approved_v1 = v
+    # Publication requested before 3D exists: the request stays pending instead of failing.
+    early = R.ok("mc.demo", "POST", f"sessions/{sid}/visitor-packs")
+    R.check(cid, "publication request waits for missing prerequisites", early["status"] == "awaiting_prereqs",
+            early["content"].get("missing"))
     pdf = R.req("mc.demo", "GET", f"reports/{rr['id']}/versions/{v['version_no']}/export.pdf")
     R.check(cid, "approved report exports as PDF", pdf.status_code == 200 and pdf.content[:4] == b"%PDF")
     out["report_pdf_bytes"] = len(pdf.content)
@@ -201,27 +208,61 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
     R.check(cid, f"mapping outcome = {case.get('mapping_outcome')}", mp["outcome"] == case.get("mapping_outcome"),
             mp["outcome"])
     out["mapping"] = {"outcome": mp["outcome"], "stats": mp["stats"], "job": mj["status"]}
-    # Restoration: raw AI mask, independent GR, 0 pixels outside the mask.
-    rs = R.ok("co.demo", "POST", f"captures/{cap['id']}/restorations")
-    rsj = R.wait_job("co.demo", rs["job"]["id"])
-    cand = R.ok("co.demo", "GET", f"restorations/{rs['candidate']['id']}")
-    R.check(cid, "restoration candidate changes 0 pixels outside the mask",
-            rsj["status"] == "COMPLETED" and cand["outside_changed_pixels"] == 0, cand["outside_changed_pixels"])
-    R.check(cid, "restoration source is the raw B2 AI mask", cand["source_mask_version_id"] == ai["id"])
-    r = R.req("co.demo", "POST", f"restorations/{cand['id']}/gr", json={"decision": "approve"})
-    R.expect_status(cid, "Conservator cannot decide GR (role)", r, 403, "forbidden_role")
-    gr = R.ok("lc.demo", "POST", f"restorations/{cand['id']}/gr", json={"decision": "approve"})
-    R.check(cid, "GR approved (as hypothesis) by Lead Conservator", gr["status"] == "approved")
-    out["restoration"] = {"outside_changed_pixels": cand["outside_changed_pixels"],
-                          "inside_changed_pixels": cand["inside_changed_pixels"]}
-    # Publication (optional): needs GC record + validated twin + suitable crack layer.
-    r = R.req("mc.demo", "POST", f"sessions/{sid}/visitor-packs")
-    if case.get("mapping_outcome") == "Failed":
-        R.expect_status(cid, "visitor pack refused without a suitable crack layer", r, 409, "publication_prerequisites")
-        out["publication"] = "not published (prerequisite missing: crack layer Failed)"
+    mapped = mp["outcome"] in ("Complete", "Complete (empty layer)", "Partial")
+    # B6 -> B4: Complete/Partial mapping triggers a twin-surface record; image-plane values stay.
+    meas2 = R.ok("co.demo", "GET", f"sessions/{sid}/measurements")
+    R.check(cid, "twin-surface re-measurement only after Complete/Partial mapping",
+            len(meas2["twin_surface"]) == (1 if mapped else 0), [t["status"] for t in meas2["twin_surface"]])
+    R.check(cid, "image-plane measurement unchanged next to the twin-surface basis",
+            meas2["measurements"][0]["values"] == m)
+    # B7: new evidence never changes the approved version; it opens a new version for GC.
+    r = R.req("co.demo", "POST", f"reports/{rr['id']}/evidence-refresh")
+    if mapped:
+        rv = r.json()
+        R.wait_job("co.demo", rv["job"]["id"])
+        rr2 = R.ok("co.demo", "GET", f"reports/{rr['id']}")
+        v3 = rr2["versions"][-1]
+        R.check(cid, "new evidence creates a new report version with the crack layer",
+                v3["version_no"] > approved_v1["version_no"] and v3["evidence"]["mapping_included"]
+                and rr2["current_approved_version_id"] == approved_v1["id"])
+        old = next(x for x in rr2["versions"] if x["id"] == approved_v1["id"])
+        R.check(cid, "approved report version stays frozen and unchanged",
+                old["frozen"] and old["content_hash"] == approved_v1["content_hash"])
+        R.ok("co.demo", "POST", f"reports/{rr['id']}/versions/{v3['version_no']}/submit")
+        gc2 = R.ok("lc.demo", "POST", f"reports/{rr['id']}/versions/{v3['version_no']}/decision",
+                   json={"decision": "approve"})
+        R.check(cid, "refreshed version needs and receives its own GC approval",
+                gc2["current_approved_version_id"] == v3["id"])
+    else:
+        R.expect_status(cid, "failed mapping adds no new report evidence", r, 409, "no_new_evidence")
+    # Restoration (optional, on request): GF-validated mask, independent GR, 0 pixels outside.
+    rs = R.req("co.demo", "POST", f"captures/{cap['id']}/restorations")
+    if final["pixel_count"] == 0:
+        R.expect_status(cid, "restoration refused for a validated empty mask", rs, 409, "empty_mask")
+        out["restoration"] = "not applicable (validated empty mask)"
+    else:
+        rs = rs.json()
+        rsj = R.wait_job("co.demo", rs["job"]["id"])
+        cand = R.ok("co.demo", "GET", f"restorations/{rs['candidate']['id']}")
+        R.check(cid, "restoration candidate changes 0 pixels outside the mask",
+                rsj["status"] == "COMPLETED" and cand["outside_changed_pixels"] == 0, cand["outside_changed_pixels"])
+        R.check(cid, "restoration source is the GF-validated mask", cand["source_mask_version_id"] == final["id"])
+        r = R.req("co.demo", "POST", f"restorations/{cand['id']}/gr", json={"decision": "approve"})
+        R.expect_status(cid, "Conservator cannot decide GR (role)", r, 403, "forbidden_role")
+        gr = R.ok("lc.demo", "POST", f"restorations/{cand['id']}/gr", json={"decision": "approve"})
+        R.check(cid, "GR approved (as hypothesis) by Lead Conservator", gr["status"] == "approved")
+        out["restoration"] = {"outside_changed_pixels": cand["outside_changed_pixels"],
+                              "inside_changed_pixels": cand["inside_changed_pixels"]}
+    # Publication (optional): the early request is filled once GC record + twin + layer exist.
+    pack = next(p for p in R.ok("mc.demo", "GET", f"sessions/{sid}/publication")["packs"] if p["id"] == early["id"])
+    if not mapped:
+        R.check(cid, "request still pending: crack layer Failed", pack["status"] == "awaiting_prereqs"
+                and any("crack layer" in x for x in pack["content"]["missing"]))
+        c = R.ok("mc.demo", "POST", f"visitor-packs/{pack['id']}/cancel")
+        R.check(cid, "pending publication request cancelled", c["status"] == "cancelled")
+        out["publication"] = "not published (crack layer Failed; request cancelled)"
         return out
-    pack = r.json()
-    R.check(cid, "visitor pack prepared", r.status_code == 201, r.text[:200])
+    R.check(cid, "pending request filled when prerequisites arrived", pack["status"] == "draft", pack["status"])
     R.ok("mc.demo", "POST", f"visitor-packs/{pack['id']}/submit")
     r = R.req("mc.demo", "POST", f"visitor-packs/{pack['id']}/gp", json={"decision": "approve"})
     R.expect_status(cid, "preparing curator cannot approve GP (separation of duties)", r, 403, "separation_of_duties")

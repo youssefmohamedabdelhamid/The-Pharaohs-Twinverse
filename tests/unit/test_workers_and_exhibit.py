@@ -30,6 +30,34 @@ def test_unsupported_stage_is_reported_not_faked():
         fixture.FixtureCrackMapper().map_cracks("6", "x")
 
 
+def _asset(rel: str) -> bytes:
+    return (ROOT / "demo_assets" / rel).read_bytes()
+
+
+def test_restorer_uses_the_gf_validated_mask_not_the_raw_proposal():
+    """B8 contract: the candidate belongs to the GF-validated mask (case 2 was edited at review)."""
+    c = fixture.case("2")
+    r = fixture.FixtureRestorer()
+    out = r.restore("2", c["sha256"], _asset(c["stages"]["B03_Validated_Masks"]["mask"]))
+    assert out["candidate"] == _asset(c["stages"]["B08_2D_Restoration"]["candidate"])
+    with pytest.raises(UnsupportedInput):
+        r.restore("2", c["sha256"], _asset(c["stages"]["B02_Crack_Segmentation"]["mask"]))
+
+
+def test_restorer_refuses_a_validated_empty_mask():
+    c = fixture.case("3")
+    with pytest.raises(UnsupportedInput):
+        fixture.FixtureRestorer().restore("3", c["sha256"], _asset(c["stages"]["B03_Validated_Masks"]["mask"]))
+
+
+def test_drafter_labels_twin_surface_measurements():
+    ev = {"items": [{"id": "E1", "kind": "measurement", "label": "Twin-surface re-measurement (Partial)",
+                     "value": "crack faces 12, status not_supported, NOT CALIBRATED", "source": "t"}], "corpus": []}
+    claims = TemplateReportDrafter().draft(ev)
+    assert "(twin surface)" in claims[0]["text"]
+    assert all(c["support"] == "supported" for c in verify_claims(claims, ev))
+
+
 def test_drafter_output_passes_core_verifier():
     """Contract test across the worker/core boundary: drafted claims are all supported."""
     ev = {"items": [{"id": "E1", "kind": "catalog", "label": "Title", "value": "Statue of a Seated Man in a Cloak", "source": "met"},
