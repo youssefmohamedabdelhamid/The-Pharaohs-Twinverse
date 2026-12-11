@@ -53,9 +53,19 @@ def build_evidence(db: Session, session_id: str) -> dict:
         add("measurement", "Calibration status", v["calibration_status"], f"measurement {m.id}")
     for t in measurement.surface_for_session(db, s.id):
         tv = t.values
-        add("measurement", f"Twin-surface re-measurement ({t.mapping_outcome})",
-            f"crack faces {tv.get('crack_faces')}, status {t.status}, {tv.get('calibration_status')}",
-            f"twin-surface measurement {t.id} (mapping {t.mapping_id})")
+        src = f"twin-surface measurement {t.id} (mapping {t.mapping_id}, twin {t.twin_id})"
+        if t.status != "measured" or "length_mm" not in tv:
+            add("measurement", f"Twin-surface re-measurement ({t.mapping_outcome})",
+                f"status {t.status}; no surface values", src)
+            continue
+        part = f", measured only in the mapped part ({tv['unmapped_regions']} region(s) outside it)" \
+            if t.mapping_outcome == "Partial" else ""
+        add("measurement", f"Twin-surface crack length ({t.mapping_outcome})",
+            f"{tv['length_mm']} ± {tv['length_uncertainty_mm']} mm over {tv['mapped_regions']} region(s){part} "
+            "(SIMULATED fixture scale)", src)
+        add("measurement", f"Twin-surface crack width ({t.mapping_outcome})",
+            f"mean {tv['mean_width_mm']} mm, max {tv['max_width_mm']} ± {tv['width_uncertainty_mm']} mm "
+            "(SIMULATED fixture scale)", src)
     for mv in twin.masks_validated(db, s.id) or []:
         dec = [d for d in review.decisions_for(db, mv.id) if d["checkpoint"] == "GF"]
         add("validation", f"GF decision (mask v{mv.version_no})",

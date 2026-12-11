@@ -143,6 +143,8 @@ def component() -> Diagram:
     adp = comp("infra", "Adapters", "adapters/", "S3 (boto3), Redis, fixture registry, Ed25519 signer", 2, 1310)
 
     d.edge("sync", pub, rep, [(860, 220), (740, 220)], "requires GC-\napproved record", label_pos=0)
+    d.edge("sync", pub, rst, [(1000, 160), (1000, 125), (200, 125), (200, 160)],
+           "optional: reads a GR-approved restoration hypothesis (B8 → B9)", label_pos=0.5)
     d.edge("sync", pub, twn, [(1000, 280), (1000, 520)], "requires validated twin + layer", label_pos=0)
     d.edge("sync", rep, mea, [(600, 280), (600, 520)], "reads measurements", label_pos=0)
     d.edge("sync", rep, twn, [(700, 280), (700, 420), (920, 420), (920, 520)], "reads best layer", label_pos=0)
@@ -222,7 +224,8 @@ def deployment() -> Diagram:
 def governance() -> Diagram:
     d = Diagram("governance_flow", "Governed workflow B1–B10 with the human checkpoints GF, GC, GR, GP (prototype)", 1500, 1720,
                 "Activity view. Orange boxes are human checkpoints with separation of duties: nobody approves their own work. "
-                "The 3D branch runs in parallel with crack analysis; joins wait for every input, in any order.")
+                "The 3D branch runs in parallel with crack analysis; joins wait for every input, in any order. "
+                "B4 values are B7 evidence; twin-surface values reach a report by evidence refresh.")
     def step(kind, text, cx, y, w=300, h=62):
         return d.node(kind, text, cx - w / 2, y, w, h, size=12)
     def v(a, b, x, y0, y1, label=None, kind="flow"):
@@ -243,13 +246,13 @@ def governance() -> Diagram:
     f2 = d.node("bar", "", 60, 910, 760, 8)
     AX, BX, RX = 160, 440, 720
     m1 = step("step", "<b>B4 Measurements</b><br>image plane, px, NOT CALIBRATED", AX, 950, 250)
-    m2 = step("step", "<b>B4 Twin-surface record</b><br>after Complete / Partial layer", AX, 1050, 250)
-    b1 = step("step", "<b>B7 Evidence + draft</b><br>no 3D needed; crack layer optional", BX, 950, 250)
+    m2 = step("step", "<b>B4 Twin-surface record</b> (mm ± u,<br>simulated scale) after Complete / Partial", AX, 1050, 250)
+    b1 = step("step", "<b>B7 Evidence + draft</b><br>cites B4 values; no 3D needed", BX, 950, 250)
     b2 = step("gate", "<b>GC</b> — Lead Conservator,<br>not the author", BX, 1050, 250)
-    b3 = step("step", "Approved record (frozen);<br>new evidence → new version + GC", BX, 1150, 250)
+    b3 = step("step", "Approved record (frozen); evidence refresh<br>on request → new version + GC", BX, 1150, 250)
     r1 = step("step_hyp", "<b>B8 Restoration</b> (optional, on request)<br>inside the GF-validated mask", RX, 950, 250)
     r2 = step("gate", "<b>GR</b> — professional conservator,<br>not the requester", RX, 1050, 250)
-    r3 = step("step_hyp", "Hypothesis only — never evidence;<br>0 px changed outside the mask", RX, 1150, 250)
+    r3 = step("step_hyp", "Hypothesis: never evidence, twin unchanged;<br>0 px changed outside the mask", RX, 1150, 250)
     # right: 3D documentation twin, independent of crack analysis
     t1 = step("step", "<b>B5 Twin import</b> + validation<br>(failed / rejected → no mapping)", TX, 510, 280)
     t2 = step("step", "Registration verified<br>(rejected → no mapping)", TX, 610, 280)
@@ -259,7 +262,7 @@ def governance() -> Diagram:
     tf = step("stop_bad", "<b>Failed</b> — publication<br>request stays pending", 1320, 1049, 220, 62)
     j1 = d.node("bar", "", 380, 1260, 700, 8)
     PX = 730
-    p1 = step("step", "<b>B9 Visitor pack</b> (optional)<br>pending until its inputs exist; cancellable", PX, 1300, 320)
+    p1 = step("step", "<b>B9 Visitor pack</b> (optional; may add a GR-approved<br>hypothesis) — pending until inputs exist; cancellable", PX, 1300, 320)
     p2 = step("gate", "<b>GP</b> — Museum Curator, not the preparer", PX, 1400, 320)
     p3 = step("step", "<b>B10 Signed package</b> → offline exhibit<br>(only GP-approved, Ed25519-signed)", PX, 1500, 320)
     e1 = d.node("terminal", "End", PX - 35, 1600, 70, 40, size=11)
@@ -275,7 +278,10 @@ def governance() -> Diagram:
     v(t3, t4, TX, 1012, 1040); v(t4, t5, TX, 1120, 1150, "suitable")
     d.edge("flow", t4, tf, [(TX + 60, 1080), (1210, 1080)], "Failed", label_pos=0)
     d.edge("event", t5, m2, [(870, 1200), (858, 1200), (858, 1238), (160, 1238), (160, 1112)], "mapping_completed", label_pos=0.85)
+    d.edge("flow", m1, b1, [(285, 970), (315, 970)])
+    d.edge("event", m2, b1, [(285, 1081), (300, 1081), (300, 995), (315, 995)])
     v(b3, j1, BX, 1212, 1260); v(t5, j1, TX, 1212, 1260)
+    d.edge("event", r3, p1, [(820, 1212), (820, 1300)], "optional", label_pos=0.75)
     v(j1, p1, PX, 1268, 1300); v(p1, p2, PX, 1362, 1400); v(p2, p3, PX, 1462, 1500); v(p3, e1, PX, 1562, 1600)
     d.legend(1080, 1300, [("node", "step", "Workflow step"), ("node", "step_ai", "AI stage (prototype fixture)"),
                           ("node", "gate", "Human checkpoint with separation of duties"),
@@ -445,7 +451,7 @@ def data_view() -> Diagram:
     E["map"] = ent("map", "MAPPING", ["<b>PK</b> id", "<b>UK</b> readiness_key", "twin_id, mask_version_ids", "registration_ids",
                                        "outcome, layer_key"], 1080, 560, "twin")
     E["pack"] = ent("pack", "VISITOR_PACK", ["<b>PK</b> id", "session_id, version_no", "report_version_id, twin_id, mapping_id",
-                                              "content, content_hash", "status (awaiting_prereqs … cancelled), frozen"], 1080, 820, "pub", w=270)
+                                              "content (+ optional GR-approved", "restoration ref), content_hash", "status (awaiting_prereqs … cancelled), frozen"], 1080, 820, "pub", w=270)
     E["exh"] = ent("exh", "EXHIBIT_PACKAGE", ["<b>PK</b> id", "pack_id", "manifest, manifest_sha256", "signature_b64 (Ed25519)", "transfer_path"], 1080, 1060, "pub", w=270)
     E["job"] = ent("job", "JOB", ["<b>PK</b> id", "<b>UK</b> idempotency_key", "type, stream, status", "attempt ≤ max_attempts (3)",
                                    "heartbeat_at, checkpoint", "worker_id, history"], 1420, 560, "x")
@@ -455,7 +461,7 @@ def data_view() -> Diagram:
                                     "failed_logins, locked_until"], 1420, 330, "x")
 
     E["tsm"] = ent("tsm", "TWIN_SURFACE_MEASUREMENT", ["<b>PK</b> id", "<b>FK UK</b> mapping_id → MAPPING",
-                                                      "mapping_outcome, status", "values (face count), calibrated = false"],
+                                                      "mapping_outcome, status", "values: length/width mm ± u,", "regions, trace (SIMULATED scale)"],
                    60, 1040, "core", w=300)
     def rel(a, b, pts, card):
         d.edge("uses", E[a], E[b], pts, card, label_pos=0)

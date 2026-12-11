@@ -7,6 +7,13 @@ a prerequisite. A request made while a prerequisite is missing stays pending as
 "awaiting_prereqs" and is filled automatically when the GC approval or the crack
 layer arrives, in either order; the curator can cancel it at any time before GP.
 Nothing else in the workflow depends on publication.
+
+Optional B8 -> B9 input: while a pack is a draft, the preparing curator may attach one
+GR-approved restoration hypothesis of the same session. Only approved, frozen candidates
+are accepted; the reference (candidate id and version, SHA-256, source mask version, GR
+approval) becomes part of the pack content, so GP approves it together with the text.
+The image enters the signed package only after GP approval and is always shown with the
+HYPOTHESIS label. It is never conservation evidence (B7) and never changes the twin.
 """
 from __future__ import annotations
 
@@ -28,9 +35,10 @@ from ...kernel import events
 from ...kernel.errors import ApiError, not_found
 from ..artifacts import api as artifacts
 from ..audit import api as audit
-from ..auth.api import Actor, current_actor, require, require_independent, user_brief
+from ..auth.api import Actor, current_actor, log_denial, require, require_independent, user_brief
 from ..jobs import api as jobs
 from ..reports.models import Report, ReportVersion
+from ..restoration.models import RestorationCandidate
 from ..review import api as review
 from ..twin import api as twin
 from .models import ExhibitPackage, VisitorPack
@@ -63,6 +71,33 @@ def prerequisites(db: Session, session_id: str) -> dict:
             "mapping_outcome": layer.outcome if layer else None}
 
 
+HYPOTHESIS_LABEL = "HYPOTHESIS - virtual restoration, not evidence of the original appearance"
+
+
+def approved_restorations(db: Session, session_id: str) -> list[RestorationCandidate]:
+    return list(db.execute(select(RestorationCandidate).where(RestorationCandidate.session_id == session_id,
+                                                              RestorationCandidate.status == "approved",
+                                                              RestorationCandidate.frozen.is_(True))
+                           .order_by(RestorationCandidate.created_at)).scalars())
+
+
+def _restoration_ref(db: Session, session_id: str, candidate_id: str) -> dict:
+    """Validate a restoration hypothesis for the visitor pack and return its provenance reference."""
+    r = db.get(RestorationCandidate, candidate_id)
+    if not r:
+        raise not_found("Restoration candidate")
+    if r.session_id != session_id:
+        raise ApiError(409, "restoration_other_session", "The restoration candidate belongs to another session")
+    gr = [d for d in review.decisions_for(db, r.id) if d["checkpoint"] == "GR" and d["decision"] == "approve"]
+    if r.status != "approved" or not r.frozen or not gr:
+        raise ApiError(409, "restoration_not_approved",
+                       "Only a GR-approved restoration hypothesis can be included in a visitor pack",
+                       f"Candidate is {r.status}")
+    return {"candidate_id": r.id, "capture_id": r.capture_id, "source_mask_version_id": r.source_mask_version_id,
+            "object_key": r.object_key, "sha256": r.sha256, "method": r.method, "provider": r.provider,
+            "gr_approval_id": gr[-1]["id"], "gr_decided_by": r.decided_by, "label": HYPOTHESIS_LABEL}
+
+
 def pack_dict(db: Session, p: VisitorPack) -> dict:
     pk = db.execute(select(ExhibitPackage).where(ExhibitPackage.pack_id == p.id)
                     .order_by(ExhibitPackage.created_at.desc())).scalars().all()
@@ -73,6 +108,7 @@ def pack_dict(db: Session, p: VisitorPack) -> dict:
             "decisions": review.decisions_for(db, p.id),
             "packages": [{"id": x.id, "status": x.status, "job_id": x.job_id, "manifest_sha256": x.manifest_sha256,
                           "transfer_path": x.transfer_path, "files": len(x.manifest.get("files", [])),
+                          "file_roles": sorted({f.get("role") or "" for f in x.manifest.get("files", [])}),
                           "note": x.note, "created_at": x.created_at.isoformat()} for x in pk],
             "created_at": p.created_at.isoformat() if p.created_at else None}
 
@@ -82,7 +118,12 @@ def publication_state(session_id: str, actor: Actor = Depends(current_actor), db
     require(actor, "artifact.read")
     packs = db.execute(select(VisitorPack).where(VisitorPack.session_id == session_id)
                        .order_by(VisitorPack.version_no)).scalars()
-    return {"prerequisites": prerequisites(db, session_id), "packs": [pack_dict(db, p) for p in packs]}
+    options = [{"candidate_id": r.id, "capture_id": r.capture_id, "sha256": r.sha256,
+                "source_mask_version_id": r.source_mask_version_id,
+                "candidate_url": f"/api/v1/files/{r.object_key}" if r.object_key else None, "label": HYPOTHESIS_LABEL}
+               for r in approved_restorations(db, session_id)]
+    return {"prerequisites": prerequisites(db, session_id), "packs": [pack_dict(db, p) for p in packs],
+            "restoration_options": options}
 
 
 def _fill(db: Session, p: VisitorPack, pre: dict) -> None:
@@ -190,6 +231,40 @@ def edit_pack(pack_id: str, body: PackEditIn, actor: Actor = Depends(current_act
     return pack_dict(db, p)
 
 
+class PackRestorationIn(BaseModel):
+    candidate_id: str | None = None
+
+
+@router.put("/visitor-packs/{pack_id}/restoration")
+def set_pack_restoration(pack_id: str, body: PackRestorationIn, actor: Actor = Depends(current_actor),
+                         db: Session = Depends(get_db)):
+    """Attach (or remove, with candidate_id null) an optional GR-approved restoration hypothesis."""
+    require(actor, "pack.prepare", subject_type="visitor_pack", subject_id=pack_id)
+    p = _pack(db, pack_id)
+    if p.frozen or p.status != "draft":
+        raise ApiError(409, "invalid_state", f"Pack is {p.status}")
+    if actor.id != p.prepared_by:  # GP stays independent of everyone who shaped the content
+        rule = "Only the curator who prepared the visitor pack may change its restoration content."
+        log_denial(actor, "pack.prepare", "visitor_pack", p.id, f"Separation of duties: {rule}")
+        raise ApiError(403, "separation_of_duties", "Separation of duties violated", rule)
+    c = dict(p.content)
+    if body.candidate_id:
+        try:
+            c["restoration"] = _restoration_ref(db, p.session_id, body.candidate_id)
+        except ApiError:
+            audit.record(db, action="pack.restoration_refused", actor=actor, outcome="denied",
+                         subject_type="visitor_pack", subject_id=p.id, detail={"candidate_id": body.candidate_id})
+            db.commit()
+            raise
+    else:
+        c.pop("restoration", None)
+    p.content, p.content_hash = c, _hash(c)
+    audit.record(db, action="pack.restoration_set", actor=actor, subject_type="visitor_pack", subject_id=p.id,
+                 detail={"candidate_id": body.candidate_id, "content_hash": p.content_hash})
+    db.commit()
+    return pack_dict(db, p)
+
+
 def _pack(db: Session, pack_id: str) -> VisitorPack:
     p = db.execute(select(VisitorPack).where(VisitorPack.id == pack_id).with_for_update()).scalar_one_or_none()
     if not p:
@@ -229,6 +304,9 @@ def gp_decision(pack_id: str, body: GpIn, actor: Actor = Depends(current_actor),
     if body.decision == "approve" and not pre["ok"]:
         raise ApiError(409, "publication_prerequisites", "Prerequisites changed since the pack was prepared",
                        "; ".join(pre["missing"]))
+    ref = p.content.get("restoration")
+    if body.decision == "approve" and ref and _restoration_ref(db, p.session_id, ref["candidate_id"])["sha256"] != ref["sha256"]:
+        raise ApiError(409, "restoration_not_approved", "The attached restoration hypothesis changed since it was attached")
     p.status = "approved" if body.decision == "approve" else "rejected"
     p.frozen, p.approved_by = True, actor.id if body.decision == "approve" else None
     rec = review.record_decision(db, checkpoint="GP", subject_type="visitor_pack", subject_id=p.id,
@@ -256,6 +334,9 @@ def build_package(pack_id: str, actor: Actor = Depends(current_actor), db: Sessi
                           session_id=p.session_id,
                           payload={"case_id": caps[0].case_id, "pack": p.content, "pack_hash": p.content_hash,
                                    "twin_key": t.object_key, "layer_key": m.layer_key, "mapping_outcome": m.outcome,
+                                   "restoration": ({"key": p.content["restoration"]["object_key"],
+                                                    "sha256": p.content["restoration"]["sha256"]}
+                                                   if p.content.get("restoration") else None),
                                    "output_prefix": f"output/exhibit/{p.session_id}/{pkg.id}"},
                           idempotency_key=f"pkg:{pkg.id}", actor=actor)
     pkg.job_id = job.id

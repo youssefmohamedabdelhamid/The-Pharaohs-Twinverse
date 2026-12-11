@@ -1,7 +1,7 @@
 ---
 title: "StatueTwin — Software Architecture Document (updated after Milestones 3 and 4)"
 milestone: "Software Architecture Document, version 3.0"
-date: "11 December 2026 (revised)"
+date: "12 December 2026 (revised)"
 ---
 
 # Document history
@@ -10,7 +10,8 @@ date: "11 December 2026 (revised)"
 |---|---|---|
 | 1.0 | Milestone 1 | Requirements, quality-attribute scenarios QAS-1..QAS-7 |
 | 2.0 | Nov 2026 (Milestone 2) | Views, ADR-001..ADR-009, QAS-8, risks R1–R19, open issues OI-1..OI-10 |
-| **3.0** | **10 Dec 2026** | **As built in the Milestone 3 prototype; ADR-010..ADR-020 (Proposed); measured QAS results; ATAM risks and debt from Milestone 4** |
+| 3.0 | 10 Dec 2026 | As built in the Milestone 3 prototype; ADR-010..ADR-020 (Proposed); measured QAS results; ATAM risks and debt from Milestone 4 |
+| **3.1** | **11–12 Dec 2026** | **Workflow audit (W1–W7), twin-surface measurement (TD-11), repeated QAS-1/2/3, optional GR-approved restoration in the visitor pack; ADR statuses unchanged (Proposed)** |
 
 This update records only what changed since version 2.0. Sections of version 2.0 not mentioned here remain valid. The Milestone 3 and Milestone 4 documents hold the detailed evidence.
 
@@ -27,6 +28,8 @@ This update records only what changed since version 2.0. Sections of version 2.0
 | Schema | Not specified | `create_all` + integrity triggers; migrations deferred | ADR-016 |
 | Exhibit | Future, engine open (OI-1) | Isolated offline screen simulation fed by signed packages | ADR-017 |
 | 3D mapping | Future | Readiness-triggered, idempotent, four outcomes (fixtures) | ADR-018 |
+| Restoration in the exhibit | Not specified | Optional: the curator who prepares a visitor pack may add one GR-approved hypothesis (the GP approver cannot change it); packaged only after GP; shown with the HYPOTHESIS label; never conservation evidence | ADR-014, ADR-017 |
+| Twin-surface measurement | Not specified | Automatic after Complete or Partial mapping; mm with uncertainty from a simulated fixture scale; image-plane values unchanged | ADR-020, TD-11 |
 | Deployment | GPU workstation | CPU prototype with simulated latency | ADR-019 |
 | Upload role | Conservator or field technician (OI-9) | Field Technician only | ADR-010 note |
 | Core API replicas | Two | One | TD-6 |
@@ -70,9 +73,9 @@ This update records only what changed since version 2.0. Sections of version 2.0
 
 | ID | Measure (unchanged) | Status | Evidence |
 |---|---|---|---|
-| QAS-1 | p95 ≤ 8 s; progress ≤ 1 s; long ≤ 60 s | **Partly met**: progress and long requests met; result p95 21.23 s with 2 workers (fail), 9.35 s with 5, 4.50 s with 10 | M3 §6.1 |
-| QAS-2 | detect ≤ 30 s; ≥ 95 % recover ≤ 60 s; no loss; ≥ 99 % browse | **Partly met**: recovery 20/20 (max 34.44 s), no loss, browse 100 %; detection 19/20 within 30 s, max 30.18 s (**not met** as measured) | M3 §6.2 |
-| QAS-3 | 50 attempts rejected and logged ≤ 1 s | **Met** (50/50, max 0.090 s) | M3 §6.3 |
+| QAS-1 | p95 ≤ 8 s; progress ≤ 1 s; long ≤ 60 s | **Partly met**: progress and long requests met; result p95 21.21 s with 2 workers (fail; repeated 11 Dec), historical sensitivity runs 9.35 s with 5 (1.9 GB engine) and 4.50 s with 10 (4 GB engine) | M3 §6.1, §6.6 |
+| QAS-2 | detect ≤ 30 s; ≥ 95 % recover ≤ 60 s; no loss; ≥ 99 % browse | **Partly met**: recovery 20/20 (max 34.33 s), no loss, browse 100 %; detection 19/20 within 30 s, max 30.06 s (**not met** as measured; repeated 11 Dec) | M3 §6.2, §6.6 |
+| QAS-3 | 50 attempts rejected and logged ≤ 1 s | **Met** (50/50, max 0.104 s; repeated 11 Dec) | M3 §6.3, §6.6 |
 | QAS-4 | change ≤ 2 person-days | Not measured (structure in place) | M4 §4.5 |
 | QAS-5 | usability study | Not measured | — |
 | QAS-6 | evaluation repeatability | Not measured (no Evaluation Runner) | — |
@@ -88,7 +91,7 @@ This update records only what changed since version 2.0. Sections of version 2.0
 | R10 | Security defects in team-built authentication | Open, reduced: QAS-3 passed; one defect (unaudited unauthenticated attempts) found and fixed |
 | R11 | Redis outage stops new jobs | Accepted (unchanged; AOF on) |
 | R12 | Loss of the single host | Open (no backups yet, TD-6) |
-| R20–R28 | New from the ATAM | See Milestone 4 §7 (RK1–RK9) |
+| R20–R29 | New from the ATAM | See Milestone 4 §7 (RK1–RK10) |
 
 Other Milestone 2 risks are unchanged.
 
