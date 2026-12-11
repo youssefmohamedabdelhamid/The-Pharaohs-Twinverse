@@ -1,0 +1,3522 @@
+[
+  {
+    "path": "sessions",
+    "latency_s": 0.5914,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.5991,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.6002,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.5999,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.7062,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.7143,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.7179,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.7316,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.7376,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.8173,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0092,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0124,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0184,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0187,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0246,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.028,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0262,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0075,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0084,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0088,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0133,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0062,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0139,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0098,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0077,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0102,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0156,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0143,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0126,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0144,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0087,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0171,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0165,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0144,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0216,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0151,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.014,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1077,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1537,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1545,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1554,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0795,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1284,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1684,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1907,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1804,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1266,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0806,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0576,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1368,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.146,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0559,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1562,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1723,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1819,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1904,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.2012,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0121,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0252,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0105,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0136,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0125,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0102,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.015,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0068,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0075,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.007,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0071,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0069,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0168,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0232,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0238,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0149,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0207,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0148,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.014,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0147,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0161,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.018,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0166,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.016,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0135,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.015,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.054,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0552,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0553,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1033,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1025,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1036,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1346,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1391,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1268,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1278,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0577,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.062,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0673,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1069,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1216,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1311,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.2116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.2287,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.2338,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.245,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.009,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0088,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0087,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0081,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0084,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0077,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0154,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0069,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0068,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0072,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.008,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0263,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0133,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0092,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0162,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.021,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0233,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0131,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0153,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0132,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0136,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0137,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0183,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0203,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0735,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0603,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0574,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0991,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1218,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1183,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1628,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1736,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1732,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1753,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0589,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0569,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0656,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0597,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0866,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0948,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0992,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1067,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1021,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0166,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0183,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0125,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0086,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0306,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0139,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0131,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0076,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0072,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0066,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.009,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0131,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0118,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0169,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0117,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0141,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0156,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0142,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0627,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0728,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0703,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.068,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0863,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0872,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0932,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.111,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1131,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0622,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0631,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0709,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0692,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0921,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1006,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.07,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0753,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1313,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1441,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.012,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0079,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0106,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0088,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0123,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0152,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0146,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0102,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0113,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.015,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0159,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0134,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0199,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.022,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0204,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0147,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0162,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0205,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0145,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0146,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0287,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0298,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0799,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0767,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0745,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0715,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1103,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1029,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0892,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0823,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1051,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1072,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0583,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0605,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0742,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0597,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0933,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1016,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0864,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0803,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0968,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0972,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0077,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0162,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0142,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.012,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0124,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0107,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0126,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0102,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0103,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0074,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0077,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0135,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0079,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0137,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.017,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0117,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0154,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0193,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0165,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0248,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.025,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0155,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0167,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0146,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0835,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0731,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0702,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0735,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1157,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1168,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1103,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1066,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1102,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1048,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0563,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0691,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0595,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0634,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0889,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0913,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0858,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0863,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0073,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0818,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1008,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0077,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0098,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.008,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0102,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0086,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0071,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0133,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0105,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0106,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0075,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0084,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.007,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0079,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0075,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0059,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0079,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0059,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0074,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.007,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0063,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0076,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0053,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0098,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0067,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0063,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0734,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0948,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1048,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0725,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0784,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.079,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0896,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0952,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0584,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0416,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0602,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0627,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0491,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0534,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0584,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0584,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0633,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0686,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0481,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0443,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0065,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0084,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0066,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0063,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.006,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0074,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0082,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.007,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0069,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0063,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0066,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0071,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0078,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.008,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0073,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.007,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.008,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0113,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0079,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0112,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0125,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0128,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0115,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0128,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0959,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1311,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1195,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0811,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1407,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1352,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1077,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1055,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0896,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.057,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0931,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0915,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0978,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0643,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0957,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.106,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0681,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0752,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0607,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0159,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0597,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0105,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0087,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0083,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0092,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0153,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0105,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.008,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0133,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0096,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0072,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0125,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0148,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0169,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0129,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0144,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0146,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0106,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0168,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0169,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0107,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0107,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1123,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0822,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.152,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1548,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1255,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1285,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0842,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0749,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0702,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0677,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0664,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0822,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0908,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0914,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0944,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0656,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0587,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0072,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.057,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0071,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0173,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0147,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0118,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0106,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0136,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0149,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0141,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0122,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.015,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0081,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0105,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0092,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0081,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.018,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0094,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0174,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0121,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0163,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0136,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0143,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0168,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0705,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0838,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0821,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0847,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1011,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0946,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0674,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0879,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0811,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0584,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0649,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0631,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0652,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1018,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.1099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0602,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0806,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.01,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0815,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0159,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.01,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.01,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0374,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0118,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0104,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0126,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0114,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0143,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0124,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0123,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0175,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0085,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0117,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0099,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.013,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0219,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0124,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0157,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0108,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0152,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0125,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0128,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0153,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0172,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0771,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.062,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.1172,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0608,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.081,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0653,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0781,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0725,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0655,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0936,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0672,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.08,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0847,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.063,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0139,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.08,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0874,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0138,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0093,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0091,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0117,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0373,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.01,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0119,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.01,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0133,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0118,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0143,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0134,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0128,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0135,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0127,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0078,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0426,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.011,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.009,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0123,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0109,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0159,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0131,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0317,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0123,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0116,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0601,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0711,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0622,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0544,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.0621,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0613,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0554,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0711,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0639,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0095,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0097,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0089,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0118,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0101,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0111,
+    "status": 200
+  },
+  {
+    "path": "captures",
+    "latency_s": 0.0244,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0095,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0078,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0159,
+    "status": 200
+  },
+  {
+    "path": "sessions",
+    "latency_s": 0.0131,
+    "status": 200
+  },
+  {
+    "path": "validation-queue",
+    "latency_s": 0.056,
+    "status": 200
+  }
+]

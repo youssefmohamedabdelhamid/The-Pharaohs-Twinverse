@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import API, MANIFEST, call, environment, hdr, ok, pct, prepared_capture, save, wait_job  # noqa: E402
+from common import API, MANIFEST, ROOT, call, environment, hdr, ok, pct, prepared_capture, save, wait_job  # noqa: E402
 
 OUT = Path(__file__).parent / "results"
 USERS, ROUNDS = 10, 3
@@ -102,14 +102,29 @@ def user(u: int, prep: dict, big: bytes, barrier: threading.Barrier):
         with lock:
             rows.append({"user": u, "round": rnd, "job_id": job["id"], "http_accept_s": round(accept, 4), **m,
                          "attempts": jj["attempt"], "worker": jj["worker_id"]})
+    # Review as in the case's scenario (corrected workflow): edited cases submit the prepared
+    # validated mask as a new version, and an independent reviewer accepts the newest version.
     vs = ok("co.demo", "GET", f"captures/{cap}/mask-versions")
-    ok("co2.demo", "POST", f"mask-versions/{vs[-1]['id']}/gf", json={"decision": "accept"})
+    case = prep["case"]
+    b2 = (ROOT / "demo_assets" / case["stages"]["B02_Crack_Segmentation"]["mask"]).read_bytes()
+    b3 = (ROOT / "demo_assets" / case["stages"]["B03_Validated_Masks"]["mask"]).read_bytes()
+    target = vs[-1]
+    if b2 != b3:
+        target = ok("co.demo", "POST", f"captures/{cap}/mask-versions", files={"mask": ("mask.png", b3, "image/png")},
+                    data={"parent_id": vs[-1]["id"], "note": "QAS-1 review edit"})
+    ok("co2.demo", "POST", f"mask-versions/{target['id']}/gf", json={"decision": "accept"})
     for kind in ("report_draft", "restoration"):
         t0 = time.time()
         if kind == "report_draft":
             jid = ok("co.demo", "POST", f"sessions/{sid}/reports")["job"]["id"]
         else:
-            jid = ok("co.demo", "POST", f"captures/{cap}/restorations")["job"]["id"]
+            r = call("co.demo", "POST", f"captures/{cap}/restorations")
+            if r.status_code == 409:  # validated empty mask: restoration is not applicable (B8 rule)
+                with lock:
+                    longs.append({"user": u, "type": kind, "seconds": None, "status": "NOT_APPLICABLE",
+                                  "reason": r.json().get("code") or r.json().get("error")})
+                continue
+            jid = r.json()["job"]["id"]
         j = wait_job(jid)
         with lock:
             longs.append({"user": u, "type": kind, "seconds": round(time.time() - t0, 3), "status": j["status"]})
@@ -123,7 +138,8 @@ def main():
     a = ap.parse_args()
     cases = [c for c in MANIFEST["cases"] if c["computed_qc"] != "unusable"]
     print("preparing sessions…")
-    preps = [prepared_capture(cases[i % len(cases)], f"QAS-1 {a.label} user {i}") for i in range(USERS)]
+    preps = [{**prepared_capture(cases[i % len(cases)], f"QAS-1 {a.label} user {i}"), "case": cases[i % len(cases)]}
+             for i in range(USERS)]
     big = big_jpeg()
     barrier = threading.Barrier(USERS)
     t_start = time.time()
@@ -133,7 +149,8 @@ def main():
     res = [r["result_s"] for r in rows if r["status"] == "COMPLETED"]
     first = [r["first_event_s"] for r in rows]
     fw = [r["first_worker_progress_s"] for r in rows if r["first_worker_progress_s"] is not None]
-    long_ok = [x for x in longs if x["status"] == "COMPLETED" and x["seconds"] <= 60]
+    applicable = [x for x in longs if x["status"] != "NOT_APPLICABLE"]
+    long_ok = [x for x in applicable if x["status"] == "COMPLETED" and x["seconds"] <= 60]
     b_ok = [b for b in browse if b["status"] == 200]
     summary = {
         "label": a.label, "users": USERS, "rounds": ROUNDS, "wall_s": round(time.time() - t_start, 1),
@@ -143,8 +160,10 @@ def main():
         "M2_first_event_p95_s": round(pct(first, 95), 3), "M2_first_event_max_s": round(max(first), 3),
         "M2_pass": max(first) <= 1.0,
         "worker_first_progress_p95_s": round(pct(fw, 95), 3) if fw else None,
-        "M3_long_requests": len(longs), "M3_within_60s": len(long_ok),
-        "M3_share": round(len(long_ok) / max(len(longs), 1), 3), "M3_pass": len(long_ok) / max(len(longs), 1) >= 0.95,
+        "M3_long_requests": len(applicable), "M3_not_applicable": len(longs) - len(applicable),
+        "M3_within_60s": len(long_ok),
+        "M3_share": round(len(long_ok) / max(len(applicable), 1), 3),
+        "M3_pass": len(long_ok) / max(len(applicable), 1) >= 0.95,
         "browse_requests": len(browse), "browse_success_share": round(len(b_ok) / max(len(browse), 1), 4),
         "browse_p95_s": round(pct([b["latency_s"] for b in b_ok], 95), 4),
         "qc_4096_p95_s": round(pct([x["qc_total_s"] for x in uploads], 95), 3),

@@ -1,0 +1,124 @@
+[
+  {
+    "user": 4,
+    "type": "report_draft",
+    "seconds": 2.373,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 7,
+    "type": "report_draft",
+    "seconds": 3.695,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 7,
+    "type": "restoration",
+    "seconds": null,
+    "status": "NOT_APPLICABLE",
+    "reason": "empty_mask"
+  },
+  {
+    "user": 0,
+    "type": "report_draft",
+    "seconds": 2.368,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 5,
+    "type": "report_draft",
+    "seconds": 3.783,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 9,
+    "type": "report_draft",
+    "seconds": 2.349,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 8,
+    "type": "report_draft",
+    "seconds": 3.738,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 3,
+    "type": "report_draft",
+    "seconds": 2.356,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 2,
+    "type": "report_draft",
+    "seconds": 3.798,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 2,
+    "type": "restoration",
+    "seconds": null,
+    "status": "NOT_APPLICABLE",
+    "reason": "empty_mask"
+  },
+  {
+    "user": 6,
+    "type": "report_draft",
+    "seconds": 2.4,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 4,
+    "type": "restoration",
+    "seconds": 17.735,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 0,
+    "type": "restoration",
+    "seconds": 13.974,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 1,
+    "type": "report_draft",
+    "seconds": 3.809,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 5,
+    "type": "restoration",
+    "seconds": 14.671,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 9,
+    "type": "restoration",
+    "seconds": 13.199,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 8,
+    "type": "restoration",
+    "seconds": 13.792,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 3,
+    "type": "restoration",
+    "seconds": 12.05,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 6,
+    "type": "restoration",
+    "seconds": 10.369,
+    "status": "COMPLETED"
+  },
+  {
+    "user": 1,
+    "type": "restoration",
+    "seconds": 8.933,
+    "status": "COMPLETED"
+  }
+]

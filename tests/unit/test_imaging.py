@@ -71,3 +71,33 @@ def test_composite_inside_mask_never_touches_outside():
 def test_load_mask_rejects_wrong_size():
     with pytest.raises(ValueError):
         masks.load_mask(masks.mask_to_png(np.ones((10, 10))), size=(20, 10))
+
+
+def _two_cracks():
+    m = np.zeros((200, 300), np.uint8)
+    m[40, 50:150] = 1      # 100 px horizontal crack in the upper half
+    m[150:153, 200:260] = 1  # 60 px long, 3 px wide crack in the lower half
+    return m
+
+
+def test_twin_surface_measure_converts_to_mm_with_uncertainty():
+    r = measure.measure_twin_surface(_two_cracks(), mm_per_px=0.5, scale_rel_uncertainty=0.05, mapping_error_px=0.4)
+    assert r["basis"] == "twin_surface" and r["unit"] == "mm" and r["simulated"] is True
+    assert r["mapped_regions"] == 2 and r["unmapped_regions"] == 0
+    first = r["regions"][0]
+    assert first["length_mm"] == pytest.approx(99 * 0.5, abs=0.6)
+    assert first["length_uncertainty_mm"] > 0.05 * first["length_mm"]  # scale term plus end-point terms
+    assert r["regions"][1]["mean_width_mm"] == pytest.approx(1.5, abs=0.6)
+    again = measure.measure_twin_surface(_two_cracks(), 0.5, 0.05, 0.4)
+    assert again == r  # deterministic
+
+
+def test_twin_surface_partial_measures_only_the_mapped_part():
+    r = measure.measure_twin_surface(_two_cracks(), 0.5, 0.05, 0.4, mapped_rows=100)
+    assert r["mapped_regions"] == 1 and r["unmapped_regions"] == 1
+    assert all(reg["bbox_px"][3] < 100 for reg in r["regions"])
+
+
+def test_twin_surface_empty_layer_gives_zero_not_missing():
+    r = measure.measure_twin_surface(np.zeros((50, 50), np.uint8), 0.5, 0.05, 0.4)
+    assert r["mapped_regions"] == 0 and r["length_mm"] == 0.0 and r["length_uncertainty_mm"] == 0.0

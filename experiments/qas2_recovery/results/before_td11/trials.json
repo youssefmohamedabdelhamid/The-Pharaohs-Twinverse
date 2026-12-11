@@ -1,0 +1,382 @@
+[
+  {
+    "trial": 1,
+    "job_id": "08577f84-60f2-4f9f-83ac-b2740805d201",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 24.18,
+    "recovered_s": 28.43,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 2,
+    "job_id": "38c5d5c5-0afa-44af-a91e-265820603916",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 19.99,
+    "recovered_s": 24.21,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 3,
+    "job_id": "c7fb9b06-ae7f-4789-a54b-00ae6f28aaae",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 28.96,
+    "recovered_s": 33.17,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 4,
+    "job_id": "f7a2cd40-4794-481d-8347-6f1007734dc5",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 29.78,
+    "recovered_s": 34.01,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 5,
+    "job_id": "253e1d91-9902-4090-8a9d-4d99c563b24f",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 20.74,
+    "recovered_s": 24.99,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 6,
+    "job_id": "c2d30fc4-562c-421c-9b79-5fd203126c18",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 29.05,
+    "recovered_s": 33.29,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 7,
+    "job_id": "bc939ecc-d39c-4134-947e-350421d504ad",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 20.67,
+    "recovered_s": 24.89,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 8,
+    "job_id": "7f8518a8-39ce-49ba-8e54-8b1fe57afa44",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 28.95,
+    "recovered_s": 33.66,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 9,
+    "job_id": "c01bfad5-d653-46d4-b21d-dcb4e3aee395",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 29.38,
+    "recovered_s": 33.77,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-7e71ac629d47",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 10,
+    "job_id": "e966fc75-4201-459b-9576-f7badc0d679f",
+    "killed_worker": "analysis-c6d5c763c477",
+    "kill_at_progress": 10,
+    "detected_s": 29.62,
+    "recovered_s": 34.05,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 11,
+    "job_id": "87b2942a-1720-4c3f-95bd-307da7f64bbb",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 20.43,
+    "recovered_s": 24.68,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 12,
+    "job_id": "bb9fd868-8c73-4fca-9fb0-bb9f193b984f",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 29.24,
+    "recovered_s": 33.55,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 13,
+    "job_id": "174d8836-a0d9-4b65-9eb8-49d5c910b14a",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 29.1,
+    "recovered_s": 33.4,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 14,
+    "job_id": "fddd9dc7-2542-47c6-a3f9-f27cac22d6f9",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 28.85,
+    "recovered_s": 33.19,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 15,
+    "job_id": "bf9c8c28-f7aa-445f-9098-49637cee0224",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 10,
+    "detected_s": 30.18,
+    "recovered_s": 34.44,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 16,
+    "job_id": "17c36ede-81f7-4271-a3ed-9893059f085b",
+    "killed_worker": "analysis-7e71ac629d47",
+    "kill_at_progress": 25,
+    "detected_s": 29.72,
+    "recovered_s": 34.0,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-7e71ac629d47",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 17,
+    "job_id": "e752b525-7348-41a9-a914-26872e095ff7",
+    "killed_worker": "analysis-c6d5c763c477",
+    "kill_at_progress": 10,
+    "detected_s": 29.16,
+    "recovered_s": 33.38,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-7e71ac629d47",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 18,
+    "job_id": "2d549150-0485-47ac-9d53-f012eff9ada1",
+    "killed_worker": "analysis-c6d5c763c477",
+    "kill_at_progress": 10,
+    "detected_s": 28.83,
+    "recovered_s": 33.07,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-7e71ac629d47",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 19,
+    "job_id": "cce1085e-bb31-4139-8850-239abd08fbb8",
+    "killed_worker": "analysis-c6d5c763c477",
+    "kill_at_progress": 10,
+    "detected_s": 29.36,
+    "recovered_s": 33.62,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-c6d5c763c477",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  },
+  {
+    "trial": 20,
+    "job_id": "fd88b7b1-6612-4f80-8a53-a7a14479e3cd",
+    "killed_worker": "analysis-c6d5c763c477",
+    "kill_at_progress": 25,
+    "detected_s": 20.61,
+    "recovered_s": 24.88,
+    "final_status": "COMPLETED",
+    "attempts": 2,
+    "completed_by": "analysis-7e71ac629d47",
+    "container_restarted": true,
+    "history": [
+      "QUEUED",
+      "RUNNING",
+      "RETRYING",
+      "RUNNING",
+      "COMPLETED"
+    ]
+  }
+]

@@ -110,3 +110,87 @@ def test_exhibit_rejects_package_signed_by_another_key(tmp_path, monkeypatch):
     (pkg / "manifest.sig").write_text(base64.b64encode(Ed25519PrivateKey.generate().sign(raw)).decode())
     ok, why, _ = server.verify(pkg)
     assert not ok and why == "signature invalid"
+
+
+class _Store:
+    def __init__(self, objects):
+        self.objects = dict(objects)
+
+    def get(self, key):
+        return self.objects[key]
+
+    def put(self, key, data, ctype):
+        self.objects[key] = data
+
+
+class _Ctx:
+    def __init__(self, store):
+        self.store = store
+
+    def progress(self, stage, percent):
+        pass
+
+    def simulate(self, **kw):
+        pass
+
+
+class _Narration:
+    name, version = "test-narration", "0"
+
+    def narration(self, case_id):
+        return []
+
+
+def _package_payload(restoration=None):
+    return {"case_id": "2", "pack": {"title": {"en": "t"}}, "pack_hash": "h", "twin_key": "twin.glb",
+            "layer_key": "layer.glb", "mapping_outcome": "Complete", "output_prefix": "out", "restoration": restoration}
+
+
+@pytest.fixture
+def package_build(monkeypatch):
+    from statuetwin_workers import handlers
+    monkeypatch.setattr(handlers.providers, "get", lambda kind: _Narration())
+    return handlers.HANDLERS["package_build"]
+
+
+def test_package_without_restoration_has_no_hypothesis(package_build):
+    store = _Store({"twin.glb": b"twin", "layer.glb": b"layer"})
+    out = package_build(_package_payload(), _Ctx(store))
+    assert "restoration_hypothesis" not in {f["role"] for f in out["files"]}
+    assert store.objects["twin.glb"] == b"twin"  # the documentation twin is copied, never changed
+
+
+def test_package_includes_gr_approved_hypothesis_with_matching_hash(package_build):
+    img = b"approved candidate bytes"
+    store = _Store({"twin.glb": b"twin", "layer.glb": b"layer", "cand.png": img})
+    out = package_build(_package_payload({"key": "cand.png", "sha256": hashlib.sha256(img).hexdigest()}), _Ctx(store))
+    f = next(f for f in out["files"] if f["role"] == "restoration_hypothesis")
+    assert f["name"] == "restoration_hypothesis.png" and f["sha256"] == hashlib.sha256(img).hexdigest()
+
+
+def test_package_refuses_restoration_bytes_that_differ_from_the_approved_candidate(package_build):
+    store = _Store({"twin.glb": b"twin", "layer.glb": b"layer", "cand.png": b"changed after GR"})
+    with pytest.raises(UnsupportedInput):
+        package_build(_package_payload({"key": "cand.png", "sha256": "0" * 64}), _Ctx(store))
+
+
+def test_exhibit_rejects_a_package_whose_restoration_hypothesis_was_altered(tmp_path, monkeypatch):
+    """The hypothesis image is a signed package file: replacing it after signing breaks verification."""
+    import server
+    monkeypatch.setattr(server, "TRANSFER", tmp_path / "transfer")
+    monkeypatch.setattr(server, "STATE", tmp_path / "state")
+    key = Ed25519PrivateKey.generate()
+    pkg = _package(tmp_path, key)
+    img = b"\x89PNG approved hypothesis"
+    (pkg / "restoration_hypothesis.png").write_bytes(img)
+    files = [{"name": "visitor_pack.json", "sha256": hashlib.sha256(b"{}").hexdigest()},
+             {"name": "restoration_hypothesis.png", "role": "restoration_hypothesis",
+              "sha256": hashlib.sha256(img).hexdigest()}]
+    raw = json.dumps({"package_id": "p1", "files": files}, sort_keys=True).encode()
+    (pkg / "manifest.json").write_bytes(raw)
+    (pkg / "manifest.sig").write_text(base64.b64encode(key.sign(raw)).decode())
+    ok, why, _ = server.verify(pkg)
+    assert ok, why
+    (pkg / "restoration_hypothesis.png").write_bytes(b"\x89PNG other image")
+    ok, why, _ = server.verify(pkg)
+    assert not ok and why == "hash mismatch: restoration_hypothesis.png"

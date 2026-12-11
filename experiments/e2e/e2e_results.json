@@ -1,15 +1,15 @@
 {
   "base": "http://127.0.0.1:8000",
-  "started": "2026-12-11T20:01:48Z",
-  "seconds": 119.4,
-  "checks_total": 205,
-  "checks_passed": 205,
+  "started": "2026-12-11T22:55:00Z",
+  "seconds": 124.2,
+  "checks_total": 238,
+  "checks_passed": 238,
   "cases": [
     {
       "case_id": "1",
       "title": "Large Seated Statue of Hatshepsut",
-      "session_id": "72e906bc-95ab-4252-bbca-127e0044bf69",
-      "epoch_no": 5,
+      "session_id": "d4289232-238c-445c-b7f9-9413527c1244",
+      "epoch_no": 22,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 930,
@@ -24,14 +24,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 0.0,
+      "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T20:01:50.203965+00:00",
-        "started_at": "2026-12-11T20:01:50.213558+00:00",
-        "first_progress_at": "2026-12-11T20:01:50.224332+00:00",
-        "finished_at": "2026-12-11T20:01:54.440932+00:00",
+        "created_at": "2026-12-11T22:55:01.916274+00:00",
+        "started_at": "2026-12-11T22:55:01.924760+00:00",
+        "first_progress_at": "2026-12-11T22:55:01.931512+00:00",
+        "finished_at": "2026-12-11T22:55:06.112147+00:00",
         "attempt": 1,
-        "worker_id": "analysis-25e7626654ae"
+        "worker_id": "analysis-2918c386dd1e"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -63,7 +63,7 @@
         "mask_kind": "ai",
         "mask_sha256": "6d003c72c8515e40079d9e0fdf34b6f638f7b289447e3dad962e6e7b34542feb"
       },
-      "report_pdf_bytes": 4857,
+      "report_pdf_bytes": 4858,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -74,24 +74,50 @@
           "mapping_error_tau_px": 1.0,
           "crack_faces": 102,
           "note": "All validated crack pixels fall on proxy faces.",
-          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+          "surface_scale": {
+            "mm_per_px": 1.6111,
+            "relative_uncertainty": 0.05,
+            "catalog_height_mm": 2299.0,
+            "statue_height_px": 1427,
+            "derivation": "catalog height / statue height in the photograph (simulated scale)",
+            "label": "SIMULATED - fixture scale, not a calibrated scan"
+          },
+          "mapped_rows": null
         },
         "job": "COMPLETED"
+      },
+      "twin_surface": {
+        "length_mm": 740.91,
+        "length_uncertainty_mm": 37.17,
+        "mean_width_mm": 6.6,
+        "max_width_mm": 11.62,
+        "width_uncertainty_mm": 1.09,
+        "mapped_regions": 4,
+        "unmapped_regions": 0
       },
       "restoration": {
         "outside_changed_pixels": 0,
         "inside_changed_pixels": 1681
       },
       "publication": {
-        "package_id": "8ee45a6a-2b9b-4622-a67c-0454a541968d",
-        "job": "COMPLETED"
+        "package_id": "5e443ffe-0374-46fb-af1d-d4c9cd23a1c1",
+        "job": "COMPLETED",
+        "file_roles": [
+          "content",
+          "crack_layer",
+          "exhibit_content",
+          "narration",
+          "twin"
+        ],
+        "restoration_included": false
       }
     },
     {
       "case_id": "2",
       "title": "Statue of a Seated Man in a Cloak",
-      "session_id": "281423f2-10b2-4e4f-ae6b-75c2cfc44798",
-      "epoch_no": 6,
+      "session_id": "46a28772-f9d0-415b-bf9a-71bf2d5b474f",
+      "epoch_no": 21,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1067,
@@ -106,14 +132,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 1.0,
+      "qc_job_seconds": 0.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T20:02:15.570066+00:00",
-        "started_at": "2026-12-11T20:02:15.577951+00:00",
-        "first_progress_at": "2026-12-11T20:02:15.585847+00:00",
-        "finished_at": "2026-12-11T20:02:19.755726+00:00",
+        "created_at": "2026-12-11T22:55:27.235694+00:00",
+        "started_at": "2026-12-11T22:55:27.244248+00:00",
+        "first_progress_at": "2026-12-11T22:55:27.251697+00:00",
+        "finished_at": "2026-12-11T22:55:31.446684+00:00",
         "attempt": 1,
-        "worker_id": "analysis-5bfe6eeafc80"
+        "worker_id": "analysis-2918c386dd1e"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -145,7 +171,7 @@
         "mask_kind": "edited",
         "mask_sha256": "28b0b3091933ee1d58142d83b01e30937d7d040df45c1712a8bea6c7a283dca9"
       },
-      "report_pdf_bytes": 4888,
+      "report_pdf_bytes": 4894,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -156,24 +182,51 @@
           "mapping_error_tau_px": 1.0,
           "crack_faces": 79,
           "note": "All validated crack pixels fall on proxy faces.",
-          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+          "surface_scale": {
+            "mm_per_px": 0.2428,
+            "relative_uncertainty": 0.05,
+            "catalog_height_mm": 310.0,
+            "statue_height_px": 1277,
+            "derivation": "catalog height / statue height in the photograph (simulated scale)",
+            "label": "SIMULATED - fixture scale, not a calibrated scan"
+          },
+          "mapped_rows": null
         },
         "job": "COMPLETED"
+      },
+      "twin_surface": {
+        "length_mm": 91.14,
+        "length_uncertainty_mm": 4.59,
+        "mean_width_mm": 0.91,
+        "max_width_mm": 1.54,
+        "width_uncertainty_mm": 0.17,
+        "mapped_regions": 6,
+        "unmapped_regions": 0
       },
       "restoration": {
         "outside_changed_pixels": 0,
         "inside_changed_pixels": 1242
       },
       "publication": {
-        "package_id": "f23024c9-f080-4966-a3c0-5dbedc33aef1",
-        "job": "COMPLETED"
+        "package_id": "bd672eae-849b-4b6d-8210-a45f7725fa3f",
+        "job": "COMPLETED",
+        "file_roles": [
+          "content",
+          "crack_layer",
+          "exhibit_content",
+          "narration",
+          "restoration_hypothesis",
+          "twin"
+        ],
+        "restoration_included": true
       }
     },
     {
       "case_id": "3",
       "title": "Seated Statue of King Menkaure",
-      "session_id": "872cb62f-2301-4ed6-b549-515ba2984840",
-      "epoch_no": 5,
+      "session_id": "f536ccfa-d39e-49f8-9b86-648d14912176",
+      "epoch_no": 14,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1048,
@@ -190,12 +243,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T20:02:40.627416+00:00",
-        "started_at": "2026-12-11T20:02:40.634139+00:00",
-        "first_progress_at": "2026-12-11T20:02:40.640333+00:00",
-        "finished_at": "2026-12-11T20:02:44.826355+00:00",
+        "created_at": "2026-12-11T22:55:56.652209+00:00",
+        "started_at": "2026-12-11T22:55:56.660712+00:00",
+        "first_progress_at": "2026-12-11T22:55:56.667445+00:00",
+        "finished_at": "2026-12-11T22:56:00.860532+00:00",
         "attempt": 1,
-        "worker_id": "analysis-5bfe6eeafc80"
+        "worker_id": "analysis-2918c386dd1e"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -227,7 +280,7 @@
         "mask_kind": "edited",
         "mask_sha256": "d7a57071899210a6accc9d32bd3885131e64d1fc610d596dade700a35745ecd5"
       },
-      "report_pdf_bytes": 4845,
+      "report_pdf_bytes": 4848,
       "mapping": {
         "outcome": "Complete (empty layer)",
         "stats": {
@@ -238,21 +291,47 @@
           "mapping_error_tau_px": 1.0,
           "crack_faces": 0,
           "note": "Validated mask set is empty: Complete with an empty layer (no observed crack in the assessed region).",
-          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+          "surface_scale": {
+            "mm_per_px": 0.1422,
+            "relative_uncertainty": 0.05,
+            "catalog_height_mm": 200.0,
+            "statue_height_px": 1406,
+            "derivation": "catalog height / statue height in the photograph (simulated scale)",
+            "label": "SIMULATED - fixture scale, not a calibrated scan"
+          },
+          "mapped_rows": null
         },
         "job": "COMPLETED"
       },
+      "twin_surface": {
+        "length_mm": 0,
+        "length_uncertainty_mm": 0.0,
+        "mean_width_mm": 0.0,
+        "max_width_mm": 0.0,
+        "width_uncertainty_mm": 0.0,
+        "mapped_regions": 0,
+        "unmapped_regions": 0
+      },
       "restoration": "not applicable (validated empty mask)",
       "publication": {
-        "package_id": "f4f91f40-f77a-410c-acbf-086562b37331",
-        "job": "COMPLETED"
+        "package_id": "f23cc1c4-cd77-464d-9efa-ac9cf6a0acce",
+        "job": "COMPLETED",
+        "file_roles": [
+          "content",
+          "crack_layer",
+          "exhibit_content",
+          "narration",
+          "twin"
+        ],
+        "restoration_included": false
       }
     },
     {
       "case_id": "4",
       "title": "Large Kneeling Statue of Hatshepsut",
-      "session_id": "b0e50d49-8353-4deb-82c3-679d9195420e",
-      "epoch_no": 5,
+      "session_id": "dd602d88-4bf5-4ce5-85a8-5cfdc953bbce",
+      "epoch_no": 15,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 912,
@@ -269,12 +348,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T20:03:01.789691+00:00",
-        "started_at": "2026-12-11T20:03:01.798110+00:00",
-        "first_progress_at": "2026-12-11T20:03:01.804316+00:00",
-        "finished_at": "2026-12-11T20:03:05.967427+00:00",
+        "created_at": "2026-12-11T22:56:17.886621+00:00",
+        "started_at": "2026-12-11T22:56:17.895262+00:00",
+        "first_progress_at": "2026-12-11T22:56:17.902580+00:00",
+        "finished_at": "2026-12-11T22:56:22.072182+00:00",
         "attempt": 1,
-        "worker_id": "analysis-25e7626654ae"
+        "worker_id": "analysis-f73b9ff69270"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -306,7 +385,7 @@
         "mask_kind": "ai",
         "mask_sha256": "a881fe95474f64b91f72b724c9ed7d87888e557854c33412972db039bf66a26d"
       },
-      "report_pdf_bytes": 4862,
+      "report_pdf_bytes": 4863,
       "mapping": {
         "outcome": "Partial",
         "stats": {
@@ -317,24 +396,50 @@
           "mapping_error_tau_px": 1.0,
           "crack_faces": 47,
           "note": "Scripted partial outcome: the lower part of the image is treated as outside the verified registration.",
-          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+          "surface_scale": {
+            "mm_per_px": 2.0736,
+            "relative_uncertainty": 0.05,
+            "catalog_height_mm": 2959.0,
+            "statue_height_px": 1427,
+            "derivation": "catalog height / statue height in the photograph (simulated scale)",
+            "label": "SIMULATED - fixture scale, not a calibrated scan"
+          },
+          "mapped_rows": 830
         },
         "job": "COMPLETED"
+      },
+      "twin_surface": {
+        "length_mm": 438.59,
+        "length_uncertainty_mm": 22.97,
+        "mean_width_mm": 9.01,
+        "max_width_mm": 14.95,
+        "width_uncertainty_mm": 2.22,
+        "mapped_regions": 3,
+        "unmapped_regions": 1
       },
       "restoration": {
         "outside_changed_pixels": 0,
         "inside_changed_pixels": 1453
       },
       "publication": {
-        "package_id": "1c16ba9b-a94b-4ea3-9d11-3ee5360e1965",
-        "job": "COMPLETED"
+        "package_id": "8f880f35-1690-4936-adfe-610783d35364",
+        "job": "COMPLETED",
+        "file_roles": [
+          "content",
+          "crack_layer",
+          "exhibit_content",
+          "narration",
+          "twin"
+        ],
+        "restoration_included": false
       }
     },
     {
       "case_id": "5",
       "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
-      "session_id": "7e754a95-ec88-4309-981b-e04f3c7f5ef5",
-      "epoch_no": 5,
+      "session_id": "582a6698-b127-4228-9853-0146c4276539",
+      "epoch_no": 15,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 713,
@@ -351,12 +456,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T20:03:26.743579+00:00",
-        "started_at": "2026-12-11T20:03:26.750736+00:00",
-        "first_progress_at": "2026-12-11T20:03:26.756680+00:00",
-        "finished_at": "2026-12-11T20:03:30.906818+00:00",
+        "created_at": "2026-12-11T22:56:42.918824+00:00",
+        "started_at": "2026-12-11T22:56:42.926346+00:00",
+        "first_progress_at": "2026-12-11T22:56:42.933670+00:00",
+        "finished_at": "2026-12-11T22:56:47.092672+00:00",
         "attempt": 1,
-        "worker_id": "analysis-25e7626654ae"
+        "worker_id": "analysis-f73b9ff69270"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -388,7 +493,7 @@
         "mask_kind": "ai",
         "mask_sha256": "f09b0f9c704f3f9672f93d351a7a64819fd8519dc31c378a7577b88d6d953c1f"
       },
-      "report_pdf_bytes": 4896,
+      "report_pdf_bytes": 4904,
       "mapping": {
         "outcome": "Failed",
         "stats": {
@@ -399,7 +504,9 @@
           "mapping_error_tau_px": 1.0,
           "crack_faces": 0,
           "note": "Scripted failure: registration was verified (0.64 px), but the crack-projection error (2.31 px) exceeds tau = 1.0 px, so no crack layer is produced and the twin is unchanged.",
-          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+          "surface_scale": null,
+          "mapped_rows": null
         },
         "job": "COMPLETED"
       },
@@ -412,8 +519,8 @@
     {
       "case_id": "6",
       "title": "Recumbent Lion",
-      "session_id": "22621685-7ea2-4620-985e-455eb55571f6",
-      "epoch_no": 4,
+      "session_id": "81c72d2d-b3a6-477a-bf56-0be89857c019",
+      "epoch_no": 9,
       "qc": {
         "verdict": "unusable",
         "width": 520,
@@ -429,7 +536,7 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 0.0,
+      "qc_job_seconds": 1.0,
       "outcome": "rejected at B1 QC (recapture required)"
     }
   ],
@@ -438,9 +545,9 @@
   },
   "audit_chain": {
     "valid": true,
-    "checked": 723,
+    "checked": 2781,
     "first_bad_seq": null,
-    "head": "98dbea3c00026334e1804a246dff0e4a3280524771d96da60042745a7d254d76"
+    "head": "2f1553d6a8cf5d4bd91e7576b91f5ef9d5bc7fac4a09b0f30eaf744d842cba9b"
   },
   "checks": [
     {
@@ -642,7 +749,7 @@
       "check": "twin-surface re-measurement only after Complete/Partial mapping",
       "passed": true,
       "detail": [
-        "not_supported"
+        "measured"
       ]
     },
     {
@@ -653,7 +760,36 @@
     },
     {
       "case": "1",
+      "check": "twin-surface record measured in mm with uncertainty, labelled simulated",
+      "passed": true,
+      "detail": {
+        "length_mm": 740.91,
+        "length_uncertainty_mm": 37.17,
+        "max_width_mm": 11.62,
+        "width_uncertainty_mm": 1.09
+      }
+    },
+    {
+      "case": "1",
+      "check": "twin-surface record traces to the validated twin, crack layer and GF mask versions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "complete layer: every validated crack region measured",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
       "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "new report version includes the twin-surface measurement",
       "passed": true,
       "detail": null
     },
@@ -716,6 +852,24 @@
     {
       "case": "1",
       "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "publication without restoration: package has no hypothesis",
+      "passed": true,
+      "detail": [
+        "content",
+        "crack_layer",
+        "exhibit_content",
+        "narration",
+        "twin"
+      ]
+    },
+    {
+      "case": "1",
+      "check": "publication leaves the documentation twin unchanged",
       "passed": true,
       "detail": null
     },
@@ -944,7 +1098,7 @@
       "check": "twin-surface re-measurement only after Complete/Partial mapping",
       "passed": true,
       "detail": [
-        "not_supported"
+        "measured"
       ]
     },
     {
@@ -955,7 +1109,36 @@
     },
     {
       "case": "2",
+      "check": "twin-surface record measured in mm with uncertainty, labelled simulated",
+      "passed": true,
+      "detail": {
+        "length_mm": 91.14,
+        "length_uncertainty_mm": 4.59,
+        "max_width_mm": 1.54,
+        "width_uncertainty_mm": 0.17
+      }
+    },
+    {
+      "case": "2",
+      "check": "twin-surface record traces to the validated twin, crack layer and GF mask versions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "complete layer: every validated crack region measured",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
       "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "new report version includes the twin-surface measurement",
       "passed": true,
       "detail": null
     },
@@ -1007,6 +1190,80 @@
     },
     {
       "case": "2",
+      "check": "visitor pack refuses a restoration hypothesis without GR approval",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "restoration_not_approved",
+        "title": "Only a GR-approved restoration hypothesis can be included in a visitor pack"
+      }
+    },
+    {
+      "case": "2",
+      "check": "only the Museum Curator attaches restoration to a visitor pack (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission pack.prepare"
+      }
+    },
+    {
+      "case": "2",
+      "check": "GR-approved hypothesis attached with provenance and HYPOTHESIS label",
+      "passed": true,
+      "detail": {
+        "candidate_id": "9f97af2c-ed79-4615-b180-7af5e6e55abd",
+        "capture_id": "67fc590b-474f-48d2-93c1-46ce7548ccd6",
+        "source_mask_version_id": "198d7530-9db3-47fd-9779-78634eec8289",
+        "object_key": "output/30.8.73/46a28772-f9d0-415b-bf9a-71bf2d5b474f/B08_restoration/67fc590b-474f-48d2-93c1-46ce7548ccd6/9f97af2c-ed79-4615-b180-7af5e6e55abd/candidate.png",
+        "sha256": "035dc7c0e81dc7c3bff0dcdbe82a7aeb59d0589f793c7f43c70c66a1d7ee5b55",
+        "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
+        "provider": "fixture-restoration@1.0.0",
+        "gr_approval_id": "10e6278d-4e19-4d32-84e4-91d0e62f4cc4",
+        "gr_decided_by": "37dd092c-f17c-44f7-8bc9-b27b3655d0c4",
+        "label": "HYPOTHESIS - virtual restoration, not evidence of the original appearance"
+      }
+    },
+    {
+      "case": "2",
+      "check": "restoration refusal and attachment are both audited",
+      "passed": true,
+      "detail": [
+        [
+          "pack.prepare",
+          "denied"
+        ],
+        [
+          "pack.prepare",
+          "ok"
+        ],
+        [
+          "pack.prerequisites_met",
+          "ok"
+        ],
+        [
+          "pack.restoration_refused",
+          "denied"
+        ],
+        [
+          "pack.restoration_set",
+          "ok"
+        ]
+      ]
+    },
+    {
+      "case": "2",
+      "check": "the GP curator cannot change the pack's restoration (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "2",
       "check": "preparing curator cannot approve GP (separation of duties)",
       "passed": true,
       "detail": {
@@ -1017,7 +1274,48 @@
     },
     {
       "case": "2",
+      "check": "GP approves the content hash that covers the restoration reference",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "restoration is locked after GP (frozen pack)",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "invalid_state",
+        "title": "Pack is approved"
+      }
+    },
+    {
+      "case": "2",
       "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "signed package includes the GR-approved hypothesis after GP",
+      "passed": true,
+      "detail": [
+        "content",
+        "crack_layer",
+        "exhibit_content",
+        "narration",
+        "restoration_hypothesis",
+        "twin"
+      ]
+    },
+    {
+      "case": "2",
+      "check": "restoration hypothesis never enters B7 conservation evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "publication leaves the documentation twin unchanged",
       "passed": true,
       "detail": null
     },
@@ -1257,7 +1555,36 @@
     },
     {
       "case": "3",
+      "check": "twin-surface record measured in mm with uncertainty, labelled simulated",
+      "passed": true,
+      "detail": {
+        "length_mm": 0,
+        "length_uncertainty_mm": 0.0,
+        "max_width_mm": 0.0,
+        "width_uncertainty_mm": 0.0
+      }
+    },
+    {
+      "case": "3",
+      "check": "twin-surface record traces to the validated twin, crack layer and GF mask versions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "validated empty layer gives 0 mm and no regions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
       "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "new report version includes the twin-surface measurement",
       "passed": true,
       "detail": null
     },
@@ -1302,6 +1629,24 @@
     {
       "case": "3",
       "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "publication without restoration: package has no hypothesis",
+      "passed": true,
+      "detail": [
+        "content",
+        "crack_layer",
+        "exhibit_content",
+        "narration",
+        "twin"
+      ]
+    },
+    {
+      "case": "3",
+      "check": "publication leaves the documentation twin unchanged",
       "passed": true,
       "detail": null
     },
@@ -1504,7 +1849,7 @@
       "check": "twin-surface re-measurement only after Complete/Partial mapping",
       "passed": true,
       "detail": [
-        "not_supported"
+        "measured"
       ]
     },
     {
@@ -1515,7 +1860,40 @@
     },
     {
       "case": "4",
+      "check": "twin-surface record measured in mm with uncertainty, labelled simulated",
+      "passed": true,
+      "detail": {
+        "length_mm": 438.59,
+        "length_uncertainty_mm": 22.97,
+        "max_width_mm": 14.95,
+        "width_uncertainty_mm": 2.22
+      }
+    },
+    {
+      "case": "4",
+      "check": "twin-surface record traces to the validated twin, crack layer and GF mask versions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "partial layer: only regions in the mapped part are measured",
+      "passed": true,
+      "detail": [
+        3,
+        1,
+        830
+      ]
+    },
+    {
+      "case": "4",
       "check": "new evidence creates a new report version with the crack layer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "new report version includes the twin-surface measurement",
       "passed": true,
       "detail": null
     },
@@ -1578,6 +1956,24 @@
     {
       "case": "4",
       "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "publication without restoration: package has no hypothesis",
+      "passed": true,
+      "detail": [
+        "content",
+        "crack_layer",
+        "exhibit_content",
+        "narration",
+        "twin"
+      ]
+    },
+    {
+      "case": "4",
+      "check": "publication leaves the documentation twin unchanged",
       "passed": true,
       "detail": null
     },
@@ -1789,6 +2185,12 @@
     },
     {
       "case": "5",
+      "check": "failed mapping creates no twin-surface measurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
       "check": "failed mapping adds no new report evidence",
       "passed": true,
       "detail": {
@@ -1903,9 +2305,9 @@
       "passed": true,
       "detail": {
         "valid": true,
-        "checked": 723,
+        "checked": 2781,
         "first_bad_seq": null,
-        "head": "98dbea3c00026334e1804a246dff0e4a3280524771d96da60042745a7d254d76"
+        "head": "2f1553d6a8cf5d4bd91e7576b91f5ef9d5bc7fac4a09b0f30eaf744d842cba9b"
       }
     },
     {

@@ -1,4 +1,3 @@
-DeprecationWarning: The option 'config' is deprecated. Pass the config file as a positional argument instead.
 =============
 Import Linter
 =============
@@ -8,7 +7,7 @@ Import Linter
 Contracts
 ---------
 
-Analyzed 93 files, 362 dependencies.
+Analyzed 93 files, 366 dependencies.
 ------------------------------------
 
 Kernel and ports below modules; modules below the composition root KEPT

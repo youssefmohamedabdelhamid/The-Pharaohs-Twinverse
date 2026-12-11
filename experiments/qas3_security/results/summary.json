@@ -2,14 +2,14 @@
   "attempts": 50,
   "rejected": 50,
   "logged_within_1s": 50,
-  "logged_p95_s": 0.0435,
-  "logged_max_s": 0.0899,
+  "logged_p95_s": 0.0545,
+  "logged_max_s": 0.1038,
   "status_codes": {
     "401": 10,
     "403": 40
   },
   "audit_chain_valid": true,
-  "audit_events_checked": 1148,
+  "audit_events_checked": 1609,
   "records_unchanged": true,
   "pass": true,
   "environment": {
@@ -19,8 +19,8 @@
     "mem": "",
     "docker": "29.10.1",
     "docker_engine_cpus": "20",
-    "docker_engine_mem_bytes": "2054361088",
-    "containers": "core-api Up 21 minutes (healthy)\nexhibit Up 21 minutes (healthy)\nobjectstore Up 14 minutes (healthy)\npostgres Up 21 minutes (healthy)\nredis Up 21 minutes (healthy)\nweb Up 21 minutes (healthy)\nworker-analysis Up 3 minutes (healthy)\nworker-analysis Up About a minute (healthy)\nworker-knowledge Up 21 minutes (healthy)\nworker-twin Up 21 minutes (healthy)",
+    "docker_engine_mem_bytes": "4150456320",
+    "containers": "core-api Up 8 minutes (healthy)\nexhibit Up 8 minutes (healthy)\nobjectstore Up About an hour (healthy)\npostgres Up About an hour (healthy)\nredis Up About an hour (healthy)\nweb Up 8 minutes (healthy)\nworker-analysis Up 8 minutes (healthy)\nworker-analysis Up 8 minutes (healthy)\nworker-knowledge Up 8 minutes (healthy)\nworker-twin Up 8 minutes (healthy)",
     "note": "CPU only, no GPU. AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
   }
 }

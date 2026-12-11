@@ -51,7 +51,7 @@ export default function App() {
       <main>
         <div className="demo-banner" role="note">
           PROTOTYPE · AI, 3D and restoration outputs are prepared fixtures for the demonstration dataset, not results
-          of trained models. Measurements are image-plane pixels (NOT CALIBRATED).
+          of trained models. Image-plane measurements are pixels (NOT CALIBRATED); twin-surface millimetres are SIMULATED.
         </div>
         <Routes>
           <Route path="/" element={<Dashboard />} />

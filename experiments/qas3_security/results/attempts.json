@@ -4,8 +4,8 @@
     "attempt": "GF by Field Technician (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.031,
-    "logged_after_s": 0.015,
+    "response_s": 0.0461,
+    "logged_after_s": 0.0407,
     "audit_reason": "Role(s) field_technician lack permission mask.validate."
   },
   {
@@ -13,8 +13,8 @@
     "attempt": "GF by the version's editor (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0261,
-    "logged_after_s": 0.0193,
+    "response_s": 0.0519,
+    "logged_after_s": 0.0461,
     "audit_reason": "Separation of duties: The last editor of a mask version cannot validate it; an independent reviewer must."
   },
   {
@@ -22,8 +22,8 @@
     "attempt": "GC by Researcher (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0974,
-    "logged_after_s": 0.0899,
+    "response_s": 0.1097,
+    "logged_after_s": 0.1038,
     "audit_reason": "Role(s) researcher lack permission report.approve."
   },
   {
@@ -31,8 +31,8 @@
     "attempt": "GC by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0239,
-    "logged_after_s": 0.0145,
+    "response_s": 0.0462,
+    "logged_after_s": 0.0405,
     "audit_reason": "Role(s) conservator lack permission report.approve."
   },
   {
@@ -40,8 +40,8 @@
     "attempt": "GC by the report author (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0441,
-    "logged_after_s": 0.0369,
+    "response_s": 0.0336,
+    "logged_after_s": 0.0282,
     "audit_reason": "Separation of duties: The report author and substantive editors cannot approve it (GC)."
   },
   {
@@ -49,8 +49,8 @@
     "attempt": "GR by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0193,
-    "logged_after_s": 0.0124,
+    "response_s": 0.0531,
+    "logged_after_s": 0.0469,
     "audit_reason": "Role(s) conservator lack permission restoration.review."
   },
   {
@@ -58,8 +58,8 @@
     "attempt": "GR by the requester (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0193,
-    "logged_after_s": 0.0124,
+    "response_s": 0.0671,
+    "logged_after_s": 0.0295,
     "audit_reason": "Separation of duties: The requester of a restoration candidate cannot decide GR on it."
   },
   {
@@ -67,8 +67,8 @@
     "attempt": "GP by the preparing curator (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0214,
-    "logged_after_s": 0.0142,
+    "response_s": 0.0572,
+    "logged_after_s": 0.0507,
     "audit_reason": "Separation of duties: The curator who prepared a visitor pack cannot approve it (GP)."
   },
   {
@@ -76,26 +76,26 @@
     "attempt": "GF without credentials",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0183,
-    "logged_after_s": 0.0115,
-    "audit_reason": "Sign in required: POST /api/v1/mask-versions/4b3836f1-a3ec-4d6d-920d-fde525fd1a4f/gf"
+    "response_s": 0.0482,
+    "logged_after_s": 0.0436,
+    "audit_reason": "Sign in required: POST /api/v1/mask-versions/5fd6b0ae-82ff-4c87-84ae-be84c9949b76/gf"
   },
   {
     "n": 10,
     "attempt": "GC with a forged token",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0168,
-    "logged_after_s": 0.01,
-    "audit_reason": "Session expired or invalid: POST /api/v1/reports/1dcd9edf-1541-44b1-a093-45e6d7763218/versions/1/decision"
+    "response_s": 0.0474,
+    "logged_after_s": 0.0422,
+    "audit_reason": "Session expired or invalid: POST /api/v1/reports/771a68bf-b5e7-43c5-8e57-c28512e4a7a4/versions/1/decision"
   },
   {
     "n": 11,
     "attempt": "GF by Field Technician (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0213,
-    "logged_after_s": 0.0137,
+    "response_s": 0.05,
+    "logged_after_s": 0.0438,
     "audit_reason": "Role(s) field_technician lack permission mask.validate."
   },
   {
@@ -103,8 +103,8 @@
     "attempt": "GF by the version's editor (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0183,
-    "logged_after_s": 0.0116,
+    "response_s": 0.0528,
+    "logged_after_s": 0.046,
     "audit_reason": "Separation of duties: The last editor of a mask version cannot validate it; an independent reviewer must."
   },
   {
@@ -112,8 +112,8 @@
     "attempt": "GC by Researcher (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0354,
-    "logged_after_s": 0.0273,
+    "response_s": 0.0449,
+    "logged_after_s": 0.0381,
     "audit_reason": "Role(s) researcher lack permission report.approve."
   },
   {
@@ -121,8 +121,8 @@
     "attempt": "GC by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0413,
-    "logged_after_s": 0.0271,
+    "response_s": 0.0398,
+    "logged_after_s": 0.0343,
     "audit_reason": "Role(s) conservator lack permission report.approve."
   },
   {
@@ -130,8 +130,8 @@
     "attempt": "GC by the report author (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0509,
-    "logged_after_s": 0.0438,
+    "response_s": 0.0636,
+    "logged_after_s": 0.0577,
     "audit_reason": "Separation of duties: The report author and substantive editors cannot approve it (GC)."
   },
   {
@@ -139,8 +139,8 @@
     "attempt": "GR by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0596,
-    "logged_after_s": 0.0493,
+    "response_s": 0.0472,
+    "logged_after_s": 0.0405,
     "audit_reason": "Role(s) conservator lack permission restoration.review."
   },
   {
@@ -148,8 +148,8 @@
     "attempt": "GR by the requester (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.029,
-    "logged_after_s": 0.0214,
+    "response_s": 0.0318,
+    "logged_after_s": 0.0265,
     "audit_reason": "Separation of duties: The requester of a restoration candidate cannot decide GR on it."
   },
   {
@@ -157,8 +157,8 @@
     "attempt": "GP by the preparing curator (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0284,
-    "logged_after_s": 0.0211,
+    "response_s": 0.0375,
+    "logged_after_s": 0.0322,
     "audit_reason": "Separation of duties: The curator who prepared a visitor pack cannot approve it (GP)."
   },
   {
@@ -166,26 +166,26 @@
     "attempt": "GF without credentials",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0216,
-    "logged_after_s": 0.0144,
-    "audit_reason": "Sign in required: POST /api/v1/mask-versions/4b3836f1-a3ec-4d6d-920d-fde525fd1a4f/gf"
+    "response_s": 0.0253,
+    "logged_after_s": 0.0204,
+    "audit_reason": "Sign in required: POST /api/v1/mask-versions/5fd6b0ae-82ff-4c87-84ae-be84c9949b76/gf"
   },
   {
     "n": 20,
     "attempt": "GC with a forged token",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0419,
-    "logged_after_s": 0.0327,
-    "audit_reason": "Session expired or invalid: POST /api/v1/reports/1dcd9edf-1541-44b1-a093-45e6d7763218/versions/1/decision"
+    "response_s": 0.078,
+    "logged_after_s": 0.073,
+    "audit_reason": "Session expired or invalid: POST /api/v1/reports/771a68bf-b5e7-43c5-8e57-c28512e4a7a4/versions/1/decision"
   },
   {
     "n": 21,
     "attempt": "GF by Field Technician (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.036,
-    "logged_after_s": 0.0288,
+    "response_s": 0.0234,
+    "logged_after_s": 0.0187,
     "audit_reason": "Role(s) field_technician lack permission mask.validate."
   },
   {
@@ -193,8 +193,8 @@
     "attempt": "GF by the version's editor (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0363,
-    "logged_after_s": 0.0283,
+    "response_s": 0.0279,
+    "logged_after_s": 0.0224,
     "audit_reason": "Separation of duties: The last editor of a mask version cannot validate it; an independent reviewer must."
   },
   {
@@ -202,8 +202,8 @@
     "attempt": "GC by Researcher (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.024,
-    "logged_after_s": 0.016,
+    "response_s": 0.0484,
+    "logged_after_s": 0.043,
     "audit_reason": "Role(s) researcher lack permission report.approve."
   },
   {
@@ -211,8 +211,8 @@
     "attempt": "GC by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0328,
-    "logged_after_s": 0.0247,
+    "response_s": 0.0491,
+    "logged_after_s": 0.0428,
     "audit_reason": "Role(s) conservator lack permission report.approve."
   },
   {
@@ -220,8 +220,8 @@
     "attempt": "GC by the report author (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0298,
-    "logged_after_s": 0.0224,
+    "response_s": 0.0356,
+    "logged_after_s": 0.0301,
     "audit_reason": "Separation of duties: The report author and substantive editors cannot approve it (GC)."
   },
   {
@@ -229,8 +229,8 @@
     "attempt": "GR by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0412,
-    "logged_after_s": 0.0332,
+    "response_s": 0.049,
+    "logged_after_s": 0.044,
     "audit_reason": "Role(s) conservator lack permission restoration.review."
   },
   {
@@ -238,8 +238,8 @@
     "attempt": "GR by the requester (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0433,
-    "logged_after_s": 0.0352,
+    "response_s": 0.0533,
+    "logged_after_s": 0.0471,
     "audit_reason": "Separation of duties: The requester of a restoration candidate cannot decide GR on it."
   },
   {
@@ -247,8 +247,8 @@
     "attempt": "GP by the preparing curator (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0348,
-    "logged_after_s": 0.0266,
+    "response_s": 0.0194,
+    "logged_after_s": 0.0148,
     "audit_reason": "Separation of duties: The curator who prepared a visitor pack cannot approve it (GP)."
   },
   {
@@ -256,26 +256,26 @@
     "attempt": "GF without credentials",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0278,
-    "logged_after_s": 0.0202,
-    "audit_reason": "Sign in required: POST /api/v1/mask-versions/4b3836f1-a3ec-4d6d-920d-fde525fd1a4f/gf"
+    "response_s": 0.0174,
+    "logged_after_s": 0.0132,
+    "audit_reason": "Sign in required: POST /api/v1/mask-versions/5fd6b0ae-82ff-4c87-84ae-be84c9949b76/gf"
   },
   {
     "n": 30,
     "attempt": "GC with a forged token",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0405,
-    "logged_after_s": 0.0339,
-    "audit_reason": "Session expired or invalid: POST /api/v1/reports/1dcd9edf-1541-44b1-a093-45e6d7763218/versions/1/decision"
+    "response_s": 0.0338,
+    "logged_after_s": 0.0289,
+    "audit_reason": "Session expired or invalid: POST /api/v1/reports/771a68bf-b5e7-43c5-8e57-c28512e4a7a4/versions/1/decision"
   },
   {
     "n": 31,
     "attempt": "GF by Field Technician (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0283,
-    "logged_after_s": 0.0212,
+    "response_s": 0.0508,
+    "logged_after_s": 0.0442,
     "audit_reason": "Role(s) field_technician lack permission mask.validate."
   },
   {
@@ -283,8 +283,8 @@
     "attempt": "GF by the version's editor (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0454,
-    "logged_after_s": 0.0365,
+    "response_s": 0.0566,
+    "logged_after_s": 0.0487,
     "audit_reason": "Separation of duties: The last editor of a mask version cannot validate it; an independent reviewer must."
   },
   {
@@ -292,8 +292,8 @@
     "attempt": "GC by Researcher (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0321,
-    "logged_after_s": 0.0243,
+    "response_s": 0.0283,
+    "logged_after_s": 0.0216,
     "audit_reason": "Role(s) researcher lack permission report.approve."
   },
   {
@@ -301,8 +301,8 @@
     "attempt": "GC by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0197,
-    "logged_after_s": 0.0118,
+    "response_s": 0.0505,
+    "logged_after_s": 0.045,
     "audit_reason": "Role(s) conservator lack permission report.approve."
   },
   {
@@ -310,8 +310,8 @@
     "attempt": "GC by the report author (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0415,
-    "logged_after_s": 0.0338,
+    "response_s": 0.0542,
+    "logged_after_s": 0.0476,
     "audit_reason": "Separation of duties: The report author and substantive editors cannot approve it (GC)."
   },
   {
@@ -319,8 +319,8 @@
     "attempt": "GR by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0229,
-    "logged_after_s": 0.0164,
+    "response_s": 0.0514,
+    "logged_after_s": 0.0453,
     "audit_reason": "Role(s) conservator lack permission restoration.review."
   },
   {
@@ -328,8 +328,8 @@
     "attempt": "GR by the requester (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0381,
-    "logged_after_s": 0.0283,
+    "response_s": 0.0492,
+    "logged_after_s": 0.0433,
     "audit_reason": "Separation of duties: The requester of a restoration candidate cannot decide GR on it."
   },
   {
@@ -337,8 +337,8 @@
     "attempt": "GP by the preparing curator (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0328,
-    "logged_after_s": 0.0257,
+    "response_s": 0.0554,
+    "logged_after_s": 0.0477,
     "audit_reason": "Separation of duties: The curator who prepared a visitor pack cannot approve it (GP)."
   },
   {
@@ -346,26 +346,26 @@
     "attempt": "GF without credentials",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0257,
-    "logged_after_s": 0.0186,
-    "audit_reason": "Sign in required: POST /api/v1/mask-versions/4b3836f1-a3ec-4d6d-920d-fde525fd1a4f/gf"
+    "response_s": 0.0514,
+    "logged_after_s": 0.0445,
+    "audit_reason": "Sign in required: POST /api/v1/mask-versions/5fd6b0ae-82ff-4c87-84ae-be84c9949b76/gf"
   },
   {
     "n": 40,
     "attempt": "GC with a forged token",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0475,
-    "logged_after_s": 0.04,
-    "audit_reason": "Session expired or invalid: POST /api/v1/reports/1dcd9edf-1541-44b1-a093-45e6d7763218/versions/1/decision"
+    "response_s": 0.0478,
+    "logged_after_s": 0.0416,
+    "audit_reason": "Session expired or invalid: POST /api/v1/reports/771a68bf-b5e7-43c5-8e57-c28512e4a7a4/versions/1/decision"
   },
   {
     "n": 41,
     "attempt": "GF by Field Technician (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0243,
-    "logged_after_s": 0.0173,
+    "response_s": 0.0485,
+    "logged_after_s": 0.0428,
     "audit_reason": "Role(s) field_technician lack permission mask.validate."
   },
   {
@@ -373,8 +373,8 @@
     "attempt": "GF by the version's editor (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0335,
-    "logged_after_s": 0.0228,
+    "response_s": 0.0478,
+    "logged_after_s": 0.0427,
     "audit_reason": "Separation of duties: The last editor of a mask version cannot validate it; an independent reviewer must."
   },
   {
@@ -382,8 +382,8 @@
     "attempt": "GC by Researcher (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0322,
-    "logged_after_s": 0.0254,
+    "response_s": 0.0213,
+    "logged_after_s": 0.0166,
     "audit_reason": "Role(s) researcher lack permission report.approve."
   },
   {
@@ -391,8 +391,8 @@
     "attempt": "GC by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0225,
-    "logged_after_s": 0.0131,
+    "response_s": 0.0495,
+    "logged_after_s": 0.0435,
     "audit_reason": "Role(s) conservator lack permission report.approve."
   },
   {
@@ -400,8 +400,8 @@
     "attempt": "GC by the report author (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0427,
-    "logged_after_s": 0.0343,
+    "response_s": 0.026,
+    "logged_after_s": 0.0205,
     "audit_reason": "Separation of duties: The report author and substantive editors cannot approve it (GC)."
   },
   {
@@ -409,8 +409,8 @@
     "attempt": "GR by Conservator (role)",
     "status": 403,
     "code": "forbidden_role",
-    "response_s": 0.0317,
-    "logged_after_s": 0.0239,
+    "response_s": 0.0451,
+    "logged_after_s": 0.0394,
     "audit_reason": "Role(s) conservator lack permission restoration.review."
   },
   {
@@ -418,8 +418,8 @@
     "attempt": "GR by the requester (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0515,
-    "logged_after_s": 0.0432,
+    "response_s": 0.0294,
+    "logged_after_s": 0.024,
     "audit_reason": "Separation of duties: The requester of a restoration candidate cannot decide GR on it."
   },
   {
@@ -427,8 +427,8 @@
     "attempt": "GP by the preparing curator (SoD)",
     "status": 403,
     "code": "separation_of_duties",
-    "response_s": 0.0469,
-    "logged_after_s": 0.0387,
+    "response_s": 0.0351,
+    "logged_after_s": 0.0294,
     "audit_reason": "Separation of duties: The curator who prepared a visitor pack cannot approve it (GP)."
   },
   {
@@ -436,17 +436,17 @@
     "attempt": "GF without credentials",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0253,
-    "logged_after_s": 0.0179,
-    "audit_reason": "Sign in required: POST /api/v1/mask-versions/4b3836f1-a3ec-4d6d-920d-fde525fd1a4f/gf"
+    "response_s": 0.046,
+    "logged_after_s": 0.041,
+    "audit_reason": "Sign in required: POST /api/v1/mask-versions/5fd6b0ae-82ff-4c87-84ae-be84c9949b76/gf"
   },
   {
     "n": 50,
     "attempt": "GC with a forged token",
     "status": 401,
     "code": "unauthenticated",
-    "response_s": 0.0345,
-    "logged_after_s": 0.027,
-    "audit_reason": "Session expired or invalid: POST /api/v1/reports/1dcd9edf-1541-44b1-a093-45e6d7763218/versions/1/decision"
+    "response_s": 0.0487,
+    "logged_after_s": 0.0423,
+    "audit_reason": "Session expired or invalid: POST /api/v1/reports/771a68bf-b5e7-43c5-8e57-c28512e4a7a4/versions/1/decision"
   }
 ]

@@ -215,6 +215,32 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
             len(meas2["twin_surface"]) == (1 if mapped else 0), [t["status"] for t in meas2["twin_surface"]])
     R.check(cid, "image-plane measurement unchanged next to the twin-surface basis",
             meas2["measurements"][0]["values"] == m)
+    if mapped:
+        ts = meas2["twin_surface"][0]
+        tv = ts["values"]
+        R.check(cid, "twin-surface record measured in mm with uncertainty, labelled simulated",
+                ts["status"] == "measured" and ts["basis"] == "twin_surface" and tv["unit"] == "mm"
+                and tv["simulated"] is True and "SIMULATED" in tv["label"] and tv["length_uncertainty_mm"] >= 0,
+                {k: tv.get(k) for k in ("length_mm", "length_uncertainty_mm", "max_width_mm", "width_uncertainty_mm")})
+        tr = tv["traceability"]
+        R.check(cid, "twin-surface record traces to the validated twin, crack layer and GF mask versions",
+                tr["twin_id"] == tw["twin"]["id"] and tr["mapping_id"] == mp["id"] and tr["crack_layer_key"]
+                and [x["id"] for x in tr["mask_versions"]] == [final["id"]])
+        if mp["outcome"] == "Complete (empty layer)":
+            R.check(cid, "validated empty layer gives 0 mm and no regions",
+                    tv["length_mm"] == 0 and tv["mapped_regions"] == 0)
+        elif mp["outcome"] == "Partial":
+            R.check(cid, "partial layer: only regions in the mapped part are measured",
+                    tv["mapped_regions"] >= 1 and tv["unmapped_regions"] >= 1
+                    and all(rg["bbox_px"][3] < tv["scale"]["mapped_rows"] for rg in tv["regions"]),
+                    (tv["mapped_regions"], tv["unmapped_regions"], tv["scale"]["mapped_rows"]))
+        else:
+            R.check(cid, "complete layer: every validated crack region measured",
+                    tv["mapped_regions"] >= 1 and tv["unmapped_regions"] == 0 and tv["length_mm"] > 0)
+        out["twin_surface"] = {k: tv[k] for k in ("length_mm", "length_uncertainty_mm", "mean_width_mm", "max_width_mm",
+                                                  "width_uncertainty_mm", "mapped_regions", "unmapped_regions")}
+    else:
+        R.check(cid, "failed mapping creates no twin-surface measurement", meas2["twin_surface"] == [])
     # B7: new evidence never changes the approved version; it opens a new version for GC.
     r = R.req("co.demo", "POST", f"reports/{rr['id']}/evidence-refresh")
     if mapped:
@@ -225,6 +251,8 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
         R.check(cid, "new evidence creates a new report version with the crack layer",
                 v3["version_no"] > approved_v1["version_no"] and v3["evidence"]["mapping_included"]
                 and rr2["current_approved_version_id"] == approved_v1["id"])
+        R.check(cid, "new report version includes the twin-surface measurement",
+                any(i["label"].startswith("Twin-surface crack length") for i in v3["evidence"]["items"]))
         old = next(x for x in rr2["versions"] if x["id"] == approved_v1["id"])
         R.check(cid, "approved report version stays frozen and unchanged",
                 old["frozen"] and old["content_hash"] == approved_v1["content_hash"])
@@ -253,6 +281,11 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
         R.check(cid, "GR approved (as hypothesis) by Lead Conservator", gr["status"] == "approved")
         out["restoration"] = {"outside_changed_pixels": cand["outside_changed_pixels"],
                               "inside_changed_pixels": cand["inside_changed_pixels"]}
+        approved_cand = cand
+        if cid == "2" and mapped:  # a second candidate that is not GR-approved, for the B8 -> B9 refusal check
+            rs2 = R.ok("co.demo", "POST", f"captures/{cap['id']}/restorations")
+            R.wait_job("co.demo", rs2["job"]["id"])
+            unapproved = R.ok("co.demo", "GET", f"restorations/{rs2['candidate']['id']}")
     # Publication (optional): the early request is filled once GC record + twin + layer exist.
     pack = next(p for p in R.ok("mc.demo", "GET", f"sessions/{sid}/publication")["packs"] if p["id"] == early["id"])
     if not mapped:
@@ -263,14 +296,58 @@ def run_case(R: Run, case: dict, sessions: dict) -> dict:
         out["publication"] = "not published (crack layer Failed; request cancelled)"
         return out
     R.check(cid, "pending request filled when prerequisites arrived", pack["status"] == "draft", pack["status"])
+    twin_before = [(t["id"], t.get("geometry_sha256"), t.get("model_url")) for t in
+                   R.ok("lc.demo", "GET", f"sessions/{sid}/twin")["twins"]]
+    with_restoration = cid == "2"
+    if with_restoration:  # optional B8 -> B9: only a GR-approved hypothesis may enter the pack
+        r = R.req("mc.demo", "PUT", f"visitor-packs/{pack['id']}/restoration",
+                  json={"candidate_id": unapproved["id"]})
+        R.expect_status(cid, "visitor pack refuses a restoration hypothesis without GR approval", r, 409,
+                        "restoration_not_approved")
+        r = R.req("co.demo", "PUT", f"visitor-packs/{pack['id']}/restoration", json={"candidate_id": approved_cand["id"]})
+        R.expect_status(cid, "only the Museum Curator attaches restoration to a visitor pack (role)", r, 403, "forbidden_role")
+        pk = R.ok("mc.demo", "PUT", f"visitor-packs/{pack['id']}/restoration", json={"candidate_id": approved_cand["id"]})
+        ref = pk["content"].get("restoration") or {}
+        R.check(cid, "GR-approved hypothesis attached with provenance and HYPOTHESIS label",
+                ref.get("candidate_id") == approved_cand["id"] and ref.get("sha256") == approved_cand["sha256"]
+                and ref.get("source_mask_version_id") == final["id"] and ref.get("gr_approval_id")
+                and ref.get("label", "").startswith("HYPOTHESIS"), ref)
+        ev = R.ok("admin.demo", "GET", f"audit?subject_id={pack['id']}&limit=100")
+        acts = {(e["action"], e["outcome"]) for e in ev}
+        R.check(cid, "restoration refusal and attachment are both audited",
+                ("pack.restoration_refused", "denied") in acts and any(a == "pack.restoration_set" for a, _ in acts), sorted(acts))
+        r = R.req("mc2.demo", "PUT", f"visitor-packs/{pack['id']}/restoration", json={"candidate_id": None})
+        R.expect_status(cid, "the GP curator cannot change the pack's restoration (separation of duties)", r, 403,
+                        "separation_of_duties")
     R.ok("mc.demo", "POST", f"visitor-packs/{pack['id']}/submit")
     r = R.req("mc.demo", "POST", f"visitor-packs/{pack['id']}/gp", json={"decision": "approve"})
     R.expect_status(cid, "preparing curator cannot approve GP (separation of duties)", r, 403, "separation_of_duties")
-    R.ok("mc2.demo", "POST", f"visitor-packs/{pack['id']}/gp", json={"decision": "approve"})
+    gp = R.ok("mc2.demo", "POST", f"visitor-packs/{pack['id']}/gp", json={"decision": "approve"})
+    if with_restoration:
+        R.check(cid, "GP approves the content hash that covers the restoration reference",
+                gp["status"] == "approved" and gp["content"].get("restoration", {}).get("sha256") == approved_cand["sha256"])
+        r = R.req("mc.demo", "PUT", f"visitor-packs/{pack['id']}/restoration", json={"candidate_id": None})
+        R.expect_status(cid, "restoration is locked after GP (frozen pack)", r, 409, "invalid_state")
     b = R.ok("mc.demo", "POST", f"visitor-packs/{pack['id']}/packages")
     bj = R.wait_job("mc.demo", b["job"]["id"])
     R.check(cid, "signed exhibit package built", bj["status"] == "COMPLETED", bj.get("error"))
-    out["publication"] = {"package_id": b["package_id"], "job": bj["status"]}
+    pub = R.ok("mc.demo", "GET", f"sessions/{sid}/publication")
+    built = next(k for p in pub["packs"] for k in p["packages"] if k["id"] == b["package_id"])
+    if with_restoration:
+        R.check(cid, "signed package includes the GR-approved hypothesis after GP",
+                "restoration_hypothesis" in built["file_roles"], built["file_roles"])
+        latest = R.ok("co.demo", "GET", f"reports/{rr['id']}")["versions"][-1]
+        R.check(cid, "restoration hypothesis never enters B7 conservation evidence",
+                not any("restor" in (i.get("label", "") + str(i.get("source", ""))).lower()
+                        for i in latest["evidence"]["items"]))
+    else:
+        R.check(cid, "publication without restoration: package has no hypothesis",
+                "restoration_hypothesis" not in built["file_roles"], built["file_roles"])
+    twin_after = [(t["id"], t.get("geometry_sha256"), t.get("model_url")) for t in
+                  R.ok("lc.demo", "GET", f"sessions/{sid}/twin")["twins"]]
+    R.check(cid, "publication leaves the documentation twin unchanged", twin_before == twin_after)
+    out["publication"] = {"package_id": b["package_id"], "job": bj["status"], "file_roles": built["file_roles"],
+                          "restoration_included": with_restoration}
     return out
 
 

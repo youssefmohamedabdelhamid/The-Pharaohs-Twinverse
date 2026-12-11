@@ -28,7 +28,7 @@ def save(fig, name):
 
 
 def qas1():
-    runs = [("baseline_2_analysis_workers", 2), ("scaled_5_analysis_workers", 5), ("scaled_10_analysis_workers", 10)]
+    runs = [("after_td11_2_analysis_workers", 2), ("scaled_5_analysis_workers", 5), ("scaled_10_analysis_workers", 10)]
     # A run is only charted if every analysis job completed; a run that failed for environmental reasons
     # (e.g. the host ran out of memory) is reported in the text, not drawn as a performance result.
     runs = [(r, n) for r, n in runs
@@ -62,7 +62,7 @@ def qas1():
     ax.legend(frameon=False, fontsize=8)
     save(fig, "qas1_sensitivity_workers.png")
     # 3) first SSE event and browse latency (baseline)
-    b = "baseline_2_analysis_workers"
+    b = "after_td11_2_analysis_workers"
     fe = [j["first_event_s"] for j in load(f"qas1_performance/results/{b}/analysis_jobs.json") if j.get("first_event_s")]
     br = [r["latency_s"] for r in load(f"qas1_performance/results/{b}/browse_requests.json")]
     fig, axs = plt.subplots(1, 2, figsize=(8, 3.2))
