@@ -126,7 +126,7 @@ def component() -> Diagram:
     W, H = 280, 120
     def comp(kind, t, path, desc, col, y):
         return d.node(kind, lbl(t, path, desc), C[col], y, W, H, size=11)
-    rst = comp("gate", "Restoration & GR (B8)", "modules/restoration", "Candidates inside the raw AI mask; outside-mask check; GR", 0, 160)
+    rst = comp("gate", "Restoration & GR (B8)", "modules/restoration", "Candidates inside the GF-validated mask; outside-mask check; GR", 0, 160)
     rep = comp("gate", "Reports & GC (B7)", "modules/reports", "Evidence bundle, cite-or-abstain verifier, GC, PDF", 1, 160)
     pub = comp("gate", "Publication & GP (B9/B10)", "modules/publication", "Visitor packs, GP, signed package", 2, 160)
     auth = comp("component", "Auth & Access (X1)", "modules/auth", "Login, JWT, RBAC, separation of duties, qualifications", 3, 160)
@@ -146,7 +146,7 @@ def component() -> Diagram:
     d.edge("sync", pub, twn, [(1000, 280), (1000, 520)], "requires validated twin + layer", label_pos=0)
     d.edge("sync", rep, mea, [(600, 280), (600, 520)], "reads measurements", label_pos=0)
     d.edge("sync", rep, twn, [(700, 280), (700, 420), (920, 420), (920, 520)], "reads best layer", label_pos=0)
-    d.edge("sync", rst, rev, [(200, 280), (200, 520)], "reads raw AI mask", label_pos=0)
+    d.edge("sync", rst, rev, [(200, 280), (200, 520)], "reads GF-validated mask", label_pos=0)
     d.edge("event", rev, mea, [(340, 580), (460, 580)], "event:\nmask_validated", label_pos=0)
     d.edge("event", rev, twn, [(200, 640), (200, 760), (1000, 760), (1000, 640)], "event mask_validated → readiness check", label_pos=0)
     d.edge("sync", ana, job, [(340, 920), (460, 920)], "enqueue", label_pos=0)
@@ -220,59 +220,68 @@ def deployment() -> Diagram:
 
 # --------------------------------------------------------------------------- governance (activity)
 def governance() -> Diagram:
-    d = Diagram("governance_flow", "Governed workflow B1–B10 with the human checkpoints GF, GC, GR, GP (prototype)", 1500, 1820,
-                "Activity view. Orange boxes are human checkpoints with separation of duties: nobody approves their own work.")
+    d = Diagram("governance_flow", "Governed workflow B1–B10 with the human checkpoints GF, GC, GR, GP (prototype)", 1500, 1720,
+                "Activity view. Orange boxes are human checkpoints with separation of duties: nobody approves their own work. "
+                "The 3D branch runs in parallel with crack analysis; joins wait for every input, in any order.")
     def step(kind, text, cx, y, w=300, h=62):
         return d.node(kind, text, cx - w / 2, y, w, h, size=12)
+    def v(a, b, x, y0, y1, label=None, kind="flow"):
+        d.edge(kind, a, b, [(x, y0), (x, y1)], label, label_pos=0)
     MX = 560
     st = d.node("terminal", "Start", MX - 35, 80, 70, 40, size=11)
     s1 = step("step", "<b>B1 Upload original</b> (Field Technician)<br>write-once, SHA-256, provenance", MX, 150)
     s2 = step("step", "<b>B1 Quality control</b><br>classical checker, no AI", MX, 250)
     dq = d.node("decision", "Usable?", MX - 60, 345, 120, 80, size=12)
-    rc = step("stop_bad", "<b>Recapture required</b><br>(case 6) — analysis cannot start", 1000, 354, 280, 62)
-    s3 = step("step", "<b>Catalog confirmation</b> (Conservator)<br>workflow step, not a checkpoint", MX, 460)
-    s4 = step("step_ai", "<b>B2 Crack segmentation</b><br>fixture provider; AI mask = proposal", MX, 560)
-    f1 = d.node("bar", "", 200, 670, 960, 8)
-    # left: governed record
-    LX = 400
+    rc = step("stop_bad", "<b>Recapture required</b><br>(case 6) — analysis cannot start", 1240, 354, 280, 62)
+    f1 = d.node("bar", "", 220, 470, 920, 8)
+    # left: crack analysis and the governed record
+    LX, TX = 400, 1010
+    s3 = step("step", "<b>Catalog confirmation</b> (Conservator)<br>workflow step, not a checkpoint", LX, 510)
+    s4 = step("step_ai", "<b>B2 Crack segmentation</b><br>fixture provider; AI mask = proposal", LX, 610)
     a1 = step("step", "<b>B3 Review / edit</b><br>new immutable mask version", LX, 710)
-    a2 = step("gate", "<b>GF</b> — independent trained reviewer", LX, 810)
-    a3 = step("step", "<b>B4 Measurements</b><br>pixels, NOT CALIBRATED", LX, 910)
-    f2 = d.node("bar", "", 160, 1010, 480, 8)
-    BX, TX = 240, 560
-    b1 = step("step", "<b>B7 Evidence + draft</b><br>cite-or-abstain", BX, 1050, 260)
-    b2 = step("gate", "<b>GC</b> — Lead Conservator,<br>not the author", BX, 1150, 260)
-    b3 = step("step", "Approved condition record<br>(frozen)", BX, 1250, 260)
-    t1 = step("step", "<b>B5 Twin import</b><br>+ validation", TX, 1050, 260)
-    t2 = step("step", "Registration verified", TX, 1150, 260)
-    t3 = step("step", "<b>B6 Mapping</b> when all three<br>prerequisites exist", TX, 1250, 260)
-    j1 = d.node("bar", "", 160, 1350, 480, 8)
-    p1 = step("step", "<b>B9 Visitor pack</b> (optional)<br>needs GC record + twin + suitable layer", LX, 1390)
-    p2 = step("gate", "<b>GP</b> — Museum Curator, not the preparer", LX, 1490)
-    p3 = step("step", "<b>B10 Signed package</b> → offline exhibit", LX, 1590)
-    e1 = d.node("terminal", "End", LX - 35, 1690, 70, 40, size=11)
-    # right: restoration hypothesis
-    RX = 1000
-    r1 = step("step_hyp", "<b>B8 Restoration candidate</b><br>inside the RAW B2 AI mask<br>(open question, ADR-014)", RX, 710, 300, 80)
-    r2 = step("gate", "<b>GR</b> — professional conservator,<br>not the requester", RX, 830)
-    r3 = step("step_hyp", "Hypothesis only — never evidence;<br>0 px changed outside the mask", RX, 930)
-    e2 = d.node("terminal", "End", RX - 35, 1040, 70, 40, size=11)
+    a2 = step("gate", "<b>GF</b> — independent trained reviewer,<br>newest mask version only", LX, 810)
+    f2 = d.node("bar", "", 60, 910, 760, 8)
+    AX, BX, RX = 160, 440, 720
+    m1 = step("step", "<b>B4 Measurements</b><br>image plane, px, NOT CALIBRATED", AX, 950, 250)
+    m2 = step("step", "<b>B4 Twin-surface record</b><br>after Complete / Partial layer", AX, 1050, 250)
+    b1 = step("step", "<b>B7 Evidence + draft</b><br>no 3D needed; crack layer optional", BX, 950, 250)
+    b2 = step("gate", "<b>GC</b> — Lead Conservator,<br>not the author", BX, 1050, 250)
+    b3 = step("step", "Approved record (frozen);<br>new evidence → new version + GC", BX, 1150, 250)
+    r1 = step("step_hyp", "<b>B8 Restoration</b> (optional, on request)<br>inside the GF-validated mask", RX, 950, 250)
+    r2 = step("gate", "<b>GR</b> — professional conservator,<br>not the requester", RX, 1050, 250)
+    r3 = step("step_hyp", "Hypothesis only — never evidence;<br>0 px changed outside the mask", RX, 1150, 250)
+    # right: 3D documentation twin, independent of crack analysis
+    t1 = step("step", "<b>B5 Twin import</b> + validation<br>(failed / rejected → no mapping)", TX, 510, 280)
+    t2 = step("step", "Registration verified<br>(rejected → no mapping)", TX, 610, 280)
+    t3 = step("step", "<b>B6 Mapping</b> starts when GF masks,<br>validated twin and registration exist", TX, 950, 280)
+    t4 = d.node("decision", "Layer?", TX - 60, 1040, 120, 80, size=12)
+    t5 = step("step", "Suitable layer: Complete,<br>Complete (empty) or Partial", TX, 1150, 280)
+    tf = step("stop_bad", "<b>Failed</b> — publication<br>request stays pending", 1320, 1049, 220, 62)
+    j1 = d.node("bar", "", 380, 1260, 700, 8)
+    PX = 730
+    p1 = step("step", "<b>B9 Visitor pack</b> (optional)<br>pending until its inputs exist; cancellable", PX, 1300, 320)
+    p2 = step("gate", "<b>GP</b> — Museum Curator, not the preparer", PX, 1400, 320)
+    p3 = step("step", "<b>B10 Signed package</b> → offline exhibit<br>(only GP-approved, Ed25519-signed)", PX, 1500, 320)
+    e1 = d.node("terminal", "End", PX - 35, 1600, 70, 40, size=11)
 
-    def v(a, b, x, y0, y1, label=None, kind="flow"):
-        d.edge(kind, a, b, [(x, y0), (x, y1)], label, label_pos=0)
     v(st, s1, MX, 120, 150); v(s1, s2, MX, 212, 250); v(s2, dq, MX, 312, 345)
-    d.edge("flow", dq, rc, [(MX + 60, 385), (860, 385)], "no", label_pos=0)
-    v(dq, s3, MX, 425, 460, "yes"); v(s3, s4, MX, 522, 560); v(s4, f1, MX, 622, 670)
-    v(f1, a1, LX, 678, 710); v(a1, a2, LX, 772, 810); v(a2, a3, LX, 872, 910); v(a3, f2, LX, 972, 1010)
-    v(f2, b1, BX, 1018, 1050); v(b1, b2, BX, 1112, 1150); v(b2, b3, BX, 1212, 1250); v(b3, j1, BX, 1312, 1350)
-    v(f2, t1, TX, 1018, 1050); v(t1, t2, TX, 1112, 1150); v(t2, t3, TX, 1212, 1250); v(t3, j1, TX, 1312, 1350)
-    v(j1, p1, LX, 1358, 1390); v(p1, p2, LX, 1452, 1490); v(p2, p3, LX, 1552, 1590); v(p3, e1, LX, 1652, 1690)
-    v(f1, r1, RX, 678, 710); v(r1, r2, RX, 790, 830); v(r2, r3, RX, 892, 930); v(r3, e2, RX, 992, 1040)
-    d.legend(860, 1180, [("node", "step", "Workflow step"), ("node", "step_ai", "AI stage (prototype fixture)"),
-                         ("node", "gate", "Human checkpoint with separation of duties"),
-                         ("node", "step_hyp", "Hypothesis (display only)"), ("node", "stop_bad", "Stop: recapture required"),
-                         ("node", "decision", "Decision"), ("node", "bar", "Fork / join (parallel paths)"),
-                         ("edge", "flow", "Control flow")], w=420)
+    d.edge("flow", dq, rc, [(MX + 60, 385), (1100, 385)], "no", label_pos=0)
+    v(dq, f1, MX, 425, 470, "yes")
+    v(f1, s3, LX, 478, 510); v(s3, s4, LX, 572, 610); v(s4, a1, LX, 672, 710); v(a1, a2, LX, 772, 810); v(a2, f2, LX, 872, 910)
+    v(f1, t1, TX, 478, 510); v(t1, t2, TX, 572, 610); v(t2, t3, TX, 672, 950)
+    d.edge("flow", f2, t3, [(820, 914), (870, 914), (870, 970)], "GF-validated masks", label_pos=0)
+    v(f2, m1, AX, 918, 950); v(f2, b1, BX, 918, 950); v(f2, r1, RX, 918, 950)
+    v(b1, b2, BX, 1012, 1050); v(b2, b3, BX, 1112, 1150); v(r1, r2, RX, 1012, 1050); v(r2, r3, RX, 1112, 1150)
+    v(t3, t4, TX, 1012, 1040); v(t4, t5, TX, 1120, 1150, "suitable")
+    d.edge("flow", t4, tf, [(TX + 60, 1080), (1210, 1080)], "Failed", label_pos=0)
+    d.edge("event", t5, m2, [(870, 1200), (858, 1200), (858, 1238), (160, 1238), (160, 1112)], "mapping_completed", label_pos=0.85)
+    v(b3, j1, BX, 1212, 1260); v(t5, j1, TX, 1212, 1260)
+    v(j1, p1, PX, 1268, 1300); v(p1, p2, PX, 1362, 1400); v(p2, p3, PX, 1462, 1500); v(p3, e1, PX, 1562, 1600)
+    d.legend(1080, 1300, [("node", "step", "Workflow step"), ("node", "step_ai", "AI stage (prototype fixture)"),
+                          ("node", "gate", "Human checkpoint with separation of duties"),
+                          ("node", "step_hyp", "Hypothesis (display only)"), ("node", "stop_bad", "Stop or wait"),
+                          ("node", "decision", "Decision"), ("node", "bar", "Fork / join (parallel paths)"),
+                          ("edge", "flow", "Control flow"), ("edge", "event", "Domain event / optional input")], w=400)
     return d
 
 
@@ -429,14 +438,14 @@ def data_view() -> Diagram:
     E["repv"] = ent("repv", "REPORT_VERSION", ["<b>PK</b> id", "<b>FK</b> report_id", "version_no, status, frozen",
                                                "claims, evidence, content_hash", "unsupported_count"], 740, 1040, "gov")
     E["src"] = ent("src", "CORPUS_SOURCE", ["<b>PK</b> id", "<b>UK</b> ref_key", "citation, licence, passage", "verified, verified_by"], 400, 1040, "core")
-    E["rst"] = ent("rst", "RESTORATION_CANDIDATE", ["<b>PK</b> id", "capture_id, source_mask_version_id", "source_mask_kind = raw_ai",
+    E["rst"] = ent("rst", "RESTORATION_CANDIDATE", ["<b>PK</b> id", "capture_id, source_mask_version_id", "source = GF-validated mask",
                                                      "outside_changed_pixels = 0", "status, frozen"], 400, 300, "gov", w=270)
     E["twin"] = ent("twin", "TWIN", ["<b>PK</b> id", "session_id, version_no", "source, geometry_sha256", "status, validation"], 1080, 100, "twin")
     E["reg"] = ent("reg", "REGISTRATION", ["<b>PK</b> id", "twin_id, capture_id", "residual_px ≤ limit_px", "status, verified_by"], 1080, 330, "twin")
     E["map"] = ent("map", "MAPPING", ["<b>PK</b> id", "<b>UK</b> readiness_key", "twin_id, mask_version_ids", "registration_ids",
                                        "outcome, layer_key"], 1080, 560, "twin")
     E["pack"] = ent("pack", "VISITOR_PACK", ["<b>PK</b> id", "session_id, version_no", "report_version_id, twin_id, mapping_id",
-                                              "content, content_hash", "status, frozen"], 1080, 820, "pub", w=270)
+                                              "content, content_hash", "status (awaiting_prereqs … cancelled), frozen"], 1080, 820, "pub", w=270)
     E["exh"] = ent("exh", "EXHIBIT_PACKAGE", ["<b>PK</b> id", "pack_id", "manifest, manifest_sha256", "signature_b64 (Ed25519)", "transfer_path"], 1080, 1060, "pub", w=270)
     E["job"] = ent("job", "JOB", ["<b>PK</b> id", "<b>UK</b> idempotency_key", "type, stream, status", "attempt ≤ max_attempts (3)",
                                    "heartbeat_at, checkpoint", "worker_id, history"], 1420, 560, "x")
@@ -445,13 +454,16 @@ def data_view() -> Diagram:
     E["usr"] = ent("usr", "USER", ["<b>PK</b> id", "<b>UK</b> username", "password_hash (Argon2)", "roles, qualifications",
                                     "failed_logins, locked_until"], 1420, 330, "x")
 
+    E["tsm"] = ent("tsm", "TWIN_SURFACE_MEASUREMENT", ["<b>PK</b> id", "<b>FK UK</b> mapping_id → MAPPING",
+                                                      "mapping_outcome, status", "values (face count), calibrated = false"],
+                   60, 1040, "core", w=300)
     def rel(a, b, pts, card):
         d.edge("uses", E[a], E[b], pts, card, label_pos=0)
     rel("art", "ses", [(185, 215), (185, 330)], "1 → 1..*")
     rel("ses", "cap", [(185, 445), (185, 560)], "1 → 0..*")
     rel("cap", "mask", [(310, 620), (400, 620)], "1 → 0..*")
     rel("mask", "meas", [(525, 675), (525, 820)], "1 → 0..1")
-    rel("mask", "rst", [(470, 560), (470, 415)], "raw AI mask\n1 → 0..*")
+    rel("mask", "rst", [(470, 560), (470, 415)], "validated mask\n1 → 0..*")
     rel("mask", "appr", [(650, 600), (700, 600), (700, 380), (740, 380)], "GF")
     rel("rst", "appr", [(670, 340), (740, 340)], "GR")
     rel("rep", "repv", [(865, 935), (865, 1040)], "1 → 1..*")

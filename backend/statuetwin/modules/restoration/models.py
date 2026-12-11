@@ -13,10 +13,9 @@ class RestorationCandidate(IdMixin, Base):
     __tablename__ = "restoration_candidates"
     capture_id: Mapped[str] = mapped_column(String(36), index=True)
     session_id: Mapped[str] = mapped_column(String(36), index=True)
-    # Current architectural decision: the source is the raw B2 AI mask (before GF).
-    # Open supervisor-confirmation question OI-R: Dr. Nada's earlier feedback said "inside approved masks".
+    # The source is the photograph's GF-validated mask version (ADR-014); kind is "ai" or "edited".
     source_mask_version_id: Mapped[str] = mapped_column(String(36))
-    source_mask_kind: Mapped[str] = mapped_column(String(20), default="raw_ai")
+    source_mask_kind: Mapped[str] = mapped_column(String(20), default="validated")
     requested_by: Mapped[str] = mapped_column(String(36))
     job_id: Mapped[str | None] = mapped_column(String(36))
     status: Mapped[str] = mapped_column(String(30), default="queued")  # queued|candidate|approved|rejected|failed

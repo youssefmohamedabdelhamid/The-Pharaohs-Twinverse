@@ -122,7 +122,9 @@ def _ingest_mapping(db: Session, job, outputs: dict) -> dict:
     m.status, m.outcome = "done", outputs["outcome"]
     m.layer_key = outputs.get("layer_key")
     m.stats = outputs.get("stats", {})
-    return {"mapping_id": m.id, "outcome": m.outcome}
+    db.flush()
+    effects = [e for e in events.publish(db, "mapping_completed", mapping=m) if e]
+    return {"mapping_id": m.id, "outcome": m.outcome, "effects": effects}
 
 
 @jobs.on_failure("crack_mapping")
@@ -133,11 +135,14 @@ def _mapping_failed(db: Session, job):
         m.stats = {**(m.stats or {}), "error": job.error}
 
 
-def best_layer(db: Session, session_id: str) -> Mapping | None:
-    """A suitable crack layer for reporting/exhibit: Complete (incl. empty) or Partial."""
-    return db.execute(select(Mapping).where(Mapping.session_id == session_id,
-                                            Mapping.outcome.in_(["Complete", "Complete (empty layer)", "Partial"]))
-                      .order_by(Mapping.created_at.desc()).limit(1)).scalar_one_or_none()
+def best_layer(db: Session, session_id: str, twin_id: str | None = None) -> Mapping | None:
+    """A suitable crack layer for reporting/exhibit: Complete (incl. empty) or Partial,
+    optionally restricted to the layer computed on one twin version."""
+    q = select(Mapping).where(Mapping.session_id == session_id,
+                              Mapping.outcome.in_(["Complete", "Complete (empty layer)", "Partial"]))
+    if twin_id:
+        q = q.where(Mapping.twin_id == twin_id)
+    return db.execute(q.order_by(Mapping.created_at.desc()).limit(1)).scalar_one_or_none()
 
 
 def twin_dict(t: Twin) -> dict:

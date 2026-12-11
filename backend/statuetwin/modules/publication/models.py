@@ -12,7 +12,8 @@ class VisitorPack(IdMixin, Base):
     __tablename__ = "visitor_packs"
     session_id: Mapped[str] = mapped_column(String(36), index=True)
     version_no: Mapped[int] = mapped_column(Integer, default=1)
-    status: Mapped[str] = mapped_column(String(20), default="draft")  # draft|pending|approved|rejected
+    # awaiting_prereqs | draft | pending | approved | rejected | cancelled
+    status: Mapped[str] = mapped_column(String(20), default="draft")
     content: Mapped[dict] = mapped_column(JSON, default=dict)
     content_hash: Mapped[str | None] = mapped_column(String(64))
     prepared_by: Mapped[str] = mapped_column(String(36))

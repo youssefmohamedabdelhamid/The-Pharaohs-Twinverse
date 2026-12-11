@@ -10,7 +10,7 @@ StatueTwin is the conservation-documentation platform designed in Milestones 1 a
 
 This milestone delivers a **runnable architectural prototype** of that design. It implements the real service and module boundaries, the communication mechanisms (REST, Server-Sent Events, Redis Streams, a signed one-way package), the governance checkpoints and the tactics chosen for the top quality attributes, and it measures four quality-attribute scenarios.
 
-> **What the prototype is not.** No AI model was trained, downloaded or run. Stages B02–B10 return *prototype fixtures*, prepared in advance and labelled as such, and only for the six demo photographs, which are recognised by filename **and** SHA-256. No photogrammetry, image registration or crack projection is computed; mapping outcomes are scripted fixture values. No hologram hardware is integrated; the exhibit is a screen simulation. Inference time is simulated (4 s per segmentation). The graduation project's datasets, models and results were not used or changed.
+> **What the prototype is not.** No AI model was trained, downloaded or run. Stages B02–B10 return *prototype fixtures*, prepared in advance and labelled as such, and only for the six demo photographs, which are recognised by filename **and** SHA-256. No photogrammetry, image registration or crack projection is computed; mapping outcomes are scripted fixture values. No hologram hardware is integrated; the exhibit is a screen simulation. Inference time is simulated (4 s per segmentation).
 
 | Item | Value |
 |---|---|
@@ -19,7 +19,7 @@ This milestone delivers a **runnable architectural prototype** of that design. I
 | Exhibit screen simulation | http://localhost:8090 |
 | Version | 0.3.0-m3 |
 | Containers | 10 (web, core-api, worker-analysis ×2, worker-twin, worker-knowledge, postgres, redis, objectstore, exhibit) |
-| Automated tests | 39 pytest tests (21 unit, 10 architecture, 8 integration) + 2 import-linter contracts + 177 end-to-end checks, all passing on 10–11 Dec 2026 (re-run after the case-2 replacement, fresh volumes) |
+| Automated tests | 42 pytest tests (24 unit, 10 architecture, 8 integration) + 2 import-linter contracts + 205 end-to-end checks, all passing on 11 Dec 2026 (re-run after the B1–B10 workflow audit) |
 
 # 2. Running the prototype
 
@@ -81,7 +81,7 @@ The prototype implements every Milestone 1 **Must** story that its scope allows,
 | UC-6 Draft a cited condition report and approve it | FR-07, FR-08, FR-09 (Must) | Template drafter with a citation verifier, PDF report, **GC** by a Lead Conservator who is not the author (B07) | Fig. 4.8 |
 | UC-7 Manage users and audit | FR-10 (Must) | User list, enable/disable, hash-chained audit trail with verification | Fig. 4.10 |
 | UC-8 3D twin and crack mapping | FR-14 (Could) | Prepared twin import (B05), readiness-triggered mapping with four outcomes (B06) | Fig. 4.7 |
-| UC-9 Restoration hypothesis | FR-13 (Could) | Candidate on the raw B2 mask, HYPOTHESIS overlay, 0 pixels changed outside the mask, **GR** (B08) | Fig. 4.11 |
+| UC-9 Restoration hypothesis | FR-13 (Could) | Candidate inside the GF-validated mask, HYPOTHESIS overlay, 0 pixels changed outside the mask, **GR** (B08) | Fig. 4.11 |
 | UC-10 Publish to the exhibit | FR-15 (Won't, this release; exhibit path simulated only) | Visitor pack, **GP**, signed package, offline exhibit with answer bank and refusal (B09–B10) | Fig. 4.12, 4.13 |
 
 **FR-15 scope.** Milestone 1 classifies FR-15 (interactive, voice-enabled visitor experience with hologram or AR) as **Won't (this release)**, and this classification is unchanged. The prototype implements only the governed publication path that the future feature depends on (visitor pack, checkpoint GP, signed one-way package) and a screen simulation of the exhibit with prepared narration and an approved answer bank. Hologram or AR display, live speech, and free question answering remain future work.
@@ -125,7 +125,7 @@ All screenshots were captured on 10 December 2026 from the running stack by `too
 
 ![4.10 Audit trail with hash-chain verification](../screenshots/19_audit_trail_hash_chain.png){width=100%}
 
-![4.11 Restoration hypothesis on the raw B2 mask, with the open supervisor question shown](../screenshots/16_restoration_hypothesis_gr.png){width=100%}
+![4.11 Restoration hypothesis inside the GF-validated mask, with the GR decision](../screenshots/16_restoration_hypothesis_gr.png){width=100%}
 
 ![4.12 Visitor pack approved at GP and signed package built](../screenshots/17_publication_gp_signed_package.png){width=100%}
 
@@ -271,7 +271,7 @@ Two real violations were found and fixed while building: `kernel/security.py` im
 | C2 | MinIO → SeaweedFS S3 gateway | Licensing and image availability of MinIO community edition | ADR-011 (amends ADR-004) |
 | C3 | pgvector and local LLM deferred; template drafter + citation verifier | No model downloads in this milestone | ADR-012 (amends ADR-004, ADR-006) |
 | C4 | Fixture providers matched by filename + SHA-256 | Honest demos without models | ADR-013 (implements ADR-008) |
-| C5 | Restoration runs on the raw B2 mask; open supervisor question | Preserve the current workflow, make the question explicit | ADR-014 |
+| C5 | Restoration runs only inside the GF-validated mask | FR-13 limits restoration to approved damage regions; provenance to one approved mask | ADR-014 (revised 11 Dec) |
 | C6 | Built-in authentication | Resolves OI-3 | ADR-015 |
 | C7 | `create_all` + triggers, no migrations yet | Schema churn during prototyping | ADR-016 |
 | C8 | Exhibit simulated as an isolated container | No hardware; OI-1 still open | ADR-017 (implements ADR-007) |
@@ -281,18 +281,19 @@ Two real violations were found and fixed while building: `kernel/security.py` im
 | C12 | Restoration, Digital Twin and Exhibit Publication moved from "future" into the prototype as fixture-backed modules | The governed workflow B01–B10 can only be validated end to end if every stage, including the checkpoints GR and GP, exists; fixtures keep the scope within BC-1 and TC-4. Brief stages B01–B10 to be demonstrable | ADR-013, ADR-017, ADR-018 |
 | C13 | One Core API replica instead of two | Single demo host | Technical debt TD-6 |
 | C14 | MFA for approvers not implemented | Prototype scope | Technical debt TD-4 |
+| C15 | Late results continue the workflow: twin-surface re-measurement, report evidence refresh, pending publication requests | B1–B10 audit (Section 10.2) | ADR-020 |
 
-The full ADR records, in the Milestone 2 template, are in Appendix A. **All ten new ADRs are Proposed and await team approval.**
+The full ADR records, in the Milestone 2 template, are in Appendix A. **All eleven new ADRs are Proposed and await team approval.**
 
 # 9. Testing
 
-| Suite | Location | Count | Needs the stack | Result (re-run 10–11 Dec 2026 on Windows 11 + Docker Desktop, fresh volumes) |
+| Suite | Location | Count | Needs the stack | Result (re-run 11 Dec 2026 on Windows 11 + Docker Desktop, after the workflow audit) |
 |---|---|---|---|---|
-| Unit | `tests/unit/` | 21 | no | 21 passed |
+| Unit | `tests/unit/` | 24 | no | 24 passed |
 | Architecture conformance | `tests/architecture/` | 10 | no | 10 passed |
 | import-linter | `.importlinter` | 2 contracts | no | 2 kept |
 | Integration (across component boundaries) | `tests/integration/test_stack.py` | 8 | yes | 8 passed |
-| End-to-end workflow | `tests/e2e/run_demo_workflow.py` | 177 checks over 6 cases + unsupported inputs | yes | 177/177 in 114 s |
+| End-to-end workflow | `tests/e2e/run_demo_workflow.py` | 205 checks over 6 cases + unsupported inputs | yes | 205/205 in 119 s |
 | Frontend type check and build | `frontend/` (`tsc`, `vite build`) | — | no | passed in the Docker build |
 
 The integration tests cross real boundaries: health of every dependency; problem+json errors; the internal API needs the worker token and is not reachable through the edge; first result wins (late results and stale attempts get 409); PostgreSQL triggers reject tampering with audit events, approval records, originals and frozen masks; a job's progress travels API → Redis Streams → worker → internal API → pub/sub → SSE with the first event under 1 s; lockout after five failed logins; the egress gate.
@@ -309,9 +310,13 @@ Run instructions are in the README (Section 12). Raw output: `experiments/test_r
 - **GP** (publication): a Museum Curator who did not prepare the visitor pack approves; only then can a signed package be built.
 - Catalog confirmation (FR-02) is a workflow step, not a checkpoint.
 
-## 10.1 Open question for the supervisor (ADR-014)
+## 10.1 Restoration source (ADR-014)
 
-The current workflow runs restoration on the **raw B2 AI mask** (before GF), and the conservator decides at GR. Dr. Nada's earlier feedback said restoration should take place inside **approved** masks. No documented supervisor decision on the order exists. Changing it would alter the approved graduation workflow, so the prototype **preserves** the current order and makes the question visible: in the restoration tab (Fig. 4.11), in the API response, and in ADR-014. The HYPOTHESIS overlay is a display layer only, and 0 pixels outside the mask change in all five restored cases. If the supervisor confirms "inside approved masks", the change is local to the restoration router (estimated 0.5 person-day plus tests).
+Restoration is optional and runs only when a conservator requests it for one photograph. It requires the photograph's **GF-validated mask**: changes are restricted to validated damage regions, as FR-13 requires, and the candidate's provenance points to one approved mask version. A validated empty mask is refused because it contains no damage region. The worker and GR both verify that 0 pixels outside the mask changed; the HYPOTHESIS overlay is a display layer only. The first proposal (10 Dec) restored inside the raw B2 mask; the workflow audit replaced it because a candidate could then change regions that the reviewer had removed (case 2).
+
+## 10.2 B1–B10 workflow consistency audit
+
+Every block of the system block diagram was checked against the code, the diagrams and the tests: inputs, prerequisites, outputs, parallel and optional branches, failure paths and state transitions. Six inconsistencies were found and corrected (W1–W6 in Appendix C): the restoration source (ADR-014), GF deciding only the newest mask version, the twin-surface re-measurement after Complete or Partial mapping, report evidence refresh as a new GC-approved version, pending and cancellable publication requests, and the severity scale. W3–W5 use in-process domain events, so a late prerequisite continues the workflow whatever the completion order (ADR-020). The matrix in Appendix C lists each block with its evidence.
 
 # 11. Data, privacy and labelling
 
@@ -337,7 +342,7 @@ The repository root contains `README.md` (overview, architecture summary, setup,
 6. No photogrammetry, registration or projection; no hologram hardware.
 7. One Core API replica, one host; no backups or restore drill yet.
 8. No schema migrations; no MFA; JWT secret rotation not implemented.
-9. The restoration-on-raw-mask question awaits supervisor confirmation.
+9. The twin-surface re-measurement holds crack-face counts only; the relief proxy has no metric scale (TD-11).
 10. All new ADRs are Proposed and await team approval.
 
 # 14. Team and contributions
@@ -359,7 +364,7 @@ The repository root contains `README.md` (overview, architecture summary, setup,
 
 [6] Team The Pharaohs, *StatueTwin Milestone 2 Software Architecture Document*, CSE4203, Nov 2026.
 
-# Appendix A — Architecture decision records ADR-010 to ADR-019
+# Appendix A — Architecture decision records ADR-010 to ADR-020
 
 !include ../adr/ADR-010-to-019.md
 
@@ -379,7 +384,7 @@ The repository root contains `README.md` (overview, architecture summary, setup,
 
 ![Mapping outcome Failed (case 5): projection error above tau](../screenshots/14_twin_mapping_failed_case5.png){width=100%}
 
-![Publication blocked for case 5 (no suitable crack layer)](../screenshots/17b_publication_blocked_case5.png){width=100%}
+![Case 5: the publication request waited for a suitable crack layer (mapping Failed) and was cancelled](../screenshots/17b_publication_blocked_case5.png){width=100%}
 
 ![Administration: users, model and provider registry, corpus](../screenshots/20_admin_users_registry_corpus.png){width=100%}
 
@@ -396,3 +401,7 @@ The repository root contains `README.md` (overview, architecture summary, setup,
 ![Sequence: worker crash and recovery](../diagrams/seq_recovery.png){width=100%}
 
 ![Sequence: readiness-triggered mapping](../diagrams/seq_mapping.png){width=100%}
+
+# Appendix C — B1–B10 workflow consistency matrix
+
+!include ../WORKFLOW_CONSISTENCY_MATRIX.md

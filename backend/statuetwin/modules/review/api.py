@@ -38,6 +38,14 @@ def latest_ai(db: Session, capture_id: str) -> MaskVersion | None:
                       .order_by(MaskVersion.version_no.desc()).limit(1)).scalar_one_or_none()
 
 
+def newer_open_version(db: Session, v: MaskVersion) -> MaskVersion | None:
+    """The newest later version of the same photograph that has not been rejected, if any."""
+    return db.execute(select(MaskVersion).where(MaskVersion.capture_id == v.capture_id,
+                                                MaskVersion.version_no > v.version_no,
+                                                MaskVersion.status != "rejected")
+                      .order_by(MaskVersion.version_no.desc()).limit(1)).scalar_one_or_none()
+
+
 def get_version(db: Session, version_id: str) -> MaskVersion | None:
     return db.get(MaskVersion, version_id)
 

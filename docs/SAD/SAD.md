@@ -10,7 +10,7 @@ date: "11 December 2026 (revised)"
 |---|---|---|
 | 1.0 | Milestone 1 | Requirements, quality-attribute scenarios QAS-1..QAS-7 |
 | 2.0 | Nov 2026 (Milestone 2) | Views, ADR-001..ADR-009, QAS-8, risks R1–R19, open issues OI-1..OI-10 |
-| **3.0** | **10 Dec 2026** | **As built in the Milestone 3 prototype; ADR-010..ADR-019 (Proposed); measured QAS results; ATAM risks and debt from Milestone 4** |
+| **3.0** | **10 Dec 2026** | **As built in the Milestone 3 prototype; ADR-010..ADR-020 (Proposed); measured QAS results; ATAM risks and debt from Milestone 4** |
 
 This update records only what changed since version 2.0. Sections of version 2.0 not mentioned here remain valid. The Milestone 3 and Milestone 4 documents hold the detailed evidence.
 
@@ -22,7 +22,7 @@ This update records only what changed since version 2.0. Sections of version 2.0
 | Object store | MinIO | SeaweedFS 4.57 (S3 API) | ADR-011 |
 | Retrieval | PostgreSQL + pgvector, local LLM | pgvector deferred; template drafter + citation verifier | ADR-012 |
 | Analysis models | AnalysisProvider registry with PyTorch models | Same interfaces; fixture providers matched by filename + SHA-256 | ADR-013 |
-| Restoration | Future; "limited to approved masks" | Built; runs on raw B2 mask, open supervisor question | ADR-014 |
+| Restoration | Future; "limited to approved masks" | Built; runs inside the GF-validated mask | ADR-014 |
 | Authentication | Open (OI-3) | Built-in Argon2 + JWT, lockout | ADR-015 |
 | Schema | Not specified | `create_all` + integrity triggers; migrations deferred | ADR-016 |
 | Exhibit | Future, engine open (OI-1) | Isolated offline screen simulation fed by signed packages | ADR-017 |
@@ -64,7 +64,7 @@ This update records only what changed since version 2.0. Sections of version 2.0
 | ADR-007 | One-way signed package to the exhibit | Proposed (implemented, ADR-017) |
 | ADR-008 | Pluggable AnalysisProvider registry | Proposed (implemented with fixtures, ADR-013) |
 | ADR-009 | GPU workstation, Docker Compose, no cloud | Proposed; amended for M3 by ADR-019 |
-| ADR-010 … ADR-019 | See Milestone 3, Appendix A | Proposed, team approval pending |
+| ADR-010 … ADR-020 | See Milestone 3, Appendix A | Proposed, team approval pending |
 
 # 4. Quality-attribute scenarios: status after Milestone 3
 
@@ -101,12 +101,12 @@ Other Milestone 2 risks are unchanged.
 | OI-3 | Build auth or identity provider | Resolved for the prototype: built-in (ADR-015); OIDC is TD-4 |
 | OI-4 | CVAT or Label Studio | Open (outside the prototype) |
 | OI-5 | External speech service permission | Open; the prototype uses prepared narration only |
-| OI-6 | Contribution table and ADR approvals | Responsibilities assigned (see "Team and contributions"); ADR-003..ADR-019 await team approval |
+| OI-6 | Contribution table and ADR approvals | Responsibilities assigned (see "Team and contributions"); ADR-003..ADR-020 await team approval |
 | OI-7 | Milestone 1 copy differs from the official PDF | Open (team decision) |
 | OI-8 | Severity grade in the reused diagram | Resolved in the prototype: severity is "Not Assessed" unless a professional conservator records it |
 | OI-9 | Which roles may upload | Resolved: Field Technician only |
 | OI-10 | May an editor approve their own work | Resolved: no, enforced at GF, GC, GR, GP |
-| **OI-11 (new)** | **Restoration on the raw B2 mask vs. inside approved masks** | **Open, needs Dr. Nada's confirmation (ADR-014)** |
+| OI-11 (new) | Restoration on the raw B2 mask vs. inside approved masks | Resolved in the prototype: inside the GF-validated mask (ADR-014) |
 
 # Team and contributions
 

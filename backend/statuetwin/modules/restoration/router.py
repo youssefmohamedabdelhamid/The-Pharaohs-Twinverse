@@ -1,7 +1,11 @@
 """Virtual Restoration (B8) and the GR checkpoint.
 
 Rules implemented here:
-* Restoration starts from the latest raw B2 AI mask; it does NOT wait for GF and does not need 3D.
+* Restoration is optional and runs only when a user requests it for one photograph.
+* It uses the photograph's GF-validated mask, so modifications are restricted to validated
+  damage regions and the candidate's provenance points to an approved mask version.
+  It does not need 3D, a conservation report or publication.
+* A validated empty mask has no damage region, so no candidate is produced.
 * The candidate may change pixels only inside that mask: 0 changed pixels outside is a hard
   precondition (Sanity Checking on ingest, re-checked at GR).
 * GR is decided by a Lead Conservator who did not request the candidate (separation of duties).
@@ -33,9 +37,8 @@ from .models import RestorationCandidate
 
 router = APIRouter(tags=["virtual restoration & GR (B8)"])
 
-OPEN_QUESTION = ("Open supervisor-confirmation item: the current architecture restores inside the raw B2 AI mask "
-                 "(before GF). Dr. Nada's earlier feedback referred to restoration inside approved masks. "
-                 "The workflow is kept unchanged until the supervisor confirms (see ADR-014).")
+SOURCE_RULE = ("Restoration uses the GF-validated mask of the photograph, so changes stay inside validated "
+               "damage regions and the candidate is traceable to an approved mask version (ADR-014).")
 
 
 def cand_dict(db: Session, r: RestorationCandidate) -> dict:
@@ -46,7 +49,7 @@ def cand_dict(db: Session, r: RestorationCandidate) -> dict:
             "outside_changed_pixels": r.outside_changed_pixels, "inside_changed_pixels": r.inside_changed_pixels,
             "frozen": r.frozen, "note": r.note, "label": "HYPOTHESIS - not evidence of the original appearance",
             "candidate_url": f"/api/v1/files/{r.object_key}" if r.object_key else None,
-            "decisions": review.decisions_for(db, r.id), "open_question": OPEN_QUESTION,
+            "decisions": review.decisions_for(db, r.id), "source_rule": SOURCE_RULE,
             "created_at": r.created_at.isoformat() if r.created_at else None}
 
 
@@ -57,22 +60,26 @@ def request_restoration(capture_id: str, actor: Actor = Depends(current_actor), 
     if c.qc_status != "usable":
         raise ApiError(409, "qc_failed", "Restoration needs a photograph that passed quality control")
     case_id = artifacts.require_supported_case(c, "Virtual restoration")
-    ai = review.latest_ai(db, c.id)
-    if not ai:
-        raise ApiError(409, "no_ai_mask", "Run crack segmentation (B2) first; restoration uses the raw AI mask")
+    src = review.validated_for_capture(db, c.id)
+    if not src:
+        raise ApiError(409, "gf_missing", "Restoration needs a GF-validated mask for this photograph",
+                       "Validate the crack mask at GF first; restoration never uses an unreviewed mask.")
+    if not src.pixel_count:
+        raise ApiError(409, "empty_mask", "The GF-validated mask is empty, so there is no damage region to restore")
     existing = db.execute(select(RestorationCandidate).where(RestorationCandidate.capture_id == c.id,
-                                                             RestorationCandidate.source_mask_version_id == ai.id,
+                                                             RestorationCandidate.source_mask_version_id == src.id,
                                                              RestorationCandidate.requested_by == actor.id,
                                                              RestorationCandidate.status.in_(["queued", "candidate"])))\
         .scalar_one_or_none()
     if existing:
         return {"candidate": cand_dict(db, existing), "created": False}
-    r = RestorationCandidate(capture_id=c.id, session_id=s.id, source_mask_version_id=ai.id, requested_by=actor.id)
+    r = RestorationCandidate(capture_id=c.id, session_id=s.id, source_mask_version_id=src.id,
+                             source_mask_kind=src.kind, requested_by=actor.id)
     db.add(r)
     db.flush()
     job, _ = jobs.enqueue(db, job_type="restoration", subject_type="restoration", subject_id=r.id, session_id=s.id,
                           payload={"case_id": case_id, "object_key": c.object_key, "sha256": c.sha256,
-                                   "mask_key": ai.object_key, "mask_sha256": ai.sha256,
+                                   "mask_key": src.object_key, "mask_sha256": src.sha256,
                                    "output_prefix": f"{artifacts.output_prefix(db, c.id, 'B08_restoration')}/{r.id}"},
                           idempotency_key=f"rest:{r.id}", actor=actor)
     r.job_id = job.id

@@ -50,6 +50,10 @@ async def submit_edit(capture_id: str, parent_id: str = Form(...), note: str | N
     """Save the reviewer's actual edited mask as a new version (FR-09). Never overwrites."""
     require(actor, "mask.edit", subject_type="capture", subject_id=capture_id)
     c, s, a = artifacts.context(db, capture_id)
+    if api.validated_for_capture(db, c.id):
+        raise ApiError(409, "already_validated",
+                       "This photograph already has a GF-validated mask; validated evidence is frozen",
+                       "Open a new inspection session to document a changed condition.")
     parent = api.get_version(db, parent_id)
     if not parent or parent.capture_id != c.id:
         raise ApiError(422, "validation_error", "Parent mask version does not belong to this photograph")
@@ -101,6 +105,12 @@ def gf_decision(version_id: str, body: GFIn, actor: Actor = Depends(current_acto
     if body.decision == "accept" and db.execute(select(MaskVersion).where(
             MaskVersion.capture_id == v.capture_id, MaskVersion.status == "validated")).first():
         raise ApiError(409, "already_validated", "Another version of this photograph is already validated")
+    newer = api.newer_open_version(db, v)
+    if body.decision == "accept" and newer:
+        # GF decides the current head of the version chain; an older version may only be
+        # accepted after every newer version of the same photograph has been rejected.
+        raise ApiError(409, "superseded", f"Mask v{v.version_no} is superseded by v{newer.version_no}",
+                       "Decide the latest version, or reject it first.")
     v.status = {"accept": "validated", "reject": "rejected",
                 "requires_further_validation": "requires_further_validation"}[body.decision]
     rec = api.record_decision(db, checkpoint="GF", subject_type="mask_version", subject_id=v.id,

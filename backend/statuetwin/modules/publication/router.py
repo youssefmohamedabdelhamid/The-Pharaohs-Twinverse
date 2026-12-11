@@ -1,9 +1,12 @@
 """Exhibit Publication (B9) and the GP checkpoint; package build for the offline exhibit (B10).
 
 Publication is optional. A visitor pack needs three prerequisites:
-a GC-approved condition record, a validated twin and a suitable crack layer
-(Complete, Complete (empty layer) or Partial). Missing prerequisites block the pack
-with a clear explanation; nothing else in the workflow depends on publication.
+a GC-approved condition record, a validated twin and a suitable crack layer computed on
+that twin (Complete, Complete (empty layer) or Partial). A GR-approved restoration is not
+a prerequisite. A request made while a prerequisite is missing stays pending as
+"awaiting_prereqs" and is filled automatically when the GC approval or the crack
+layer arrives, in either order; the curator can cancel it at any time before GP.
+Nothing else in the workflow depends on publication.
 """
 from __future__ import annotations
 
@@ -21,6 +24,7 @@ from sqlalchemy.orm import Session
 from ... import wiring
 from ...config import settings
 from ...db import get_db, utcnow
+from ...kernel import events
 from ...kernel.errors import ApiError, not_found
 from ..artifacts import api as artifacts
 from ..audit import api as audit
@@ -43,7 +47,7 @@ def prerequisites(db: Session, session_id: str) -> dict:
                                           Report.current_approved_version_id.is_not(None))
                      .order_by(Report.created_at.desc()).limit(1)).scalar_one_or_none()
     t = twin.latest_twin(db, session_id, "validated")
-    layer = twin.best_layer(db, session_id)
+    layer = twin.best_layer(db, session_id, twin_id=t.id) if t else None
     failed = db.execute(select(func.count()).select_from(twin.Mapping)
                         .where(twin.Mapping.session_id == session_id, twin.Mapping.outcome == "Failed")).scalar()
     missing = []
@@ -52,7 +56,7 @@ def prerequisites(db: Session, session_id: str) -> dict:
     if not t:
         missing.append("validated documentation twin")
     if not layer:
-        missing.append("suitable crack layer (Complete, Complete (empty layer) or Partial)"
+        missing.append("suitable crack layer on the validated twin (Complete, Complete (empty layer) or Partial)"
                        + (" - the latest mapping Failed" if failed else ""))
     return {"ok": not missing, "missing": missing, "report_version_id": rep.current_approved_version_id if rep else None,
             "twin_id": t.id if t else None, "mapping_id": layer.id if layer else None,
@@ -81,22 +85,12 @@ def publication_state(session_id: str, actor: Actor = Depends(current_actor), db
     return {"prerequisites": prerequisites(db, session_id), "packs": [pack_dict(db, p) for p in packs]}
 
 
-@router.post("/sessions/{session_id}/visitor-packs", status_code=201)
-def prepare_pack(session_id: str, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
-    require(actor, "pack.prepare", subject_type="session", subject_id=session_id)
-    s = artifacts.get_session(db, session_id)
-    pre = prerequisites(db, s.id)
-    if not pre["ok"]:
-        audit.record(db, action="pack.prepare", actor=actor, outcome="denied", subject_type="session",
-                     subject_id=s.id, reason="Missing: " + "; ".join(pre["missing"]))
-        db.commit()
-        raise ApiError(409, "publication_prerequisites", "Visitor pack prerequisites are not met",
-                       "Missing: " + "; ".join(pre["missing"]) + ". Publication is optional; the condition "
-                       "record remains valid without it.", {"prerequisites": pre})
-    caps = twin.analysable_captures(db, s.id)
+def _fill(db: Session, p: VisitorPack, pre: dict) -> None:
+    """Build the pack content from the approved record, the validated twin and its crack layer."""
+    caps = twin.analysable_captures(db, p.session_id)
     case = wiring.recognizer().case(caps[0].case_id)
     fixture = wiring.recognizer().read_json(case["stages"]["B09_Exhibit_Preparation"]["package"])
-    a = artifacts.get_artifact(db, s.artifact_id)
+    a = artifacts.get_artifact(db, artifacts.get_session(db, p.session_id).artifact_id)
     rv = db.get(ReportVersion, pre["report_version_id"])
     content = {"title": fixture["title"], "story": fixture["story"], "answers": fixture["answers"],
                "accession_number": a.accession_number, "case_id": case["case_id"],
@@ -107,14 +101,67 @@ def prepare_pack(session_id: str, actor: Actor = Depends(current_actor), db: Ses
                                    "ar": "يمكنني الإجابة فقط عن الأسئلة المتعلقة بالسجل المعتمد لهذه القطعة. "
                                          "يرجى سؤال أحد موظفي المتحف."},
                "label": "PROTOTYPE FIXTURE - visitor text prepared from the museum catalog record"}
+    p.content, p.content_hash, p.status = content, _hash(content), "draft"
+    p.report_version_id, p.twin_id, p.mapping_id = pre["report_version_id"], pre["twin_id"], pre["mapping_id"]
+
+
+@router.post("/sessions/{session_id}/visitor-packs", status_code=201)
+def prepare_pack(session_id: str, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    require(actor, "pack.prepare", subject_type="session", subject_id=session_id)
+    s = artifacts.get_session(db, session_id)
+    pre = prerequisites(db, s.id)
+    waiting = db.execute(select(VisitorPack).where(VisitorPack.session_id == s.id,
+                                                   VisitorPack.status == "awaiting_prereqs")).scalars().first()
+    if waiting:
+        return pack_dict(db, waiting)
     no = (db.execute(select(func.max(VisitorPack.version_no)).where(VisitorPack.session_id == s.id)).scalar() or 0) + 1
-    p = VisitorPack(session_id=s.id, version_no=no, content=content, content_hash=_hash(content),
-                    prepared_by=actor.id, report_version_id=pre["report_version_id"], twin_id=pre["twin_id"],
-                    mapping_id=pre["mapping_id"])
+    p = VisitorPack(session_id=s.id, version_no=no, prepared_by=actor.id, report_version_id="", twin_id="",
+                    mapping_id="", status="awaiting_prereqs", content={"missing": pre["missing"]})
     db.add(p)
+    if pre["ok"]:
+        _fill(db, p, pre)
     db.flush()
     audit.record(db, action="pack.prepare", actor=actor, subject_type="visitor_pack", subject_id=p.id,
-                 detail={"version": no, "content_hash": p.content_hash})
+                 detail={"version": no, "status": p.status, "missing": pre["missing"]})
+    db.commit()
+    return pack_dict(db, p)
+
+
+def _resume(db: Session, session_id: str) -> list[str]:
+    """Fill publication requests that were waiting for prerequisites (order-independent)."""
+    pre = prerequisites(db, session_id)
+    filled = []
+    for p in db.execute(select(VisitorPack).where(VisitorPack.session_id == session_id,
+                                                  VisitorPack.status == "awaiting_prereqs")).scalars():
+        if pre["ok"]:
+            _fill(db, p, pre)
+            audit.record(db, action="pack.prerequisites_met", subject_type="visitor_pack", subject_id=p.id)
+            filled.append(p.id)
+        else:
+            p.content = {"missing": pre["missing"]}
+    return filled
+
+
+@events.subscribe("report_approved")
+def _after_gc(db: Session, report, version):
+    return _resume(db, report.session_id)
+
+
+@events.subscribe("mapping_completed")
+def _after_mapping(db: Session, mapping):
+    return _resume(db, mapping.session_id)
+
+
+@router.post("/visitor-packs/{pack_id}/cancel")
+def cancel_pack(pack_id: str, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    """Withdraw a publication request before GP; decided packs stay frozen."""
+    require(actor, "pack.prepare", subject_type="visitor_pack", subject_id=pack_id)
+    p = _pack(db, pack_id)
+    if p.frozen or p.status not in ("awaiting_prereqs", "draft", "pending"):
+        raise ApiError(409, "invalid_state", f"Pack is {p.status}")
+    prev, p.status, p.frozen = p.status, "cancelled", True
+    audit.record(db, action="pack.cancel", actor=actor, subject_type="visitor_pack", subject_id=p.id,
+                 detail={"from": prev})
     db.commit()
     return pack_dict(db, p)
 

@@ -21,6 +21,7 @@ def session_measurements(session_id: str, actor: Actor = Depends(current_actor),
     require(actor, "measurement.read", subject_type="session", subject_id=session_id)
     a = api.latest_assessment(db, session_id)
     return {"measurements": [api.to_dict(m) for m in api.for_session(db, session_id)],
+            "twin_surface": [api.surface_dict(t) for t in api.surface_for_session(db, session_id)],
             "assessment": {"severity": a.severity, "rubric_version": a.rubric_version, "notes": a.notes,
                            "assessed_by": a.assessed_by} if a else {"severity": "Not Assessed"}}
 
@@ -39,8 +40,13 @@ def inspection_history(artifact_id: str, actor: Actor = Depends(current_actor), 
     return out
 
 
+SEVERITY = "^(Not Assessed|Stable|Minor|Moderate|Severe)$"
+
+
 class AssessmentIn(BaseModel):
-    severity: str = Field(default="Not Assessed")
+    """Severity is optional. "Not Assessed" is the default; a grade is recorded only by a
+    professional conservator against a named institutional rubric. The system never infers it."""
+    severity: str = Field(default="Not Assessed", pattern=SEVERITY)
     rubric_version: str | None = None
     notes: str | None = None
 

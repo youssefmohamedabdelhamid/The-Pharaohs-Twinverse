@@ -1,4 +1,5 @@
-"""Measurement (B4): classical image-plane measurement from GF-validated masks."""
+"""Measurement (B4): classical image-plane measurement from GF-validated masks, and the
+twin-surface re-measurement that a Complete or Partial crack mapping (B6) triggers."""
 from __future__ import annotations
 
 from sqlalchemy import select
@@ -10,11 +11,12 @@ from statuetwin_imaging.measure import measure_mask
 from ... import wiring
 from ...kernel import events
 from ..audit import api as audit
-from .models import ConditionAssessment, Measurement
+from .models import ConditionAssessment, Measurement, TwinSurfaceMeasurement
 
 
 def compute(db: Session, version) -> Measurement:
-    existing = db.execute(select(Measurement).where(Measurement.mask_version_id == version.id)).scalar_one_or_none()
+    existing = db.execute(select(Measurement).where(Measurement.mask_version_id == version.id,
+                                                    Measurement.basis == "image-plane")).scalar_one_or_none()
     if existing:
         return existing
     m = load_mask(wiring.object_store().get(version.object_key))
@@ -37,6 +39,51 @@ def compute(db: Session, version) -> Measurement:
 def _on_validated(db: Session, version, actor) -> dict:
     row = compute(db, version)
     return {"measurement_id": row.id}
+
+
+SURFACE_LIMIT = ("The documentation twin in the prototype is a 2.5D relief proxy without a metric scale, so "
+                 "surface length, area and width are not computed; the image-plane values remain the measurement "
+                 "of record. A metric twin from a calibrated scan would supply these values.")
+
+
+@events.subscribe("mapping_completed")
+def remeasure_on_surface(db: Session, mapping) -> dict | None:
+    """Complete or Partial mapping (including a validated empty layer) triggers a twin-surface
+    re-measurement record. Failed mappings leave only the image-plane basis."""
+    if mapping.outcome not in ("Complete", "Complete (empty layer)", "Partial"):
+        return None
+    if db.execute(select(TwinSurfaceMeasurement).where(TwinSurfaceMeasurement.mapping_id == mapping.id)).first():
+        return None
+    st = mapping.stats or {}
+    empty = mapping.outcome == "Complete (empty layer)"
+    vals = {"crack_faces": 0 if empty else st.get("crack_faces"),
+            "mapped_fraction": st.get("mapped_fraction"),
+            "length": {"value": 0 if empty else None, "unit": None},
+            "area": {"value": 0 if empty else None, "unit": None},
+            "partial_coverage": mapping.outcome == "Partial",
+            "calibration_status": "NOT CALIBRATED", "limitation": None if empty else SURFACE_LIMIT}
+    row = TwinSurfaceMeasurement(mapping_id=mapping.id, session_id=mapping.session_id, twin_id=mapping.twin_id,
+                                 mask_version_ids=list(mapping.mask_version_ids or []),
+                                 mapping_outcome=mapping.outcome, status="measured" if empty else "not_supported",
+                                 calibrated=False, values=vals,
+                                 method="crack-layer face count on the documentation twin (prototype fixture)")
+    db.add(row)
+    db.flush()
+    audit.record(db, action="measurement.twin_surface", subject_type="twin_surface_measurement", subject_id=row.id,
+                 detail={"mapping_id": mapping.id, "outcome": mapping.outcome, "status": row.status})
+    return {"twin_surface_measurement_id": row.id}
+
+
+def surface_for_session(db: Session, session_id: str) -> list[TwinSurfaceMeasurement]:
+    return list(db.execute(select(TwinSurfaceMeasurement).where(TwinSurfaceMeasurement.session_id == session_id)
+                           .order_by(TwinSurfaceMeasurement.created_at)).scalars())
+
+
+def surface_dict(t: TwinSurfaceMeasurement) -> dict:
+    return {"id": t.id, "basis": "twin-surface", "mapping_id": t.mapping_id, "twin_id": t.twin_id,
+            "mask_version_ids": t.mask_version_ids, "mapping_outcome": t.mapping_outcome, "status": t.status,
+            "calibrated": t.calibrated, "values": t.values, "method": t.method,
+            "created_at": t.created_at.isoformat() if t.created_at else None}
 
 
 def for_session(db: Session, session_id: str) -> list[Measurement]:

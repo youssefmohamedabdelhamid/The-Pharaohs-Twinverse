@@ -51,6 +51,11 @@ def build_evidence(db: Session, session_id: str) -> dict:
             f"{v['mean_width']['value']} / {v['max_width']['value']} {v['mean_width']['unit']}", f"measurement {m.id}")
         add("measurement", "Crack instances", v["crack_instances"], f"measurement {m.id}")
         add("measurement", "Calibration status", v["calibration_status"], f"measurement {m.id}")
+    for t in measurement.surface_for_session(db, s.id):
+        tv = t.values
+        add("measurement", f"Twin-surface re-measurement ({t.mapping_outcome})",
+            f"crack faces {tv.get('crack_faces')}, status {t.status}, {tv.get('calibration_status')}",
+            f"twin-surface measurement {t.id} (mapping {t.mapping_id})")
     for mv in twin.masks_validated(db, s.id) or []:
         dec = [d for d in review.decisions_for(db, mv.id) if d["checkpoint"] == "GF"]
         add("validation", f"GF decision (mask v{mv.version_no})",

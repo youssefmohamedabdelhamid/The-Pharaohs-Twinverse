@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ...db import get_db
+from ...kernel import events
 from ...kernel.errors import ApiError, not_found
 from ..artifacts import api as artifacts
 from ..audit import api as audit
@@ -123,6 +124,35 @@ def edit_report(report_id: str, body: EditIn, actor: Actor = Depends(current_act
     return report_dict(db, r)
 
 
+@router.post("/reports/{report_id}/evidence-refresh", status_code=202)
+def refresh_evidence(report_id: str, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
+    """New evidence (for example a crack layer that finished after approval) never changes an
+    approved version: it opens a new version that is drafted again and needs its own GC decision."""
+    require(actor, "report.draft", subject_type="report", subject_id=report_id)
+    r = db.get(Report, report_id)
+    if not r:
+        raise not_found("Report")
+    last = db.execute(select(ReportVersion).where(ReportVersion.report_id == r.id)
+                      .order_by(ReportVersion.version_no.desc()).limit(1)).scalar_one()
+    if last.status in ("drafting", "pending"):
+        raise ApiError(409, "invalid_state", f"Version v{last.version_no} is {last.status}")
+    evidence = api.build_evidence(db, r.session_id)
+    if evidence["items"] == last.evidence.get("items"):
+        raise ApiError(409, "no_new_evidence", "The evidence has not changed since the latest version")
+    v = ReportVersion(report_id=r.id, version_no=last.version_no + 1, parent_id=last.id, status="drafting",
+                      evidence=evidence, last_editor_id=actor.id, substantive_edit=True)
+    db.add(v)
+    db.flush()
+    job, _ = jobs.enqueue(db, job_type="report_draft", subject_type="report_version", subject_id=v.id,
+                          session_id=r.session_id, payload={"evidence": evidence, "language": r.language or "en"},
+                          idempotency_key=f"draft:{v.id}", actor=actor)
+    v.job_id = job.id
+    audit.record(db, action="report.evidence_refresh", actor=actor, subject_type="report_version", subject_id=v.id,
+                 detail={"from": last.version_no, "to": v.version_no, "mapping_included": evidence["mapping_included"]})
+    db.commit()
+    return {"report": report_dict(db, r), "job": jobs.to_dict(job)}
+
+
 @router.post("/reports/{report_id}/versions/{version_no}/submit")
 def submit(report_id: str, version_no: int, actor: Actor = Depends(current_actor), db: Session = Depends(get_db)):
     require(actor, "report.draft", subject_type="report", subject_id=report_id)
@@ -188,6 +218,8 @@ def gc_decision(report_id: str, version_no: int, body: DecisionIn, actor: Actor 
         r.current_approved_version_id = v.id
         s = artifacts.get_session(db, r.session_id)
         s.status = "record_approved"
+        db.flush()
+        events.publish(db, "report_approved", report=r, version=v)
     audit.record(db, action="gc.decide", actor=actor, subject_type="report_version", subject_id=v.id,
                  detail={"decision": body.decision, "approval_id": rec.id, "superseded": prev,
                          "content_hash": v.content_hash}, reason=body.reason)
@@ -231,7 +263,7 @@ def _render_pdf(db, a, s, r, v) -> bytes:
     els = [Paragraph(f"Condition report — {a.title}", st["Title"]),
            Paragraph(f"Accession {a.accession_number} · session {s.label} (epoch {s.epoch_no}) · version v{v.version_no}"
                      f" · content hash {v.content_hash[:16]}…", st["Normal"]), Spacer(1, 8)]
-    groups = [("Verified facts", ("fact",)), ("Measurements (image-plane)", ("measurement",)),
+    groups = [("Verified facts", ("fact",)), ("Measurements (image-plane and twin surface)", ("measurement",)),
               ("Interpretation", ("interpretation", "examination_required")), ("Limitations", ("limitation",))]
     ev = {i["id"]: i for i in v.evidence.get("items", [])}
     for title, kinds in groups:
