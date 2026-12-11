@@ -1,0 +1,2 @@
+Thu Dec 10 22:27:50 UTC 2026
+Windows 11 + Docker Desktop (Engine 29.10.1, Compose 5.8.1); e2e_results.json from the fresh-volume run of 10 Dec 2026 23:43 local

@@ -1,0 +1,36 @@
+{
+  "label": "scaled_10_analysis_workers",
+  "users": 10,
+  "rounds": 3,
+  "wall_s": 54.2,
+  "analysis_jobs": 30,
+  "completed": 5,
+  "M1_result_p50_s": 32.404,
+  "M1_result_p95_s": 32.592,
+  "M1_result_max_s": 32.621,
+  "M1_pass": false,
+  "M2_first_event_p95_s": 0.243,
+  "M2_first_event_max_s": 0.283,
+  "M2_pass": true,
+  "worker_first_progress_p95_s": 0.248,
+  "M3_long_requests": 10,
+  "M3_within_60s": 10,
+  "M3_share": 1.0,
+  "M3_pass": true,
+  "browse_requests": 476,
+  "browse_success_share": 1.0,
+  "browse_p95_s": 0.2473,
+  "qc_4096_p95_s": 5.28,
+  "qc_4096_verdicts": [
+    "usable_without_valid_scale"
+  ],
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8",
+    "cpu_count": 20,
+    "mem": "MemTotal:       16388772 kB",
+    "docker": "'29.10.1'",
+    "containers": "",
+    "note": "Prototype on a shared cloud development container (CPU only, no GPU). AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
+  }
+}

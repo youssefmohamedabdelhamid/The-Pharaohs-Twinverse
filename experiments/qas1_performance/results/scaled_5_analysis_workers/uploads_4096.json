@@ -1,0 +1,82 @@
+[
+  {
+    "user": 1,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 1.895,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 4,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 1.912,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 2,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 1.916,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 3,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.17,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 7,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.229,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 5,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.853,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 8,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.861,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 6,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.943,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 0,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.983,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  },
+  {
+    "user": 9,
+    "bytes": 3740365,
+    "upload_s": null,
+    "qc_total_s": 2.989,
+    "qc_status": "COMPLETED",
+    "verdict": "usable_without_valid_scale"
+  }
+]

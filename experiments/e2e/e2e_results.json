@@ -1,0 +1,1722 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "started": "2026-12-10T22:30:08Z",
+  "seconds": 113.0,
+  "checks_total": 177,
+  "checks_passed": 177,
+  "cases": [
+    {
+      "case_id": "1",
+      "title": "Large Seated Statue of Hatshepsut",
+      "session_id": "1172198a-ae37-4c6f-a431-478433a8addb",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "usable_without_valid_scale",
+        "width": 930,
+        "height": 1600,
+        "format": "PNG",
+        "sharpness": 256.33,
+        "mean_luma": 115.14,
+        "clipped_fraction": 0.0,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 1.0,
+      "segmentation_job": {
+        "created_at": "2026-12-10T22:30:09.683025+00:00",
+        "started_at": "2026-12-10T22:30:09.695221+00:00",
+        "first_progress_at": "2026-12-10T22:30:09.708212+00:00",
+        "finished_at": "2026-12-10T22:30:13.924719+00:00",
+        "attempt": 1,
+        "worker_id": "analysis-a176436c41b2"
+      },
+      "review": "AI proposal accepted unedited by one trained reviewer",
+      "measurement": {
+        "method": "classical-measure@1.0.0",
+        "calibrated": false,
+        "calibration_status": "NOT CALIBRATED",
+        "basis": "image-plane",
+        "crack_instances": 4,
+        "length": {
+          "value": 459.88,
+          "unit": "px"
+        },
+        "mean_width": {
+          "value": 4.1,
+          "unit": "px"
+        },
+        "max_width": {
+          "value": 7.21,
+          "unit": "px"
+        },
+        "area": {
+          "value": 1681.0,
+          "unit": "px²"
+        },
+        "affected_percent_of_image": 0.113,
+        "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+        "severity": "Not Assessed",
+        "mask_version_no": 1,
+        "mask_kind": "ai",
+        "mask_sha256": "6d003c72c8515e40079d9e0fdf34b6f638f7b289447e3dad962e6e7b34542feb"
+      },
+      "report_pdf_bytes": 4845,
+      "mapping": {
+        "outcome": "Complete",
+        "stats": {
+          "mapped_fraction": 1.0,
+          "registration_residual_px": 0.64,
+          "registration_limit_px": 1.0,
+          "mapping_error_px": 0.41,
+          "mapping_error_tau_px": 1.0,
+          "crack_faces": 102,
+          "note": "All validated crack pixels fall on proxy faces.",
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+        },
+        "job": "COMPLETED"
+      },
+      "restoration": {
+        "outside_changed_pixels": 0,
+        "inside_changed_pixels": 1681
+      },
+      "publication": {
+        "package_id": "407af267-a298-4cf6-ac1f-4459f1b32bd7",
+        "job": "COMPLETED"
+      }
+    },
+    {
+      "case_id": "2",
+      "title": "Statue of a Seated Man in a Cloak",
+      "session_id": "82d904ae-41a3-4564-8d38-3d0c32fdef3f",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "usable_without_valid_scale",
+        "width": 1067,
+        "height": 1600,
+        "format": "PNG",
+        "sharpness": 121.96,
+        "mean_luma": 116.11,
+        "clipped_fraction": 0.0003,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 1.0,
+      "segmentation_job": {
+        "created_at": "2026-12-10T22:30:32.052680+00:00",
+        "started_at": "2026-12-10T22:30:32.064026+00:00",
+        "first_progress_at": "2026-12-10T22:30:32.074800+00:00",
+        "finished_at": "2026-12-10T22:30:36.278160+00:00",
+        "attempt": 1,
+        "worker_id": "analysis-a176436c41b2"
+      },
+      "review": "edited by Conservator A, GF-accepted by independent Conservator B",
+      "measurement": {
+        "method": "classical-measure@1.0.0",
+        "calibrated": false,
+        "calibration_status": "NOT CALIBRATED",
+        "basis": "image-plane",
+        "crack_instances": 6,
+        "length": {
+          "value": 375.42,
+          "unit": "px"
+        },
+        "mean_width": {
+          "value": 3.76,
+          "unit": "px"
+        },
+        "max_width": {
+          "value": 6.32,
+          "unit": "px"
+        },
+        "area": {
+          "value": 1245.0,
+          "unit": "px²"
+        },
+        "affected_percent_of_image": 0.0729,
+        "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+        "severity": "Not Assessed",
+        "mask_version_no": 2,
+        "mask_kind": "edited",
+        "mask_sha256": "28b0b3091933ee1d58142d83b01e30937d7d040df45c1712a8bea6c7a283dca9"
+      },
+      "report_pdf_bytes": 4877,
+      "mapping": {
+        "outcome": "Complete",
+        "stats": {
+          "mapped_fraction": 1.0,
+          "registration_residual_px": 0.64,
+          "registration_limit_px": 1.0,
+          "mapping_error_px": 0.41,
+          "mapping_error_tau_px": 1.0,
+          "crack_faces": 79,
+          "note": "All validated crack pixels fall on proxy faces.",
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+        },
+        "job": "COMPLETED"
+      },
+      "restoration": {
+        "outside_changed_pixels": 0,
+        "inside_changed_pixels": 1761
+      },
+      "publication": {
+        "package_id": "344a72c6-573e-4d6b-a398-3957d2576a8a",
+        "job": "COMPLETED"
+      }
+    },
+    {
+      "case_id": "3",
+      "title": "Seated Statue of King Menkaure",
+      "session_id": "ae0984e2-ef9c-4810-9ae7-368a6fa75a18",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "usable_without_valid_scale",
+        "width": 1048,
+        "height": 1600,
+        "format": "PNG",
+        "sharpness": 275.81,
+        "mean_luma": 133.64,
+        "clipped_fraction": 0.0,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 1.0,
+      "segmentation_job": {
+        "created_at": "2026-12-10T22:30:54.636688+00:00",
+        "started_at": "2026-12-10T22:30:54.645960+00:00",
+        "first_progress_at": "2026-12-10T22:30:54.657783+00:00",
+        "finished_at": "2026-12-10T22:30:58.874830+00:00",
+        "attempt": 1,
+        "worker_id": "analysis-f3e111e064e4"
+      },
+      "review": "edited by Conservator A, GF-accepted by independent Conservator B",
+      "measurement": {
+        "method": "classical-measure@1.0.0",
+        "calibrated": false,
+        "calibration_status": "NOT CALIBRATED",
+        "basis": "image-plane",
+        "crack_instances": 0,
+        "length": {
+          "value": 0.0,
+          "unit": "px"
+        },
+        "mean_width": {
+          "value": 0.0,
+          "unit": "px"
+        },
+        "max_width": {
+          "value": 0.0,
+          "unit": "px"
+        },
+        "area": {
+          "value": 0.0,
+          "unit": "px²"
+        },
+        "affected_percent_of_image": 0.0,
+        "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+        "severity": "Not Assessed",
+        "mask_version_no": 2,
+        "mask_kind": "edited",
+        "mask_sha256": "d7a57071899210a6accc9d32bd3885131e64d1fc610d596dade700a35745ecd5"
+      },
+      "report_pdf_bytes": 4832,
+      "mapping": {
+        "outcome": "Complete (empty layer)",
+        "stats": {
+          "mapped_fraction": null,
+          "registration_residual_px": 0.64,
+          "registration_limit_px": 1.0,
+          "mapping_error_px": 0.41,
+          "mapping_error_tau_px": 1.0,
+          "crack_faces": 0,
+          "note": "Validated mask set is empty: Complete with an empty layer (no observed crack in the assessed region).",
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+        },
+        "job": "COMPLETED"
+      },
+      "restoration": {
+        "outside_changed_pixels": 0,
+        "inside_changed_pixels": 606
+      },
+      "publication": {
+        "package_id": "daa8a92d-cb2a-44a9-a8ea-27c6aa971c2e",
+        "job": "COMPLETED"
+      }
+    },
+    {
+      "case_id": "4",
+      "title": "Large Kneeling Statue of Hatshepsut",
+      "session_id": "b6f0afcd-350c-437b-92e3-bda032080764",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "usable_without_valid_scale",
+        "width": 912,
+        "height": 1600,
+        "format": "PNG",
+        "sharpness": 573.14,
+        "mean_luma": 188.65,
+        "clipped_fraction": 0.0002,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 1.0,
+      "segmentation_job": {
+        "created_at": "2026-12-10T22:31:16.994730+00:00",
+        "started_at": "2026-12-10T22:31:17.005336+00:00",
+        "first_progress_at": "2026-12-10T22:31:17.015873+00:00",
+        "finished_at": "2026-12-10T22:31:21.197177+00:00",
+        "attempt": 1,
+        "worker_id": "analysis-f3e111e064e4"
+      },
+      "review": "AI proposal accepted unedited by one trained reviewer",
+      "measurement": {
+        "method": "classical-measure@1.0.0",
+        "calibrated": false,
+        "calibration_status": "NOT CALIBRATED",
+        "basis": "image-plane",
+        "crack_instances": 4,
+        "length": {
+          "value": 331.52,
+          "unit": "px"
+        },
+        "mean_width": {
+          "value": 4.5,
+          "unit": "px"
+        },
+        "max_width": {
+          "value": 7.21,
+          "unit": "px"
+        },
+        "area": {
+          "value": 1453.0,
+          "unit": "px²"
+        },
+        "affected_percent_of_image": 0.0996,
+        "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+        "severity": "Not Assessed",
+        "mask_version_no": 1,
+        "mask_kind": "ai",
+        "mask_sha256": "a881fe95474f64b91f72b724c9ed7d87888e557854c33412972db039bf66a26d"
+      },
+      "report_pdf_bytes": 4848,
+      "mapping": {
+        "outcome": "Partial",
+        "stats": {
+          "mapped_fraction": 0.618,
+          "registration_residual_px": 0.64,
+          "registration_limit_px": 1.0,
+          "mapping_error_px": 0.92,
+          "mapping_error_tau_px": 1.0,
+          "crack_faces": 47,
+          "note": "Scripted partial outcome: the lower part of the image is treated as outside the verified registration.",
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+        },
+        "job": "COMPLETED"
+      },
+      "restoration": {
+        "outside_changed_pixels": 0,
+        "inside_changed_pixels": 1453
+      },
+      "publication": {
+        "package_id": "88976aa4-88be-4fe6-a36a-6e7a3ad0bed5",
+        "job": "COMPLETED"
+      }
+    },
+    {
+      "case_id": "5",
+      "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
+      "session_id": "15eb5b13-0ee1-4d87-860a-5ebe47192c3b",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "usable_without_valid_scale",
+        "width": 713,
+        "height": 1600,
+        "format": "PNG",
+        "sharpness": 133.67,
+        "mean_luma": 137.18,
+        "clipped_fraction": 0.0,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 0.0,
+      "segmentation_job": {
+        "created_at": "2026-12-10T22:31:39.337747+00:00",
+        "started_at": "2026-12-10T22:31:39.347178+00:00",
+        "first_progress_at": "2026-12-10T22:31:39.357277+00:00",
+        "finished_at": "2026-12-10T22:31:43.542682+00:00",
+        "attempt": 1,
+        "worker_id": "analysis-f3e111e064e4"
+      },
+      "review": "AI proposal accepted unedited by one trained reviewer",
+      "measurement": {
+        "method": "classical-measure@1.0.0",
+        "calibrated": false,
+        "calibration_status": "NOT CALIBRATED",
+        "basis": "image-plane",
+        "crack_instances": 1,
+        "length": {
+          "value": 184.5,
+          "unit": "px"
+        },
+        "mean_width": {
+          "value": 4.14,
+          "unit": "px"
+        },
+        "max_width": {
+          "value": 7.21,
+          "unit": "px"
+        },
+        "area": {
+          "value": 744.0,
+          "unit": "px²"
+        },
+        "affected_percent_of_image": 0.0652,
+        "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+        "severity": "Not Assessed",
+        "mask_version_no": 1,
+        "mask_kind": "ai",
+        "mask_sha256": "f09b0f9c704f3f9672f93d351a7a64819fd8519dc31c378a7577b88d6d953c1f"
+      },
+      "report_pdf_bytes": 4883,
+      "mapping": {
+        "outcome": "Failed",
+        "stats": {
+          "mapped_fraction": 0.0,
+          "registration_residual_px": 0.64,
+          "registration_limit_px": 1.0,
+          "mapping_error_px": 2.31,
+          "mapping_error_tau_px": 1.0,
+          "crack_faces": 0,
+          "note": "Scripted failure: registration was verified (0.64 px), but the crack-projection error (2.31 px) exceeds tau = 1.0 px, so no crack layer is produced and the twin is unchanged.",
+          "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed"
+        },
+        "job": "COMPLETED"
+      },
+      "restoration": {
+        "outside_changed_pixels": 0,
+        "inside_changed_pixels": 743
+      },
+      "publication": "not published (prerequisite missing: crack layer Failed)"
+    },
+    {
+      "case_id": "6",
+      "title": "Recumbent Lion",
+      "session_id": "e76dac5e-fdd6-47e5-aa47-f1a92d2b05ed",
+      "epoch_no": 2,
+      "qc": {
+        "verdict": "unusable",
+        "width": 520,
+        "height": 314,
+        "format": "PNG",
+        "sharpness": 1.85,
+        "mean_luma": 102.64,
+        "clipped_fraction": 0.0002,
+        "scale_status": "no_valid_scale",
+        "reasons": [
+          "Resolution 520x314 px is below the minimum (1200 px long side, 640 px short side); thin cracks would vanish.",
+          "Image is blurred (sharpness 1.85 < 25.0)."
+        ],
+        "checker_version": "classical-qc@1.0.0"
+      },
+      "qc_job_seconds": 1.0,
+      "outcome": "rejected at B1 QC (recapture required)"
+    }
+  ],
+  "unsupported": {
+    "unsupported_message": "The filename '3.png' matches demonstration case 3, but the image content (SHA-256) does not. This prototype only analyses the prepared demonstration dataset; the production inference provider is not yet integrated."
+  },
+  "audit_chain": {
+    "valid": true,
+    "checked": 222,
+    "first_bad_seq": null,
+    "head": "684d50d2a426a3aa656fc5406b741b03a80fb99a1c63d3a891691ce830093152"
+  },
+  "checks": [
+    {
+      "case": "1",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "QC verdict = usable_without_valid_scale",
+      "passed": true,
+      "detail": "usable_without_valid_scale"
+    },
+    {
+      "case": "1",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "analysis blocked before catalog confirmation",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "catalog_not_confirmed",
+        "title": "Catalog identity and material must be confirmed by a Conservator before analysis"
+      }
+    },
+    {
+      "case": "1",
+      "check": "Field Technician cannot confirm the catalog (RBAC)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission catalog.confirm"
+      }
+    },
+    {
+      "case": "1",
+      "check": "same Idempotency-Key returns the same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "segmentation job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "AI mask is labelled simulated and proposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "GF froze the validated version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "validated version cannot be decided again",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "frozen",
+        "title": "Mask version is already validated"
+      }
+    },
+    {
+      "case": "1",
+      "check": "measurement equals the prepared B04 value (same algorithm)",
+      "passed": true,
+      "detail": {
+        "got": {
+          "value": 459.88,
+          "unit": "px"
+        },
+        "expected": {
+          "value": 459.88,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "case": "1",
+      "check": "measurement is NOT CALIBRATED, severity Not Assessed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "report drafted without 3D, all claims supported",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "1",
+      "check": "edited claim with an uncited number is flagged unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "submission blocked while claims are unsupported",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "unsupported_claims",
+        "title": "1 claim(s) lack support"
+      }
+    },
+    {
+      "case": "1",
+      "check": "Conservator cannot approve GC (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission report.approve"
+      }
+    },
+    {
+      "case": "1",
+      "check": "GC approved by an independent Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "approved report exports as PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "researcher export follows data rights",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "case": "1",
+      "check": "photogrammetry from one photograph -> needs more views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "twin import job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "registration before twin validation does not start mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "last prerequisite queues exactly one mapping job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "re-check finds the same mapping (idempotent)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "mapping outcome = Complete",
+      "passed": true,
+      "detail": "Complete"
+    },
+    {
+      "case": "1",
+      "check": "restoration candidate changes 0 pixels outside the mask",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "1",
+      "check": "restoration source is the raw B2 AI mask",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "Conservator cannot decide GR (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission restoration.review"
+      }
+    },
+    {
+      "case": "1",
+      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "1",
+      "check": "visitor pack prepared",
+      "passed": true,
+      "detail": "{\"id\":\"cb25e6eb-0916-4aef-9e8a-91e835dd3dda\",\"session_id\":\"1172198a-ae37-4c6f-a431-478433a8addb\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Large Seated Statue of Hatshepsut\",\"ar\":\"تمثا"
+    },
+    {
+      "case": "1",
+      "check": "preparing curator cannot approve GP (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "1",
+      "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "QC verdict = usable_without_valid_scale",
+      "passed": true,
+      "detail": "usable_without_valid_scale"
+    },
+    {
+      "case": "2",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "analysis blocked before catalog confirmation",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "catalog_not_confirmed",
+        "title": "Catalog identity and material must be confirmed by a Conservator before analysis"
+      }
+    },
+    {
+      "case": "2",
+      "check": "Field Technician cannot confirm the catalog (RBAC)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission catalog.confirm"
+      }
+    },
+    {
+      "case": "2",
+      "check": "same Idempotency-Key returns the same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "segmentation job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "AI mask is labelled simulated and proposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "edit saved as a new version (parent unchanged)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "editor cannot validate own edit (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "2",
+      "check": "GF froze the validated version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "validated version cannot be decided again",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "frozen",
+        "title": "Mask version is already validated"
+      }
+    },
+    {
+      "case": "2",
+      "check": "measurement equals the prepared B04 value (same algorithm)",
+      "passed": true,
+      "detail": {
+        "got": {
+          "value": 375.42,
+          "unit": "px"
+        },
+        "expected": {
+          "value": 375.42,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "case": "2",
+      "check": "measurement is NOT CALIBRATED, severity Not Assessed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "report drafted without 3D, all claims supported",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "2",
+      "check": "edited claim with an uncited number is flagged unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "submission blocked while claims are unsupported",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "unsupported_claims",
+        "title": "1 claim(s) lack support"
+      }
+    },
+    {
+      "case": "2",
+      "check": "Conservator cannot approve GC (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission report.approve"
+      }
+    },
+    {
+      "case": "2",
+      "check": "GC approved by an independent Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "approved report exports as PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "researcher export follows data rights",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "case": "2",
+      "check": "photogrammetry from one photograph -> needs more views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "twin import job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "registration before twin validation does not start mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "last prerequisite queues exactly one mapping job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "re-check finds the same mapping (idempotent)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "mapping outcome = Complete",
+      "passed": true,
+      "detail": "Complete"
+    },
+    {
+      "case": "2",
+      "check": "restoration candidate changes 0 pixels outside the mask",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "2",
+      "check": "restoration source is the raw B2 AI mask",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "Conservator cannot decide GR (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission restoration.review"
+      }
+    },
+    {
+      "case": "2",
+      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "2",
+      "check": "visitor pack prepared",
+      "passed": true,
+      "detail": "{\"id\":\"dac664b4-d9c9-4521-966d-84fe691c2cf6\",\"session_id\":\"82d904ae-41a3-4564-8d38-3d0c32fdef3f\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Statue of a Seated Man in a Cloak\",\"ar\":\"تمثا"
+    },
+    {
+      "case": "2",
+      "check": "preparing curator cannot approve GP (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "2",
+      "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "QC verdict = usable_without_valid_scale",
+      "passed": true,
+      "detail": "usable_without_valid_scale"
+    },
+    {
+      "case": "3",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "analysis blocked before catalog confirmation",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "catalog_not_confirmed",
+        "title": "Catalog identity and material must be confirmed by a Conservator before analysis"
+      }
+    },
+    {
+      "case": "3",
+      "check": "Field Technician cannot confirm the catalog (RBAC)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission catalog.confirm"
+      }
+    },
+    {
+      "case": "3",
+      "check": "same Idempotency-Key returns the same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "segmentation job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "AI mask is labelled simulated and proposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "edit saved as a new version (parent unchanged)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "editor cannot validate own edit (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "3",
+      "check": "GF froze the validated version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "validated version cannot be decided again",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "frozen",
+        "title": "Mask version is already validated"
+      }
+    },
+    {
+      "case": "3",
+      "check": "measurement equals the prepared B04 value (same algorithm)",
+      "passed": true,
+      "detail": {
+        "got": {
+          "value": 0.0,
+          "unit": "px"
+        },
+        "expected": {
+          "value": 0.0,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "case": "3",
+      "check": "measurement is NOT CALIBRATED, severity Not Assessed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "report drafted without 3D, all claims supported",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "3",
+      "check": "edited claim with an uncited number is flagged unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "submission blocked while claims are unsupported",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "unsupported_claims",
+        "title": "1 claim(s) lack support"
+      }
+    },
+    {
+      "case": "3",
+      "check": "Conservator cannot approve GC (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission report.approve"
+      }
+    },
+    {
+      "case": "3",
+      "check": "GC approved by an independent Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "approved report exports as PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "researcher export follows data rights",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "case": "3",
+      "check": "photogrammetry from one photograph -> needs more views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "twin import job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "registration before twin validation does not start mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "last prerequisite queues exactly one mapping job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "re-check finds the same mapping (idempotent)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "mapping outcome = Complete (empty layer)",
+      "passed": true,
+      "detail": "Complete (empty layer)"
+    },
+    {
+      "case": "3",
+      "check": "restoration candidate changes 0 pixels outside the mask",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "3",
+      "check": "restoration source is the raw B2 AI mask",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "Conservator cannot decide GR (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission restoration.review"
+      }
+    },
+    {
+      "case": "3",
+      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "3",
+      "check": "visitor pack prepared",
+      "passed": true,
+      "detail": "{\"id\":\"377d46f0-db6d-42b6-895f-733f5b5307f8\",\"session_id\":\"ae0984e2-ef9c-4810-9ae7-368a6fa75a18\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Seated Statue of King Menkaure\",\"ar\":\"تمثال ج"
+    },
+    {
+      "case": "3",
+      "check": "preparing curator cannot approve GP (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "3",
+      "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "QC verdict = usable_without_valid_scale",
+      "passed": true,
+      "detail": "usable_without_valid_scale"
+    },
+    {
+      "case": "4",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "analysis blocked before catalog confirmation",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "catalog_not_confirmed",
+        "title": "Catalog identity and material must be confirmed by a Conservator before analysis"
+      }
+    },
+    {
+      "case": "4",
+      "check": "Field Technician cannot confirm the catalog (RBAC)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission catalog.confirm"
+      }
+    },
+    {
+      "case": "4",
+      "check": "same Idempotency-Key returns the same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "segmentation job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "AI mask is labelled simulated and proposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "GF froze the validated version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "validated version cannot be decided again",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "frozen",
+        "title": "Mask version is already validated"
+      }
+    },
+    {
+      "case": "4",
+      "check": "measurement equals the prepared B04 value (same algorithm)",
+      "passed": true,
+      "detail": {
+        "got": {
+          "value": 331.52,
+          "unit": "px"
+        },
+        "expected": {
+          "value": 331.52,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "case": "4",
+      "check": "measurement is NOT CALIBRATED, severity Not Assessed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "report drafted without 3D, all claims supported",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "4",
+      "check": "edited claim with an uncited number is flagged unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "submission blocked while claims are unsupported",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "unsupported_claims",
+        "title": "1 claim(s) lack support"
+      }
+    },
+    {
+      "case": "4",
+      "check": "Conservator cannot approve GC (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission report.approve"
+      }
+    },
+    {
+      "case": "4",
+      "check": "GC approved by an independent Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "approved report exports as PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "researcher export follows data rights",
+      "passed": true,
+      "detail": 403
+    },
+    {
+      "case": "4",
+      "check": "photogrammetry from one photograph -> needs more views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "twin import job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "registration before twin validation does not start mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "last prerequisite queues exactly one mapping job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "re-check finds the same mapping (idempotent)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "mapping outcome = Partial",
+      "passed": true,
+      "detail": "Partial"
+    },
+    {
+      "case": "4",
+      "check": "restoration candidate changes 0 pixels outside the mask",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "4",
+      "check": "restoration source is the raw B2 AI mask",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "Conservator cannot decide GR (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission restoration.review"
+      }
+    },
+    {
+      "case": "4",
+      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "4",
+      "check": "visitor pack prepared",
+      "passed": true,
+      "detail": "{\"id\":\"7d2b7bad-929b-41c5-949e-995e08ba53da\",\"session_id\":\"b6f0afcd-350c-437b-92e3-bda032080764\",\"version_no\":1,\"status\":\"draft\",\"content\":{\"title\":{\"en\":\"Large Kneeling Statue of Hatshepsut\",\"ar\":\"تم"
+    },
+    {
+      "case": "4",
+      "check": "preparing curator cannot approve GP (separation of duties)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "separation_of_duties",
+        "title": "Separation of duties violated"
+      }
+    },
+    {
+      "case": "4",
+      "check": "signed exhibit package built",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "QC verdict = usable_without_valid_scale",
+      "passed": true,
+      "detail": "usable_without_valid_scale"
+    },
+    {
+      "case": "5",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "analysis blocked before catalog confirmation",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "catalog_not_confirmed",
+        "title": "Catalog identity and material must be confirmed by a Conservator before analysis"
+      }
+    },
+    {
+      "case": "5",
+      "check": "Field Technician cannot confirm the catalog (RBAC)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission catalog.confirm"
+      }
+    },
+    {
+      "case": "5",
+      "check": "same Idempotency-Key returns the same job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "segmentation job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "AI mask is labelled simulated and proposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "GF froze the validated version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "validated version cannot be decided again",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "frozen",
+        "title": "Mask version is already validated"
+      }
+    },
+    {
+      "case": "5",
+      "check": "measurement equals the prepared B04 value (same algorithm)",
+      "passed": true,
+      "detail": {
+        "got": {
+          "value": 184.5,
+          "unit": "px"
+        },
+        "expected": {
+          "value": 184.5,
+          "unit": "px"
+        }
+      }
+    },
+    {
+      "case": "5",
+      "check": "measurement is NOT CALIBRATED, severity Not Assessed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "report drafted without 3D, all claims supported",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "5",
+      "check": "edited claim with an uncited number is flagged unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "submission blocked while claims are unsupported",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "unsupported_claims",
+        "title": "1 claim(s) lack support"
+      }
+    },
+    {
+      "case": "5",
+      "check": "Conservator cannot approve GC (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission report.approve"
+      }
+    },
+    {
+      "case": "5",
+      "check": "GC approved by an independent Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "approved report exports as PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "researcher export follows data rights",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "case": "5",
+      "check": "photogrammetry from one photograph -> needs more views",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "twin import job completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "registration before twin validation does not start mapping",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "last prerequisite queues exactly one mapping job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "re-check finds the same mapping (idempotent)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "mapping outcome = Failed",
+      "passed": true,
+      "detail": "Failed"
+    },
+    {
+      "case": "5",
+      "check": "restoration candidate changes 0 pixels outside the mask",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "case": "5",
+      "check": "restoration source is the raw B2 AI mask",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "Conservator cannot decide GR (role)",
+      "passed": true,
+      "detail": {
+        "status": 403,
+        "code": "forbidden_role",
+        "title": "Role lacks permission restoration.review"
+      }
+    },
+    {
+      "case": "5",
+      "check": "GR approved (as hypothesis) by Lead Conservator",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "5",
+      "check": "visitor pack refused without a suitable crack layer",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "publication_prerequisites",
+        "title": "Visitor pack prerequisites are not met"
+      }
+    },
+    {
+      "case": "6",
+      "check": "original stored with matching SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "6",
+      "check": "recognized by filename + SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "6",
+      "check": "QC verdict = unusable",
+      "passed": true,
+      "detail": "unusable"
+    },
+    {
+      "case": "6",
+      "check": "duplicate upload reuses the original (no second copy)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "6",
+      "check": "analysis refused for an unusable photograph",
+      "passed": true,
+      "detail": {
+        "status": 409,
+        "code": "qc_failed",
+        "title": "The photograph failed quality control; recapture is required"
+      }
+    },
+    {
+      "case": "X",
+      "check": "unrelated image named 3.png is NOT treated as case 3",
+      "passed": true,
+      "detail": "The filename '3.png' matches demonstration case 3, but the image content (SHA-256) does not. This prototype only analyses the prepared demonstration dataset; the production inference provider is not yet integrated."
+    },
+    {
+      "case": "X",
+      "check": "analysis of an unsupported image is refused professionally (422)",
+      "passed": true,
+      "detail": {
+        "status": 422,
+        "code": "unsupported_input",
+        "title": "Crack segmentation is not available for this image in the prototype"
+      }
+    },
+    {
+      "case": "X",
+      "check": "non-image content with a .png name is rejected by content sniffing",
+      "passed": true,
+      "detail": {
+        "status": 415,
+        "code": "unsupported_media",
+        "title": "The file is not a readable image (checked by content)"
+      }
+    },
+    {
+      "case": "X",
+      "check": "audit hash chain verifies",
+      "passed": true,
+      "detail": {
+        "valid": true,
+        "checked": 222,
+        "first_bad_seq": null,
+        "head": "684d50d2a426a3aa656fc5406b741b03a80fb99a1c63d3a891691ce830093152"
+      }
+    },
+    {
+      "case": "X",
+      "check": "every refused action was audited",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

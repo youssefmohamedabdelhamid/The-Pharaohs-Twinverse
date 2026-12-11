@@ -1,0 +1,6 @@
+# Host-side test and experiment tools (the application itself runs in Docker)
+-r ../backend/requirements.txt
+-r ../workers/requirements.txt
+pytest==9.1.1
+import-linter==2.17
+matplotlib==3.11.2

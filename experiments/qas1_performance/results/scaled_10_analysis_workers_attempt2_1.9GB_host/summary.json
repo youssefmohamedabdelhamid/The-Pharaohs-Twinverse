@@ -1,0 +1,38 @@
+{
+  "label": "scaled_10_analysis_workers",
+  "users": 10,
+  "rounds": 3,
+  "wall_s": 45.7,
+  "analysis_jobs": 30,
+  "completed": 30,
+  "M1_result_p50_s": 5.014,
+  "M1_result_p95_s": 6.458,
+  "M1_result_max_s": 6.592,
+  "M1_pass": true,
+  "M2_first_event_p95_s": 0.338,
+  "M2_first_event_max_s": 0.356,
+  "M2_pass": true,
+  "worker_first_progress_p95_s": 0.425,
+  "M3_long_requests": 20,
+  "M3_within_60s": 20,
+  "M3_share": 1.0,
+  "M3_pass": true,
+  "browse_requests": 306,
+  "browse_success_share": 0.9804,
+  "browse_p95_s": 1.0115,
+  "qc_4096_p95_s": 5.667,
+  "qc_4096_verdicts": [
+    "usable_without_valid_scale"
+  ],
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8",
+    "cpu_count": 20,
+    "mem": "",
+    "docker": "29.10.1",
+    "docker_engine_cpus": "20",
+    "docker_engine_mem_bytes": "2054361088",
+    "containers": "core-api Up 23 minutes (healthy)\nexhibit Up 24 minutes (healthy)\nobjectstore Up 16 minutes (healthy)\npostgres Up 23 minutes (healthy)\nredis Up 23 minutes (healthy)\nweb Up 23 minutes (healthy)\nworker-analysis Up 6 minutes (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up 3 minutes (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-analysis Up About a minute (healthy)\nworker-knowledge Up 23 minutes (healthy)\nworker-twin Up 23 minutes (healthy)",
+    "note": "CPU only, no GPU. AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
+  }
+}

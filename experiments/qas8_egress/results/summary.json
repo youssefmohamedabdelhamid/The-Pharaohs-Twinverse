@@ -1,0 +1,24 @@
+{
+  "gate_attempts": 20,
+  "gate_blocked": 20,
+  "gate_logged_within_1s": 20,
+  "gate_logged_max_s": 0.1222,
+  "gate_logged_p95_s": 0.0452,
+  "network_attempts": 20,
+  "network_blocked": 20,
+  "control_internal_restricted_status": 200,
+  "control_public_external_status": 200,
+  "pass": true,
+  "limitation": "Part B shows the back-end network has no route out; the core API container also sits on the edge network, so for it the gate (Part A) is the control, not the network.",
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8",
+    "cpu_count": 20,
+    "mem": "",
+    "docker": "29.10.1",
+    "docker_engine_cpus": "20",
+    "docker_engine_mem_bytes": "2054361088",
+    "containers": "core-api Up 21 minutes (healthy)\nexhibit Up 21 minutes (healthy)\nobjectstore Up 14 minutes (healthy)\npostgres Up 21 minutes (healthy)\nredis Up 21 minutes (healthy)\nweb Up 21 minutes (healthy)\nworker-analysis Up 4 minutes (healthy)\nworker-analysis Up About a minute (healthy)\nworker-knowledge Up 21 minutes (healthy)\nworker-twin Up 21 minutes (healthy)",
+    "note": "CPU only, no GPU. AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
+  }
+}

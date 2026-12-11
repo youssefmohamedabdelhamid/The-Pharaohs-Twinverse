@@ -1,0 +1,37 @@
+{
+  "label": "baseline_2_analysis_workers",
+  "users": 10,
+  "rounds": 3,
+  "wall_s": 85.4,
+  "analysis_jobs": 30,
+  "completed": 30,
+  "M1_result_p50_s": 21.049,
+  "M1_result_p95_s": 21.226,
+  "M1_result_max_s": 21.252,
+  "M1_pass": false,
+  "M2_first_event_p95_s": 0.117,
+  "M2_first_event_max_s": 0.806,
+  "M2_pass": true,
+  "worker_first_progress_p95_s": 17.027,
+  "M3_long_requests": 20,
+  "M3_within_60s": 20,
+  "M3_share": 1.0,
+  "M3_pass": true,
+  "browse_requests": 755,
+  "browse_success_share": 1.0,
+  "browse_p95_s": 0.1158,
+  "qc_4096_p95_s": 5.24,
+  "qc_4096_verdicts": [
+    "usable_without_valid_scale"
+  ],
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8",
+    "cpu_count": 20,
+    "mem": "MemTotal:       16388772 kB",
+    "docker": "'29.10.1'",
+    "containers": "",
+    "note": "Corrected after the run: Windows 11 laptop (20 logical CPUs, 16 GB RAM), Docker Desktop with Docker Engine 29.10.1 limited to 1.9 GB of memory. CPU only, no GPU. AI stages are fixture providers with SIMULATED latency. The original note was a leftover text in experiments/common.py and is kept above for transparency.",
+    "note_as_written_by_the_script": "Prototype on a shared cloud development container (CPU only, no GPU). AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "attempts": 50,
+  "rejected": 50,
+  "logged_within_1s": 50,
+  "logged_p95_s": 0.0435,
+  "logged_max_s": 0.0899,
+  "status_codes": {
+    "401": 10,
+    "403": 40
+  },
+  "audit_chain_valid": true,
+  "audit_events_checked": 1148,
+  "records_unchanged": true,
+  "pass": true,
+  "environment": {
+    "host": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.8",
+    "cpu_count": 20,
+    "mem": "",
+    "docker": "29.10.1",
+    "docker_engine_cpus": "20",
+    "docker_engine_mem_bytes": "2054361088",
+    "containers": "core-api Up 21 minutes (healthy)\nexhibit Up 21 minutes (healthy)\nobjectstore Up 14 minutes (healthy)\npostgres Up 21 minutes (healthy)\nredis Up 21 minutes (healthy)\nweb Up 21 minutes (healthy)\nworker-analysis Up 3 minutes (healthy)\nworker-analysis Up About a minute (healthy)\nworker-knowledge Up 21 minutes (healthy)\nworker-twin Up 21 minutes (healthy)",
+    "note": "CPU only, no GPU. AI stages are fixture providers with SIMULATED latency; numbers describe the architecture's overhead, queueing and recovery, not model inference speed."
+  }
+}

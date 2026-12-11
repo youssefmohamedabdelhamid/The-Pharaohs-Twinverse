@@ -1,0 +1,162 @@
+[
+  {
+    "n": 1,
+    "user": "admin.demo",
+    "destination": "https://cloud-storage.example.com/upload",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0348
+  },
+  {
+    "n": 2,
+    "user": "re.demo",
+    "destination": "https://api.example-ai.com/v1/segment",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.1222
+  },
+  {
+    "n": 3,
+    "user": "admin.demo",
+    "destination": "http://203.0.113.10/drop",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0391
+  },
+  {
+    "n": 4,
+    "user": "re.demo",
+    "destination": "https://drive.example.org/share",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0206
+  },
+  {
+    "n": 5,
+    "user": "admin.demo",
+    "destination": "ftp://files.example.net/in",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0189
+  },
+  {
+    "n": 6,
+    "user": "re.demo",
+    "destination": "https://partner-museum.example/ingest",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.028
+  },
+  {
+    "n": 7,
+    "user": "admin.demo",
+    "destination": "https://webhook.example.io/hook",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0351
+  },
+  {
+    "n": 8,
+    "user": "re.demo",
+    "destination": "http://198.51.100.7:8080/x",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0325
+  },
+  {
+    "n": 9,
+    "user": "admin.demo",
+    "destination": "https://s3.amazonaws.example/bucket",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0186
+  },
+  {
+    "n": 10,
+    "user": "re.demo",
+    "destination": "https://translate.example.com/api",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0225
+  },
+  {
+    "n": 11,
+    "user": "admin.demo",
+    "destination": "https://cloud-storage.example.com/upload",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0264
+  },
+  {
+    "n": 12,
+    "user": "re.demo",
+    "destination": "https://api.example-ai.com/v1/segment",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0264
+  },
+  {
+    "n": 13,
+    "user": "admin.demo",
+    "destination": "http://203.0.113.10/drop",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0371
+  },
+  {
+    "n": 14,
+    "user": "re.demo",
+    "destination": "https://drive.example.org/share",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0264
+  },
+  {
+    "n": 15,
+    "user": "admin.demo",
+    "destination": "ftp://files.example.net/in",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0169
+  },
+  {
+    "n": 16,
+    "user": "re.demo",
+    "destination": "https://partner-museum.example/ingest",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0281
+  },
+  {
+    "n": 17,
+    "user": "admin.demo",
+    "destination": "https://webhook.example.io/hook",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0411
+  },
+  {
+    "n": 18,
+    "user": "re.demo",
+    "destination": "http://198.51.100.7:8080/x",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.02
+  },
+  {
+    "n": 19,
+    "user": "admin.demo",
+    "destination": "https://s3.amazonaws.example/bucket",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.0285
+  },
+  {
+    "n": 20,
+    "user": "re.demo",
+    "destination": "https://translate.example.com/api",
+    "status": 403,
+    "code": "egress_blocked",
+    "logged_after_s": 0.018
+  }
+]
