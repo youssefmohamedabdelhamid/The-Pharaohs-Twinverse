@@ -1,0 +1,26 @@
+[importlinter]
+include_external_packages = True
+root_packages =
+    statuetwin
+
+[importlinter:contract:layers]
+name = Kernel and ports below modules; modules below the composition root
+type = layers
+layers =
+    statuetwin.main
+    statuetwin.modules
+    statuetwin.wiring
+    statuetwin.ports
+    statuetwin.kernel
+
+[importlinter:contract:adapters]
+name = Domain modules never import adapters
+type = forbidden
+source_modules =
+    statuetwin.modules
+forbidden_modules =
+    statuetwin.adapters
+    boto3
+    redis
+# Modules reach adapters only through the composition root (statuetwin.wiring), which is allowed.
+allow_indirect_imports = True
