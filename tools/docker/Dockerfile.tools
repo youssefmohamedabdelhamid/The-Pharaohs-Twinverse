@@ -1,0 +1,12 @@
+# Tool image for the build steps that need Linux programs (any host OS with Docker):
+#   pandoc (documents), Chromium + Playwright (PDF printing and screenshots), espeak-ng (fixture narration).
+# Build:  docker build -t statuetwin/tools -f tools/docker/Dockerfile.tools tools/docker
+# Use:    docker run --rm -v "<repo>:/repo" -w /repo statuetwin/tools <command>
+FROM mcr.microsoft.com/playwright:v1.57.0-noble
+RUN apt-get update && apt-get install -y --no-install-recommends pandoc espeak-ng fonts-dejavu-core \
+        python3-pip python3-venv && rm -rf /var/lib/apt/lists/*
+RUN npm install -g playwright@1.57.0 && mkdir -p /opt/node22/lib \
+    && ln -s "$(npm root -g)" /opt/node22/lib/node_modules
+RUN python3 -m venv /opt/py && /opt/py/bin/pip install --no-cache-dir numpy pillow opencv-python-headless \
+        scikit-image trimesh python-pptx httpx
+ENV PATH=/opt/py/bin:$PATH PYTHONUTF8=1

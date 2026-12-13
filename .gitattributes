@@ -1,0 +1,12 @@
+# Keep the same line endings on Windows, macOS and Linux (scripts and configs run inside Linux containers).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Binary assets: never convert; demo images are matched by SHA-256.
+*.png binary
+*.jpg binary
+*.glb binary
+*.wav binary
+*.pdf binary
+*.docx binary
+*.pptx binary

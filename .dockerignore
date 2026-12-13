@@ -1,0 +1,9 @@
+.git
+.cache
+**/node_modules
+**/dist
+**/__pycache__
+.env
+docs
+experiments
+demo_assets

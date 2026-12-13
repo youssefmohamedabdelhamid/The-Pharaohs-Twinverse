@@ -1,0 +1,167 @@
+# StatueTwin architectural prototype — single command: docker compose up --build
+# Web UI: http://localhost:8080   ·   Offline exhibit (screen simulation): http://localhost:8090
+name: statuetwin
+
+x-build-secret: &build_secret
+  secrets: [extra_ca]
+
+x-worker: &worker
+  build: { context: ., dockerfile: workers/Dockerfile, <<: *build_secret }
+  image: statuetwin/worker:0.3.0
+  restart: unless-stopped
+  depends_on:
+    core-api: { condition: service_healthy }
+  networks: [backnet]
+  volumes:
+    - ./demo_assets:/demo_assets:ro
+  environment: &worker_env
+    CORE_INTERNAL_URL: http://core-api:8000
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT: http://objectstore:8333
+    S3_ACCESS_KEY: ${S3_ACCESS_KEY:-statuetwin}
+    S3_SECRET_KEY: ${S3_SECRET_KEY:-change-me-local-only}
+    S3_BUCKET: statuetwin
+    WORKER_SERVICE_TOKEN: ${WORKER_SERVICE_TOKEN:-dev-worker-token-change-me}
+    DEMO_ASSETS_DIR: /demo_assets
+    SIM_LATENCY_SEGMENTATION: ${SIM_LATENCY_SEGMENTATION:-4}
+    SIM_LATENCY_RESTORATION: ${SIM_LATENCY_RESTORATION:-3}
+
+services:
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile, <<: *build_secret }
+    image: statuetwin/web:0.3.0
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-8080}:80"]
+    depends_on:
+      core-api: { condition: service_healthy }
+    networks: [frontnet]
+
+  core-api:
+    build: { context: ., dockerfile: backend/Dockerfile, <<: *build_secret }
+    image: statuetwin/core-api:0.3.0
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      objectstore: { condition: service_healthy }
+    networks: [frontnet, backnet]
+    environment:
+      DATABASE_URL: postgresql+psycopg://statuetwin:${POSTGRES_PASSWORD:-statuetwin-local}@postgres:5432/statuetwin
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT: http://objectstore:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-statuetwin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-change-me-local-only}
+      S3_BUCKET: statuetwin
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me}
+      WORKER_SERVICE_TOKEN: ${WORKER_SERVICE_TOKEN:-dev-worker-token-change-me}
+      DEMO_ASSETS_DIR: /demo_assets
+      EXHIBIT_TRANSFER_DIR: /exhibit_transfer
+      SIGNING_KEY_PATH: /keys/publisher_ed25519.pem
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-StatueTwin-Demo-2026}
+      HEARTBEAT_STALE_SECONDS: ${HEARTBEAT_STALE_SECONDS:-20}
+      REAPER_INTERVAL_SECONDS: ${REAPER_INTERVAL_SECONDS:-10}
+      JOB_MAX_ATTEMPTS: ${JOB_MAX_ATTEMPTS:-3}
+    volumes:
+      - ./demo_assets:/demo_assets:ro
+      - keys:/keys
+      - exhibit_transfer:/exhibit_transfer
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]   # direct API access for tests and QAS scripts (localhost only)
+
+  worker-analysis:
+    <<: *worker
+    deploy: { replicas: 2 }
+    environment:
+      <<: *worker_env
+      WORKER_STREAMS: jobs.analysis
+      WORKER_POOL: analysis
+
+  worker-twin:
+    <<: *worker
+    environment:
+      <<: *worker_env
+      WORKER_STREAMS: jobs.twin
+      WORKER_POOL: twin
+
+  worker-knowledge:
+    <<: *worker
+    environment:
+      <<: *worker_env
+      WORKER_STREAMS: jobs.knowledge
+      WORKER_POOL: knowledge
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: statuetwin
+      POSTGRES_USER: statuetwin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-statuetwin-local}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [backnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U statuetwin -d statuetwin"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    networks: [backnet]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  objectstore:
+    image: chrislusf/seaweedfs:4.57   # pinned; same digest as tested on 10 Dec 2026
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        printf '{"identities":[{"name":"statuetwin","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json
+        exec weed server -dir=/data -ip=objectstore -ip.bind=0.0.0.0 -s3 -s3.port=8333 -s3.config=/tmp/s3.json -master.volumeSizeLimitMB=512 -volume.max=0
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-statuetwin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-change-me-local-only}
+    volumes: [s3data:/data]
+    networks: [backnet]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8333/healthz || wget -q -O /dev/null http://localhost:8333/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  exhibit:
+    build: { context: ., dockerfile: exhibit/Dockerfile, <<: *build_secret }
+    image: statuetwin/exhibit:0.3.0
+    restart: unless-stopped
+    networks: [exhibitnet]          # no route to the core or the data tier
+    ports: ["${EXHIBIT_PORT:-8090}:8080"]
+    volumes:
+      - exhibit_transfer:/exhibit_transfer:ro   # one-way: the exhibit can only read signed packages
+      - exhibit_state:/exhibit_state
+
+networks:
+  frontnet: {}
+  backnet:
+    internal: true                  # data tier and workers have no route to the internet (QAS-8 evidence)
+  exhibitnet: {}
+
+volumes:
+  pgdata: {}
+  redisdata: {}
+  s3data: {}
+  keys: {}
+  exhibit_transfer: {}
+  exhibit_state: {}
+
+secrets:
+  extra_ca:
+    # Only for build machines behind a TLS-inspecting proxy. Leave unset normally.
+    file: ${EXTRA_CA_CERT:-./deploy/no-extra-ca.pem}
