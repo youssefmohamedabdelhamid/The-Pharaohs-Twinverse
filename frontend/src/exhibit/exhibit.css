@@ -1,0 +1,29 @@
+body { margin: 0; background: #000; color: #dff6ff; font-family: "Segoe UI", system-ui, "Noto Sans Arabic", sans-serif; }
+.exhibit { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto auto auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; }
+header h1 { margin: 0; font-weight: 300; letter-spacing: .5px; color: #9eefff; text-shadow: 0 0 18px #0af; }
+header small { color: #5a8ca0; }
+.controls { display: flex; gap: 10px; align-items: center; }
+button { background: transparent; color: #9eefff; border: 1px solid #1f6f86; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+button:hover { background: #052833; }
+.lvl { font-size: 12px; border-radius: 6px; padding: 3px 8px; background: #0b3d1f; color: #8fffb8; }
+.lvl.L1, .lvl.L2 { background: #3d2a0b; color: #ffd38f; }
+.stage { height: 52vh; min-height: 320px; background: radial-gradient(ellipse at center, #031a24 0%, #000 70%); }
+.stage.flat { display: grid; place-items: center; color: #ffd38f; }
+.story { padding: 6px 28px; max-width: 980px; font-size: 18px; line-height: 1.6; }
+.story audio { margin-top: 8px; filter: invert(0.9) hue-rotate(160deg); }
+.ask { padding: 8px 28px 16px; }
+.ask form { display: flex; gap: 8px; }
+.ask input { flex: 1; background: #031117; color: #dff6ff; border: 1px solid #1f6f86; border-radius: 999px; padding: 10px 16px; font: inherit; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.chips button { font-size: 13px; }
+.reply { padding: 12px 16px; border-left: 3px solid #38e8ff; background: #021820; margin-top: 6px; font-size: 17px; }
+.reply.refuse { border-color: #ffb347; color: #ffd9a6; }
+.sim { text-align: center; color: #4c7484; font-size: 12px; padding: 10px; letter-spacing: .4px; }
+.closed { min-height: 100vh; display: grid; place-content: center; text-align: center; color: #9eefff; }
+.hypothesis { padding: 6px 28px 12px; max-width: 980px; display: flex; gap: 18px; align-items: center; }
+.hyp-frame { position: relative; flex: 0 0 auto; }
+.hyp-frame img { display: block; max-height: 220px; max-width: 320px; border-radius: 8px; }
+.hyp-label { position: absolute; top: 8px; left: 8px; background: rgba(180, 35, 24, .92); color: #fff; font-weight: 700;
+  letter-spacing: 1px; padding: 3px 9px; border-radius: 6px; font-size: 12px; }
+.hypothesis p { font-size: 15px; opacity: .85; }
