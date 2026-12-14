@@ -1,15 +1,15 @@
 {
   "base": "http://127.0.0.1:8000",
-  "started": "2026-12-11T22:55:00Z",
-  "seconds": 124.2,
+  "started": "2026-12-14T20:29:39Z",
+  "seconds": 125.7,
   "checks_total": 238,
   "checks_passed": 238,
   "cases": [
     {
       "case_id": "1",
       "title": "Large Seated Statue of Hatshepsut",
-      "session_id": "d4289232-238c-445c-b7f9-9413527c1244",
-      "epoch_no": 22,
+      "session_id": "b742d05d-07e1-45a4-a66c-4a345385ebb5",
+      "epoch_no": 26,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 930,
@@ -24,14 +24,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 1.0,
+      "qc_job_seconds": 0.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T22:55:01.916274+00:00",
-        "started_at": "2026-12-11T22:55:01.924760+00:00",
-        "first_progress_at": "2026-12-11T22:55:01.931512+00:00",
-        "finished_at": "2026-12-11T22:55:06.112147+00:00",
+        "created_at": "2026-12-14T20:29:41.393524+00:00",
+        "started_at": "2026-12-14T20:29:41.418652+00:00",
+        "first_progress_at": "2026-12-14T20:29:41.434650+00:00",
+        "finished_at": "2026-12-14T20:29:45.707347+00:00",
         "attempt": 1,
-        "worker_id": "analysis-2918c386dd1e"
+        "worker_id": "analysis-8b9203ca353b"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -63,7 +63,7 @@
         "mask_kind": "ai",
         "mask_sha256": "6d003c72c8515e40079d9e0fdf34b6f638f7b289447e3dad962e6e7b34542feb"
       },
-      "report_pdf_bytes": 4858,
+      "report_pdf_bytes": 4863,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -101,7 +101,7 @@
         "inside_changed_pixels": 1681
       },
       "publication": {
-        "package_id": "5e443ffe-0374-46fb-af1d-d4c9cd23a1c1",
+        "package_id": "0796b728-33f0-42cd-a297-0aedf8a618f5",
         "job": "COMPLETED",
         "file_roles": [
           "content",
@@ -116,8 +116,8 @@
     {
       "case_id": "2",
       "title": "Statue of a Seated Man in a Cloak",
-      "session_id": "46a28772-f9d0-415b-bf9a-71bf2d5b474f",
-      "epoch_no": 21,
+      "session_id": "5d01a481-094d-4d5d-94e6-8be74d9bd501",
+      "epoch_no": 25,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1067,
@@ -132,14 +132,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 0.0,
+      "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T22:55:27.235694+00:00",
-        "started_at": "2026-12-11T22:55:27.244248+00:00",
-        "first_progress_at": "2026-12-11T22:55:27.251697+00:00",
-        "finished_at": "2026-12-11T22:55:31.446684+00:00",
+        "created_at": "2026-12-14T20:30:06.980769+00:00",
+        "started_at": "2026-12-14T20:30:06.992259+00:00",
+        "first_progress_at": "2026-12-14T20:30:07.001503+00:00",
+        "finished_at": "2026-12-14T20:30:11.203106+00:00",
         "attempt": 1,
-        "worker_id": "analysis-2918c386dd1e"
+        "worker_id": "analysis-836d884020c9"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -171,7 +171,7 @@
         "mask_kind": "edited",
         "mask_sha256": "28b0b3091933ee1d58142d83b01e30937d7d040df45c1712a8bea6c7a283dca9"
       },
-      "report_pdf_bytes": 4894,
+      "report_pdf_bytes": 4896,
       "mapping": {
         "outcome": "Complete",
         "stats": {
@@ -209,7 +209,7 @@
         "inside_changed_pixels": 1242
       },
       "publication": {
-        "package_id": "bd672eae-849b-4b6d-8210-a45f7725fa3f",
+        "package_id": "ca7109a7-6853-4cbe-9bd6-49fb8ba9fc04",
         "job": "COMPLETED",
         "file_roles": [
           "content",
@@ -225,8 +225,8 @@
     {
       "case_id": "3",
       "title": "Seated Statue of King Menkaure",
-      "session_id": "f536ccfa-d39e-49f8-9b86-648d14912176",
-      "epoch_no": 14,
+      "session_id": "6472e788-2acc-4417-aff4-f430efecb9a5",
+      "epoch_no": 16,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 1048,
@@ -243,12 +243,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T22:55:56.652209+00:00",
-        "started_at": "2026-12-11T22:55:56.660712+00:00",
-        "first_progress_at": "2026-12-11T22:55:56.667445+00:00",
-        "finished_at": "2026-12-11T22:56:00.860532+00:00",
+        "created_at": "2026-12-14T20:30:36.595930+00:00",
+        "started_at": "2026-12-14T20:30:36.606646+00:00",
+        "first_progress_at": "2026-12-14T20:30:36.615482+00:00",
+        "finished_at": "2026-12-14T20:30:40.852369+00:00",
         "attempt": 1,
-        "worker_id": "analysis-2918c386dd1e"
+        "worker_id": "analysis-8b9203ca353b"
       },
       "review": "edited by Conservator A, GF-accepted by independent Conservator B",
       "measurement": {
@@ -280,7 +280,7 @@
         "mask_kind": "edited",
         "mask_sha256": "d7a57071899210a6accc9d32bd3885131e64d1fc610d596dade700a35745ecd5"
       },
-      "report_pdf_bytes": 4848,
+      "report_pdf_bytes": 4845,
       "mapping": {
         "outcome": "Complete (empty layer)",
         "stats": {
@@ -315,7 +315,7 @@
       },
       "restoration": "not applicable (validated empty mask)",
       "publication": {
-        "package_id": "f23cc1c4-cd77-464d-9efa-ac9cf6a0acce",
+        "package_id": "fb912b30-dd36-4995-ad89-75d019396be1",
         "job": "COMPLETED",
         "file_roles": [
           "content",
@@ -330,8 +330,8 @@
     {
       "case_id": "4",
       "title": "Large Kneeling Statue of Hatshepsut",
-      "session_id": "dd602d88-4bf5-4ce5-85a8-5cfdc953bbce",
-      "epoch_no": 15,
+      "session_id": "6c26735f-2e83-405f-8e11-9d7106376965",
+      "epoch_no": 17,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 912,
@@ -348,12 +348,12 @@
       },
       "qc_job_seconds": 1.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T22:56:17.886621+00:00",
-        "started_at": "2026-12-11T22:56:17.895262+00:00",
-        "first_progress_at": "2026-12-11T22:56:17.902580+00:00",
-        "finished_at": "2026-12-11T22:56:22.072182+00:00",
+        "created_at": "2026-12-14T20:30:57.954157+00:00",
+        "started_at": "2026-12-14T20:30:57.964517+00:00",
+        "first_progress_at": "2026-12-14T20:30:57.970681+00:00",
+        "finished_at": "2026-12-14T20:31:02.151739+00:00",
         "attempt": 1,
-        "worker_id": "analysis-f73b9ff69270"
+        "worker_id": "analysis-836d884020c9"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -385,7 +385,7 @@
         "mask_kind": "ai",
         "mask_sha256": "a881fe95474f64b91f72b724c9ed7d87888e557854c33412972db039bf66a26d"
       },
-      "report_pdf_bytes": 4863,
+      "report_pdf_bytes": 4864,
       "mapping": {
         "outcome": "Partial",
         "stats": {
@@ -423,7 +423,7 @@
         "inside_changed_pixels": 1453
       },
       "publication": {
-        "package_id": "8f880f35-1690-4936-adfe-610783d35364",
+        "package_id": "83d0bd6c-0707-48e0-8b78-31d3ca02b724",
         "job": "COMPLETED",
         "file_roles": [
           "content",
@@ -438,8 +438,8 @@
     {
       "case_id": "5",
       "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
-      "session_id": "582a6698-b127-4228-9853-0146c4276539",
-      "epoch_no": 15,
+      "session_id": "99b7d1ca-7544-4363-9f45-9f40ff8bf734",
+      "epoch_no": 20,
       "qc": {
         "verdict": "usable_without_valid_scale",
         "width": 713,
@@ -454,14 +454,14 @@
         ],
         "checker_version": "classical-qc@1.0.0"
       },
-      "qc_job_seconds": 1.0,
+      "qc_job_seconds": 0.0,
       "segmentation_job": {
-        "created_at": "2026-12-11T22:56:42.918824+00:00",
-        "started_at": "2026-12-11T22:56:42.926346+00:00",
-        "first_progress_at": "2026-12-11T22:56:42.933670+00:00",
-        "finished_at": "2026-12-11T22:56:47.092672+00:00",
+        "created_at": "2026-12-14T20:31:23.245761+00:00",
+        "started_at": "2026-12-14T20:31:23.258404+00:00",
+        "first_progress_at": "2026-12-14T20:31:23.270264+00:00",
+        "finished_at": "2026-12-14T20:31:27.455704+00:00",
         "attempt": 1,
-        "worker_id": "analysis-f73b9ff69270"
+        "worker_id": "analysis-8b9203ca353b"
       },
       "review": "AI proposal accepted unedited by one trained reviewer",
       "measurement": {
@@ -493,7 +493,7 @@
         "mask_kind": "ai",
         "mask_sha256": "f09b0f9c704f3f9672f93d351a7a64819fd8519dc31c378a7577b88d6d953c1f"
       },
-      "report_pdf_bytes": 4904,
+      "report_pdf_bytes": 4899,
       "mapping": {
         "outcome": "Failed",
         "stats": {
@@ -519,8 +519,8 @@
     {
       "case_id": "6",
       "title": "Recumbent Lion",
-      "session_id": "81c72d2d-b3a6-477a-bf56-0be89857c019",
-      "epoch_no": 9,
+      "session_id": "5157bd1a-5a3d-41f3-91ee-4ca6993f90dc",
+      "epoch_no": 12,
       "qc": {
         "verdict": "unusable",
         "width": 520,
@@ -545,9 +545,9 @@
   },
   "audit_chain": {
     "valid": true,
-    "checked": 2781,
+    "checked": 3438,
     "first_bad_seq": null,
-    "head": "2f1553d6a8cf5d4bd91e7576b91f5ef9d5bc7fac4a09b0f30eaf744d842cba9b"
+    "head": "e97ca91e2402fc71976e08a8c5fecc55e74ccf257ab58b226b71bf772a56457c"
   },
   "checks": [
     {
@@ -1213,14 +1213,14 @@
       "check": "GR-approved hypothesis attached with provenance and HYPOTHESIS label",
       "passed": true,
       "detail": {
-        "candidate_id": "9f97af2c-ed79-4615-b180-7af5e6e55abd",
-        "capture_id": "67fc590b-474f-48d2-93c1-46ce7548ccd6",
-        "source_mask_version_id": "198d7530-9db3-47fd-9779-78634eec8289",
-        "object_key": "output/30.8.73/46a28772-f9d0-415b-bf9a-71bf2d5b474f/B08_restoration/67fc590b-474f-48d2-93c1-46ce7548ccd6/9f97af2c-ed79-4615-b180-7af5e6e55abd/candidate.png",
+        "candidate_id": "976b3ec8-32c0-4715-bf7b-ae13d95f84f0",
+        "capture_id": "2c3a822e-d4bf-4865-83ce-b4d5dac6119b",
+        "source_mask_version_id": "2b10e1be-a2de-472c-9d70-4cb6d45f54ed",
+        "object_key": "output/30.8.73/5d01a481-094d-4d5d-94e6-8be74d9bd501/B08_restoration/2c3a822e-d4bf-4865-83ce-b4d5dac6119b/976b3ec8-32c0-4715-bf7b-ae13d95f84f0/candidate.png",
         "sha256": "035dc7c0e81dc7c3bff0dcdbe82a7aeb59d0589f793c7f43c70c66a1d7ee5b55",
         "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
         "provider": "fixture-restoration@1.0.0",
-        "gr_approval_id": "10e6278d-4e19-4d32-84e4-91d0e62f4cc4",
+        "gr_approval_id": "0800793a-f492-4a07-94b6-a333c469659a",
         "gr_decided_by": "37dd092c-f17c-44f7-8bc9-b27b3655d0c4",
         "label": "HYPOTHESIS - virtual restoration, not evidence of the original appearance"
       }
@@ -2305,9 +2305,9 @@
       "passed": true,
       "detail": {
         "valid": true,
-        "checked": 2781,
+        "checked": 3438,
         "first_bad_seq": null,
-        "head": "2f1553d6a8cf5d4bd91e7576b91f5ef9d5bc7fac4a09b0f30eaf744d842cba9b"
+        "head": "e97ca91e2402fc71976e08a8c5fecc55e74ccf257ab58b226b71bf772a56457c"
       }
     },
     {
