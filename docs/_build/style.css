@@ -1,0 +1,36 @@
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+html { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 10pt; color: #1b2233; line-height: 1.45; }
+body { margin: 0; max-width: none; padding: 0; }
+h1 { font-size: 17pt; color: #1f2a44; border-bottom: 2px solid #c9a227; padding-bottom: 4px; margin-top: 22px; page-break-after: avoid; }
+h2 { font-size: 13pt; color: #1f2a44; margin-top: 18px; page-break-after: avoid; }
+h3 { font-size: 11pt; color: #1f2a44; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.4pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #1f2a44; color: #fff; text-align: left; padding: 4px 5px; font-weight: 600; }
+td { border-bottom: 1px solid #d9dde6; padding: 3px 5px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f5f6f9; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #f1f2f5; padding: 0 2px; }
+pre { background: #f1f2f5; padding: 8px; font-size: 8.4pt; white-space: pre-wrap; }
+pre code { background: none; }
+blockquote { border-left: 4px solid #c9a227; background: #fbf7e8; margin: 10px 0; padding: 6px 12px; }
+figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 205mm; border: 1px solid #d9dde6; }
+figcaption { font-size: 8.5pt; color: #555c6b; margin-top: 3px; font-style: italic; }
+nav#TOC { page-break-after: always; }
+nav#TOC .toc-title { page-break-before: avoid; }
+nav#TOC ul { list-style: none; padding-left: 14px; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC a { color: #1f2a44; text-decoration: none; }
+a { color: #1f4fa0; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.cover .band { background: #1f2a44; color: #fff; padding: 26px 28px; border-bottom: 6px solid #c9a227; }
+.cover .course { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; color: #e6d38f; }
+.cover .title { font-size: 28pt; font-weight: 700; margin: 10px 0 4px; }
+.cover .sub { font-size: 15pt; }
+.cover .meta { padding: 0 6px; font-size: 10.5pt; }
+.cover .meta td { border: none; padding: 2px 10px 2px 0; background: none !important; }
+.cover table.members th { background: #e8ecf4; color: #1f2a44; }
+.cover .note { font-size: 8.5pt; color: #555c6b; }
+td > ul, td > ol { margin: 0; padding-left: 13px; }
+td li { margin: 0 0 1px; }
+td > p { margin: 0; }

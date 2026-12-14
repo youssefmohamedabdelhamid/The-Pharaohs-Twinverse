@@ -1,0 +1,13 @@
+[project]
+name = "statuetwin-imaging"
+version = "1.0.0"
+description = "Classical image utilities shared by the StatueTwin core and workers (QC, measurement, mask safety checks)"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pillow>=11", "scikit-image>=0.24", "scipy>=1.13"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["statuetwin_imaging"]
