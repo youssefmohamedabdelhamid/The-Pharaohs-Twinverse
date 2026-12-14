@@ -84,10 +84,17 @@ def twin_import(p: dict, ctx) -> dict:
     ctx.simulate(start=10, end=80, stage="importing scan (fixture)")
     key = f"{p['output_prefix']}/twin.glb"
     ctx.store.put(key, out["model"], "model/gltf-binary")
+    meta = out["metadata"]
+    prov = {"kind": meta["kind"], "is_photogrammetric": bool(meta.get("is_photogrammetric", False)),
+            "vertices": meta["vertices"], "faces": meta["faces"], "label": meta["label"]}
+    if meta["kind"] == "imported_scan_fixture":  # a third-party scan of the same museum object (display fixture)
+        prov.update({"attribution": meta["attribution"], "license": meta["license"],
+                     "license_url": meta["license_url"], "texture": meta["texture"],
+                     "honesty_note": "PROTOTYPE FIXTURE: a third-party 3D scan of the same museum object, imported "
+                                     "for the demonstration. StatueTwin did not reconstruct it from the uploaded "
+                                     "photograph, and no metric scale is claimed."})
     return {"model_key": key, "geometry_sha256": out["geometry_sha256"], "provider": f"{t.name}@{t.version}",
-            "provenance": {"kind": out["metadata"]["kind"], "is_photogrammetric": False,
-                           "vertices": out["metadata"]["vertices"], "faces": out["metadata"]["faces"],
-                           "label": out["metadata"]["label"]}}
+            "provenance": prov}
 
 
 @handler("crack_mapping")
