@@ -2,6 +2,8 @@ import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { addLights, frameFront, limitOrbit, prepareTwin } from "../components/twinScene";
 import "./exhibit.css";
 
 type Pack = { title: Record<string, string>; story: Record<string, string>; answers: any[];
@@ -31,36 +33,67 @@ export function answer(pack: Pack, q: string, lang: "en" | "ar"): { text: string
 
 function Stage({ onFail }: { onFail: () => void }) {
   const host = useRef<HTMLDivElement>(null);
+  const reset = useRef<() => void>(() => {});
+  const [credit, setCredit] = useState<string>();
   useEffect(() => {
     const el = host.current!;
     const w = el.clientWidth, h = el.clientHeight;
     const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.setSize(w, h);
+    r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    r.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(r.domElement);
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(30, w / h, 0.01, 100);
-    scene.add(new THREE.AmbientLight(0x88bbff, 1.2));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(1, 1, 2); scene.add(key);
-    let model: THREE.Object3D | null = null, stop = false;
+    addLights(scene);
+    scene.add(new THREE.AmbientLight(0x88bbff, 0.35)); // faint holographic tint
+    const controls = new OrbitControls(cam, r.domElement);
+    controls.enableDamping = true;
+    controls.enablePan = false;
+    // Gentle idle sway around the vertical axis; it pauses while a visitor drags or zooms.
+    let model: THREE.Object3D | null = null, stop = false, idle = true, idleSince = 0;
+    controls.addEventListener("start", () => { idle = false; });
+    controls.addEventListener("end", () => { idleSince = performance.now(); });
+    reset.current = () => { controls.reset(); if (model) model.rotation.y = 0; idle = true; };
     const tryLoad = (name: string) => new Promise<THREE.Object3D>((res, rej) =>
-      new GLTFLoader().load(`/pkg/${name}`, (g) => res(g.scene), undefined, rej));
+      new GLTFLoader().load(`/pkg/${name}`, (g) => {
+        setCredit((g.asset as { copyright?: string }).copyright);
+        res(g.scene);
+      }, undefined, rej));
     tryLoad("twin_with_crack_layer.glb").catch(() => tryLoad("twin.glb")).then((m) => {
-      model = m;
       m.traverse((o: any) => {
         if (o.isMesh && /crack/i.test(o.name)) o.material = new THREE.MeshBasicMaterial({ color: 0x38e8ff });
       });
-      const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3());
-      const s = box.getSize(new THREE.Vector3()).length();
-      m.position.sub(c);
-      cam.position.set(0, 0, s * 1.25);
-      scene.add(m);
+      limitOrbit(controls, prepareTwin(m));
+      model = new THREE.Group();
+      model.add(m); // sway the centred group so the statue turns about its own vertical axis
+      scene.add(model);
+      frameFront(m, cam, controls, 0.88);
     }).catch(onFail);
-    const loop = () => { if (stop) return; if (model) model.rotation.y = Math.sin(performance.now() / 3000) * 0.6;
-      r.render(scene, cam); requestAnimationFrame(loop); };
+    const onResize = () => {
+      r.setSize(el.clientWidth, el.clientHeight);
+      cam.aspect = el.clientWidth / el.clientHeight;
+      cam.updateProjectionMatrix();
+    };
+    window.addEventListener("resize", onResize);
+    const loop = () => {
+      if (stop) return;
+      if (!idle && performance.now() - idleSince > 20000 && idleSince) idle = true;
+      if (model && idle) model.rotation.y = Math.sin(performance.now() / 3000) * 0.35;
+      controls.update();
+      r.render(scene, cam);
+      requestAnimationFrame(loop);
+    };
     loop();
-    return () => { stop = true; r.dispose(); el.innerHTML = ""; };
+    return () => { stop = true; window.removeEventListener("resize", onResize); controls.dispose(); r.dispose(); el.innerHTML = ""; };
   }, [onFail]);
-  return <div className="stage" ref={host} />;
+  return (
+    <div className="stage-wrap">
+      <div className="stage" ref={host} />
+      <button type="button" className="stage-reset" onClick={() => reset.current()}>Reset view · إعادة العرض</button>
+      {credit ? <div className="stage-credit">3D model: {credit}</div> : null}
+    </div>
+  );
 }
 
 function App() {

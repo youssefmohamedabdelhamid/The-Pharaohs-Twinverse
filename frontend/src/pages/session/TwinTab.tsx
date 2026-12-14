@@ -37,6 +37,9 @@ export default function TwinTab({ session, tick }: TabProps) {
             <td><Badge tone={statusTone(t.status)}>{t.status}</Badge></td></tr>)}</tbody></table>
         {twin?.note ? <div className="note small">{twin.note}</div> : null}
         {twin?.provenance?.honesty_note ? <div className="note small">{twin.provenance.honesty_note}</div> : null}
+        {twin?.provenance?.attribution ? <p className="muted small">Model: {twin.provenance.attribution}{" "}
+          {twin.provenance.license_url ? <a href={twin.provenance.license_url} target="_blank" rel="noreferrer">License</a> : null}
+          {twin.provenance.texture ? <> · Texture: {twin.provenance.texture}.</> : null}</p> : null}
         {twin && twin.status === "ready_for_validation" && can("twin.manage") ? (
           <div className="row">
             <button className="good" onClick={() => act.run(async () => {
@@ -82,7 +85,7 @@ export default function TwinTab({ session, tick }: TabProps) {
             {m.stats?.mapping_error_px != null ? <span className="muted"> · projection error {m.stats.mapping_error_px}px (τ {m.stats.mapping_error_tau_px}px)</span> : null}
           </div>))}
         {map?.layer_url ? <GlbViewer url={map.layer_url} label="Actual-state twin + crack layer (prototype fixture)" /> :
-          twin?.model_url ? <GlbViewer url={twin.model_url} label="Actual-state twin (prototype fixture)" /> : null}
+          twin?.model_url ? <GlbViewer url={twin.model_url} label={twin?.provenance?.kind === "imported_scan_fixture" ? "Imported scan of the same object (prototype fixture)" : "Actual-state twin (prototype fixture)"} /> : null}
       </section>
     </div>
   );

@@ -9,6 +9,9 @@ button:hover { background: #052833; }
 .lvl { font-size: 12px; border-radius: 6px; padding: 3px 8px; background: #0b3d1f; color: #8fffb8; }
 .lvl.L1, .lvl.L2 { background: #3d2a0b; color: #ffd38f; }
 .stage { height: 52vh; min-height: 320px; background: radial-gradient(ellipse at center, #031a24 0%, #000 70%); }
+.stage-wrap { position: relative; }
+.stage-reset { position: absolute; right: 14px; bottom: 12px; background: rgba(0,0,0,.55); color: #ffd38f; border: 1px solid #6b5326; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.stage-credit { position: absolute; left: 14px; bottom: 12px; max-width: 60%; font-size: 11px; color: #9fb3c8; opacity: .85; }
 .stage.flat { display: grid; place-items: center; color: #ffd38f; }
 .story { padding: 6px 28px; max-width: 980px; font-size: 18px; line-height: 1.6; }
 .story audio { margin-top: 8px; filter: invert(0.9) hue-rotate(160deg); }

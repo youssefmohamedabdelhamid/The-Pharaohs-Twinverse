@@ -85,7 +85,7 @@ textarea { width: 100%; min-height: 44px; }
 .editor canvas { display: block; width: 100%; height: auto; }
 .editor canvas.maskc { position: absolute; inset: 0; opacity: .75; cursor: crosshair; touch-action: none; }
 .toolbar { flex-wrap: wrap; }
-.viewer-canvas { width: 100%; min-height: 420px; border-radius: 8px; overflow: hidden; }
+.viewer-canvas { width: 100%; min-height: 460px; border-radius: 8px; overflow: hidden; }
 .readiness { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .claim { padding: 6px 8px; border-left: 3px solid #b9e0c9; margin: 4px 0; background: #fbfdfb; }
 .claim.unsupported { border-color: var(--bad); background: #fff7f6; }
