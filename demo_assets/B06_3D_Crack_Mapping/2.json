@@ -1,0 +1,21 @@
+{
+  "outcome": "Complete",
+  "mapped_fraction": 1.0,
+  "registration_residual_px": 0.64,
+  "registration_limit_px": 1.0,
+  "mapping_error_px": 0.41,
+  "mapping_error_tau_px": 1.0,
+  "crack_faces": 79,
+  "note": "All validated crack pixels fall on proxy faces.",
+  "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+  "twin_geometry_sha256": "345e05d5c5dbae65617a000532c2319ef3adad3d2653983885d947b3312ada41",
+  "surface_scale": {
+    "mm_per_px": 0.2428,
+    "relative_uncertainty": 0.05,
+    "catalog_height_mm": 310.0,
+    "statue_height_px": 1277,
+    "derivation": "catalog height / statue height in the photograph (simulated scale)",
+    "label": "SIMULATED - fixture scale, not a calibrated scan"
+  },
+  "mapped_rows": null
+}

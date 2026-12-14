@@ -1,0 +1,46 @@
+{
+  "case_id": "4",
+  "catalog_facts": [
+    {
+      "field": "title",
+      "value": "Large Kneeling Statue of Hatshepsut",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "objectDate",
+      "value": "ca. 1473\u20131458 BCE",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "medium",
+      "value": "Granite",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "dimensions",
+      "value": "H. 295.9 cm (116 1/2 in); w. of base 81.3 cm (32 in); d. of base 145.4 cm (57 1/4 in)\r\nshipping weight in 2006, 3175.2 kg. (7000 lbs)",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "accessionNumber",
+      "value": "30.3.1",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "creditLine",
+      "value": "Rogers Fund, 1930",
+      "source": "https://www.metmuseum.org/art/collection/search/544448",
+      "status": "verified_from_catalog_record"
+    }
+  ],
+  "prepared_measurements": "B04_Measurements/4.json",
+  "excluded": [
+    "B08 restoration candidates (hypotheses never enter conservation evidence)"
+  ],
+  "label": "PROTOTYPE FIXTURE"
+}

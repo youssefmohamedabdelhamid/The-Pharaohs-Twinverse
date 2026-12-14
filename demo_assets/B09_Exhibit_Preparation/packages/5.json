@@ -1,0 +1,68 @@
+{
+  "case_id": "5",
+  "title": {
+    "en": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
+    "ar": "تمثال للملك نب حبت رع منتوحتب الثاني في رداء اليوبيل"
+  },
+  "story": {
+    "en": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment. Sandstone, paint, ca. 2051–2000 B.C.. Accession number 26.3.29 at The Metropolitan Museum of Art. The highlighted lines show cracks recorded in the approved condition record.",
+    "ar": "تمثال للملك نب حبت رع منتوحتب الثاني في رداء اليوبيل. المادة: حجر رملي مع آثار ألوان. التاريخ: نحو 2051–2000 قبل الميلاد. تُظهر الخطوط المضيئة الشقوق المسجلة في سجل الحالة المعتمد."
+  },
+  "answers": [
+    {
+      "id": "material",
+      "q_en": [
+        "what is it made of",
+        "material",
+        "what stone"
+      ],
+      "q_ar": [
+        "ما المادة",
+        "من أي حجر",
+        "مادة التمثال"
+      ],
+      "a_en": "The statue is made of sandstone, paint, according to the museum catalog record.",
+      "a_ar": "التمثال مصنوع من حجر رملي مع آثار ألوان وفق سجل المتحف."
+    },
+    {
+      "id": "date",
+      "q_en": [
+        "how old",
+        "when was it made",
+        "date"
+      ],
+      "q_ar": [
+        "كم عمر التمثال",
+        "متى صنع",
+        "التاريخ"
+      ],
+      "a_en": "The catalog dates it to ca. 2051–2000 B.C..",
+      "a_ar": "يؤرخ السجل التمثال إلى نحو 2051–2000 قبل الميلاد."
+    },
+    {
+      "id": "cracks",
+      "q_en": [
+        "what are the lines",
+        "cracks",
+        "is it damaged"
+      ],
+      "q_ar": [
+        "ما هذه الخطوط",
+        "الشقوق",
+        "هل التمثال متضرر"
+      ],
+      "a_en": "The glowing lines are cracks documented in the approved condition record. They were reviewed by a person before publication.",
+      "a_ar": "الخطوط المضيئة شقوق موثقة في سجل الحالة المعتمد، وقد راجعها شخص مختص قبل النشر."
+    }
+  ],
+  "fallback": {
+    "en": "I am sorry, I do not have approved information to answer that question.",
+    "ar": "عذراً، لا توجد لدي معلومات معتمدة للإجابة عن هذا السؤال."
+  },
+  "narration": {
+    "en": "B09_Exhibit_Preparation/narration/5_en.wav",
+    "ar": "B09_Exhibit_Preparation/narration/5_ar.wav"
+  },
+  "narration_engine": "espeak-ng (prototype synthetic voice; Piper TTS planned for production)",
+  "label": "PROTOTYPE FIXTURE - visitor text written by the prototype author from catalog facts; Arabic text requires native-speaker review before GP"
+}

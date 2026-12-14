@@ -1,0 +1,46 @@
+{
+  "case_id": "1",
+  "catalog_facts": [
+    {
+      "field": "title",
+      "value": "Large Seated Statue of Hatshepsut",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "objectDate",
+      "value": "ca. 1473\u20131458 BCE",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "medium",
+      "value": "Granite",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "dimensions",
+      "value": "H. 229.9 \u00d7 W. 61 \u00d7 L. 142.2 cm (90 1/2 \u00d7 24 \u00d7 56 in.)",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "accessionNumber",
+      "value": "27.3.163",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "creditLine",
+      "value": "Rogers Fund, 1927",
+      "source": "https://www.metmuseum.org/art/collection/search/548519",
+      "status": "verified_from_catalog_record"
+    }
+  ],
+  "prepared_measurements": "B04_Measurements/1.json",
+  "excluded": [
+    "B08 restoration candidates (hypotheses never enter conservation evidence)"
+  ],
+  "label": "PROTOTYPE FIXTURE"
+}

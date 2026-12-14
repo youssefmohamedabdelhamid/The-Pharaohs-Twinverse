@@ -1,0 +1,58 @@
+{
+  "case_id": "2",
+  "answers": [
+    {
+      "id": "material",
+      "q_en": [
+        "what is it made of",
+        "material",
+        "what stone"
+      ],
+      "q_ar": [
+        "ما المادة",
+        "من أي حجر",
+        "مادة التمثال"
+      ],
+      "a_en": "The statue is made of limestone, according to the museum catalog record.",
+      "a_ar": "التمثال مصنوع من حجر جيري وفق سجل المتحف."
+    },
+    {
+      "id": "date",
+      "q_en": [
+        "how old",
+        "when was it made",
+        "date"
+      ],
+      "q_ar": [
+        "كم عمر التمثال",
+        "متى صنع",
+        "التاريخ"
+      ],
+      "a_en": "The catalog dates it to ca. 1802–1640 B.C..",
+      "a_ar": "يؤرخ السجل التمثال إلى نحو 1802–1640 قبل الميلاد."
+    },
+    {
+      "id": "cracks",
+      "q_en": [
+        "what are the lines",
+        "cracks",
+        "is it damaged"
+      ],
+      "q_ar": [
+        "ما هذه الخطوط",
+        "الشقوق",
+        "هل التمثال متضرر"
+      ],
+      "a_en": "The glowing lines are cracks documented in the approved condition record. They were reviewed by a person before publication.",
+      "a_ar": "الخطوط المضيئة شقوق موثقة في سجل الحالة المعتمد، وقد راجعها شخص مختص قبل النشر."
+    }
+  ],
+  "fallback": {
+    "en": "I am sorry, I do not have approved information to answer that question.",
+    "ar": "عذراً، لا توجد لدي معلومات معتمدة للإجابة عن هذا السؤال."
+  },
+  "layers": {
+    "twin": "B05_3D_Reconstruction/models/2.glb",
+    "crack_layer": "B06_3D_Crack_Mapping/models/2.glb"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "4",
+  "artifact": {
+    "accession_number": "30.3.1",
+    "title": "Large Kneeling Statue of Hatshepsut",
+    "title_ar": "\u062a\u0645\u062b\u0627\u0644 \u0631\u0627\u0643\u0639 \u0643\u0628\u064a\u0631 \u0644\u0644\u0645\u0644\u0643\u0629 \u062d\u062a\u0634\u0628\u0633\u0648\u062a",
+    "object_date": "ca. 1473\u20131458 BCE",
+    "medium": "Granite",
+    "dimensions": "H. 295.9 cm (116 1/2 in); w. of base 81.3 cm (32 in); d. of base 145.4 cm (57 1/4 in)\r\nshipping weight in 2006, 3175.2 kg. (7000 lbs)",
+    "period": "New Kingdom",
+    "dynasty": "Dynasty 18",
+    "reign": "Joint reign of Hatshepsut and Thutmose III",
+    "department": "Egyptian Art",
+    "credit_line": "Rogers Fund, 1930",
+    "find_context": "From Upper Egypt, Thebes Egypt"
+  },
+  "measurement": {
+    "method": "classical-measure@1.0.0",
+    "calibrated": false,
+    "calibration_status": "NOT CALIBRATED",
+    "basis": "image-plane",
+    "crack_instances": 4,
+    "length": {
+      "value": 331.52,
+      "unit": "px"
+    },
+    "mean_width": {
+      "value": 4.5,
+      "unit": "px"
+    },
+    "max_width": {
+      "value": 7.21,
+      "unit": "px"
+    },
+    "area": {
+      "value": 1453.0,
+      "unit": "px\u00b2"
+    },
+    "affected_percent_of_image": 0.0996,
+    "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+    "severity": "Not Assessed"
+  },
+  "mapping_outcome": "Partial",
+  "condition_interpretation": "examination required",
+  "reason": "No verified conservation-corpus passage supports an interpretation of cause or treatment."
+}

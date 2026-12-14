@@ -1,0 +1,46 @@
+{
+  "case_id": "2",
+  "catalog_facts": [
+    {
+      "field": "title",
+      "value": "Statue of a Seated Man in a Cloak",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "objectDate",
+      "value": "ca. 1802\u20131640 B.C.",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "medium",
+      "value": "Limestone",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "dimensions",
+      "value": "H. 31 cm (12 3/16 in); width of base 10 cm (3 15/16 in.); depth of base 21 cm (8 1/4 in)",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "accessionNumber",
+      "value": "30.8.73",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    },
+    {
+      "field": "creditLine",
+      "value": "Theodore M. Davis Collection, Bequest of Theodore M. Davis, 1915",
+      "source": "https://www.metmuseum.org/art/collection/search/544171",
+      "status": "verified_from_catalog_record"
+    }
+  ],
+  "prepared_measurements": "B04_Measurements/2.json",
+  "excluded": [
+    "B08 restoration candidates (hypotheses never enter conservation evidence)"
+  ],
+  "label": "PROTOTYPE FIXTURE"
+}

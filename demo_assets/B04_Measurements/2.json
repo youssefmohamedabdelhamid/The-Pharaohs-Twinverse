@@ -1,0 +1,26 @@
+{
+  "method": "classical-measure@1.0.0",
+  "calibrated": false,
+  "calibration_status": "NOT CALIBRATED",
+  "basis": "image-plane",
+  "crack_instances": 6,
+  "length": {
+    "value": 375.42,
+    "unit": "px"
+  },
+  "mean_width": {
+    "value": 3.76,
+    "unit": "px"
+  },
+  "max_width": {
+    "value": 6.32,
+    "unit": "px"
+  },
+  "area": {
+    "value": 1245.0,
+    "unit": "px\u00b2"
+  },
+  "affected_percent_of_image": 0.0729,
+  "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+  "severity": "Not Assessed"
+}

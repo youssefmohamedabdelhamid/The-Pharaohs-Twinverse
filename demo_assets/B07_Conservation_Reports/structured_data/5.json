@@ -1,0 +1,46 @@
+{
+  "case_id": "5",
+  "artifact": {
+    "accession_number": "26.3.29",
+    "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
+    "title_ar": "\u062a\u0645\u062b\u0627\u0644 \u0644\u0644\u0645\u0644\u0643 \u0646\u0628 \u062d\u0628\u062a \u0631\u0639 \u0645\u0646\u062a\u0648\u062d\u062a\u0628 \u0627\u0644\u062b\u0627\u0646\u064a \u0641\u064a \u0631\u062f\u0627\u0621 \u0627\u0644\u064a\u0648\u0628\u064a\u0644",
+    "object_date": "ca. 2051\u20132000 B.C.",
+    "medium": "Sandstone, paint",
+    "dimensions": "H. 252.9 cm (99 9/16 in.); W. 47.7 cm (18 3/4 in.); D. 43.7 cm (17 3/16 in.)",
+    "period": "Middle Kingdom",
+    "dynasty": "Dynasty 11",
+    "reign": "reign of Mentuhotep II",
+    "department": "Egyptian Art",
+    "credit_line": "Rogers Fund, 1926",
+    "find_context": "From Upper Egypt, Thebes Egypt"
+  },
+  "measurement": {
+    "method": "classical-measure@1.0.0",
+    "calibrated": false,
+    "calibration_status": "NOT CALIBRATED",
+    "basis": "image-plane",
+    "crack_instances": 1,
+    "length": {
+      "value": 184.5,
+      "unit": "px"
+    },
+    "mean_width": {
+      "value": 4.14,
+      "unit": "px"
+    },
+    "max_width": {
+      "value": 7.21,
+      "unit": "px"
+    },
+    "area": {
+      "value": 744.0,
+      "unit": "px\u00b2"
+    },
+    "affected_percent_of_image": 0.0652,
+    "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+    "severity": "Not Assessed"
+  },
+  "mapping_outcome": "Failed",
+  "condition_interpretation": "examination required",
+  "reason": "No verified conservation-corpus passage supports an interpretation of cause or treatment."
+}

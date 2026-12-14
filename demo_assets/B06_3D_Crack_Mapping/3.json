@@ -1,0 +1,21 @@
+{
+  "outcome": "Complete (empty layer)",
+  "mapped_fraction": null,
+  "registration_residual_px": 0.64,
+  "registration_limit_px": 1.0,
+  "mapping_error_px": 0.41,
+  "mapping_error_tau_px": 1.0,
+  "crack_faces": 0,
+  "note": "Validated mask set is empty: Complete with an empty layer (no observed crack in the assessed region).",
+  "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+  "twin_geometry_sha256": "a1975bacd3c0f958b544837a3e5dca9efb244413080814d154029e89e5ae0cfa",
+  "surface_scale": {
+    "mm_per_px": 0.1422,
+    "relative_uncertainty": 0.05,
+    "catalog_height_mm": 200.0,
+    "statue_height_px": 1406,
+    "derivation": "catalog height / statue height in the photograph (simulated scale)",
+    "label": "SIMULATED - fixture scale, not a calibrated scan"
+  },
+  "mapped_rows": null
+}

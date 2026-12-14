@@ -1,0 +1,544 @@
+{
+  "schema": "statuetwin.fixture-manifest/v1",
+  "fixture_version": "fixtures@2026-12-10",
+  "disclaimer": "All stage outputs are prototype fixtures prepared for the CSE4203 architectural prototype. No output was produced by a trained StatueTwin AI model. Input photographs are public-domain (CC0) images from The Metropolitan Museum of Art Open Access program.",
+  "matching_rule": "A case is recognized only when BOTH the uploaded filename and its SHA-256 match the manifest.",
+  "cases": [
+    {
+      "case_id": "1",
+      "original_filename": "1.png",
+      "sha256": "d0a5bf3074a67fbc73c696014750d5f1b80d8b3a1139beedbc7e60c2b06c394c",
+      "artifact": {
+        "accession_number": "27.3.163",
+        "title": "Large Seated Statue of Hatshepsut",
+        "title_ar": "تمثال جالس كبير للملكة حتشبسوت",
+        "object_date": "ca. 1473–1458 BCE",
+        "medium": "Granite",
+        "dimensions": "H. 229.9 × W. 61 × L. 142.2 cm (90 1/2 × 24 × 56 in.)",
+        "period": "New Kingdom",
+        "dynasty": "Dynasty 18, early",
+        "reign": "Joint reign of Hatshepsut and Thutmose III",
+        "department": "Egyptian Art",
+        "credit_line": "Rogers Fund, 1927",
+        "find_context": "From Upper Egypt, Thebes Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 548519,
+        "object_url": "https://www.metmuseum.org/art/collection/search/548519",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/DP-40132-001.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to a 1600-px long side (Lanczos)"
+      },
+      "expected_qc": "usable_without_valid_scale",
+      "computed_qc": "usable_without_valid_scale",
+      "review_scenario": "Reviewer accepts the unedited AI proposal (one independent reviewer suffices for an unedited mask).",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/1.png",
+          "data": "B01_Quality_Control/1.json"
+        },
+        "B02_Crack_Segmentation": {
+          "mask": "B02_Crack_Segmentation/masks/1.png",
+          "overlay": "B02_Crack_Segmentation/overlays/1.png",
+          "confidence": "B02_Crack_Segmentation/confidence/1.png",
+          "simulated_mean_confidence": 0.705,
+          "provider": "fixture-crack-seg@1.0.0"
+        },
+        "B03_Validated_Masks": {
+          "mask": "B03_Validated_Masks/1.png",
+          "preview": "B03_Validated_Masks/previews/1.png"
+        },
+        "B04_Measurements": {
+          "data": "B04_Measurements/1.json",
+          "preview": "B04_Measurements/1.png"
+        },
+        "B05_3D_Reconstruction": {
+          "model": "B05_3D_Reconstruction/models/1.glb",
+          "metadata": "B05_3D_Reconstruction/models/1.json",
+          "preview": "B05_3D_Reconstruction/previews/1.png"
+        },
+        "B06_3D_Crack_Mapping": {
+          "model": "B06_3D_Crack_Mapping/models/1.glb",
+          "data": "B06_3D_Crack_Mapping/1.json",
+          "overlay": "B06_3D_Crack_Mapping/overlays/1.png",
+          "preview": "B06_3D_Crack_Mapping/previews/1.png"
+        },
+        "B07_Conservation_Reports": {
+          "evidence": "B07_Conservation_Reports/evidence/1.json",
+          "structured_data": "B07_Conservation_Reports/structured_data/1.json",
+          "preview": "B07_Conservation_Reports/previews/1.png"
+        },
+        "B08_2D_Restoration": {
+          "candidate": "B08_2D_Restoration/candidates/1.png",
+          "preview": "B08_2D_Restoration/previews/1.png",
+          "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
+          "outside_mask_changed_pixels": 0
+        },
+        "B09_Exhibit_Preparation": {
+          "package": "B09_Exhibit_Preparation/packages/1.json",
+          "narration_en": "B09_Exhibit_Preparation/narration/1_en.wav",
+          "narration_ar": "B09_Exhibit_Preparation/narration/1_ar.wav",
+          "preview": "B09_Exhibit_Preparation/previews/1.png"
+        },
+        "B10_Hologram_Exhibition": {
+          "content": "B10_Hologram_Exhibition/content/1.json",
+          "preview": "B10_Hologram_Exhibition/previews/1.png"
+        }
+      },
+      "supported_stages": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "mapping_outcome": "Complete"
+    },
+    {
+      "case_id": "2",
+      "original_filename": "2.png",
+      "sha256": "0880a6578715c7bb6891611b95a38e4a010eb846c9139756e02b433c0602b40e",
+      "artifact": {
+        "accession_number": "30.8.73",
+        "title": "Statue of a Seated Man in a Cloak",
+        "title_ar": "تمثال لرجل جالس يرتدي عباءة",
+        "object_date": "ca. 1802–1640 B.C.",
+        "medium": "Limestone",
+        "dimensions": "H. 31 cm (12 3/16 in); width of base 10 cm (3 15/16 in.); depth of base 21 cm (8 1/4 in)",
+        "period": "Middle Kingdom",
+        "dynasty": "Dynasty 13",
+        "reign": "",
+        "department": "Egyptian Art",
+        "credit_line": "Theodore M. Davis Collection, Bequest of Theodore M. Davis, 1915",
+        "find_context": "From Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 544171,
+        "object_url": "https://www.metmuseum.org/art/collection/search/544171",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/30.8.73_EGDP022611.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to a 1600-px long side (Lanczos)"
+      },
+      "expected_qc": "usable_without_valid_scale",
+      "computed_qc": "usable_without_valid_scale",
+      "review_scenario": "Reviewer erases a false positive on the carved bead necklace and adds the missed fissure on the right shin; the edited version needs a second, independent reviewer.",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/2.png",
+          "data": "B01_Quality_Control/2.json"
+        },
+        "B02_Crack_Segmentation": {
+          "mask": "B02_Crack_Segmentation/masks/2.png",
+          "overlay": "B02_Crack_Segmentation/overlays/2.png",
+          "confidence": "B02_Crack_Segmentation/confidence/2.png",
+          "simulated_mean_confidence": 0.701,
+          "provider": "fixture-crack-seg@1.0.0"
+        },
+        "B03_Validated_Masks": {
+          "mask": "B03_Validated_Masks/2.png",
+          "preview": "B03_Validated_Masks/previews/2.png"
+        },
+        "B04_Measurements": {
+          "data": "B04_Measurements/2.json",
+          "preview": "B04_Measurements/2.png"
+        },
+        "B05_3D_Reconstruction": {
+          "model": "B05_3D_Reconstruction/models/2.glb",
+          "metadata": "B05_3D_Reconstruction/models/2.json",
+          "preview": "B05_3D_Reconstruction/previews/2.png"
+        },
+        "B06_3D_Crack_Mapping": {
+          "model": "B06_3D_Crack_Mapping/models/2.glb",
+          "data": "B06_3D_Crack_Mapping/2.json",
+          "overlay": "B06_3D_Crack_Mapping/overlays/2.png",
+          "preview": "B06_3D_Crack_Mapping/previews/2.png"
+        },
+        "B07_Conservation_Reports": {
+          "evidence": "B07_Conservation_Reports/evidence/2.json",
+          "structured_data": "B07_Conservation_Reports/structured_data/2.json",
+          "preview": "B07_Conservation_Reports/previews/2.png"
+        },
+        "B08_2D_Restoration": {
+          "candidate": "B08_2D_Restoration/candidates/2.png",
+          "preview": "B08_2D_Restoration/previews/2.png",
+          "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
+          "outside_mask_changed_pixels": 0
+        },
+        "B09_Exhibit_Preparation": {
+          "package": "B09_Exhibit_Preparation/packages/2.json",
+          "narration_en": "B09_Exhibit_Preparation/narration/2_en.wav",
+          "narration_ar": "B09_Exhibit_Preparation/narration/2_ar.wav",
+          "preview": "B09_Exhibit_Preparation/previews/2.png"
+        },
+        "B10_Hologram_Exhibition": {
+          "content": "B10_Hologram_Exhibition/content/2.json",
+          "preview": "B10_Hologram_Exhibition/previews/2.png"
+        }
+      },
+      "supported_stages": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "mapping_outcome": "Complete"
+    },
+    {
+      "case_id": "3",
+      "original_filename": "3.png",
+      "sha256": "054dfb3cad5c6fb7258917e1b39183d67e1dfb41b21b49f57e06de3d94769114",
+      "artifact": {
+        "accession_number": "37.6.1",
+        "title": "Seated Statue of King Menkaure",
+        "title_ar": "تمثال جالس للملك منكاورع",
+        "object_date": "ca. 2490–2472 BCE",
+        "medium": "Indurated limestone",
+        "dimensions": "H. 20 cm (7 7/8 in.)",
+        "period": "Old Kingdom",
+        "dynasty": "Dynasty 4",
+        "reign": "reign of Menkaure",
+        "department": "Egyptian Art",
+        "credit_line": "Rogers Fund, 1937",
+        "find_context": "From Memphite Region Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 543935,
+        "object_url": "https://www.metmuseum.org/art/collection/search/543935",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/DP109397.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to a 1600-px long side (Lanczos)"
+      },
+      "expected_qc": "usable_without_valid_scale",
+      "computed_qc": "usable_without_valid_scale",
+      "review_scenario": "Both AI proposals lie on tool marks and a broken edge; the reviewer removes them, leaving an empty validated mask (no observed crack in the assessed region).",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/3.png",
+          "data": "B01_Quality_Control/3.json"
+        },
+        "B02_Crack_Segmentation": {
+          "mask": "B02_Crack_Segmentation/masks/3.png",
+          "overlay": "B02_Crack_Segmentation/overlays/3.png",
+          "confidence": "B02_Crack_Segmentation/confidence/3.png",
+          "simulated_mean_confidence": 0.693,
+          "provider": "fixture-crack-seg@1.0.0"
+        },
+        "B03_Validated_Masks": {
+          "mask": "B03_Validated_Masks/3.png",
+          "preview": "B03_Validated_Masks/previews/3.png"
+        },
+        "B04_Measurements": {
+          "data": "B04_Measurements/3.json",
+          "preview": "B04_Measurements/3.png"
+        },
+        "B05_3D_Reconstruction": {
+          "model": "B05_3D_Reconstruction/models/3.glb",
+          "metadata": "B05_3D_Reconstruction/models/3.json",
+          "preview": "B05_3D_Reconstruction/previews/3.png"
+        },
+        "B06_3D_Crack_Mapping": {
+          "model": "B06_3D_Crack_Mapping/models/3.glb",
+          "data": "B06_3D_Crack_Mapping/3.json",
+          "overlay": "B06_3D_Crack_Mapping/overlays/3.png",
+          "preview": "B06_3D_Crack_Mapping/previews/3.png"
+        },
+        "B07_Conservation_Reports": {
+          "evidence": "B07_Conservation_Reports/evidence/3.json",
+          "structured_data": "B07_Conservation_Reports/structured_data/3.json",
+          "preview": "B07_Conservation_Reports/previews/3.png"
+        },
+        "B08_2D_Restoration": {
+          "candidate": null,
+          "preview": null,
+          "outside_mask_changed_pixels": null,
+          "method": "Not applicable: the GF-validated mask is empty, so there is no damage region to restore"
+        },
+        "B09_Exhibit_Preparation": {
+          "package": "B09_Exhibit_Preparation/packages/3.json",
+          "narration_en": "B09_Exhibit_Preparation/narration/3_en.wav",
+          "narration_ar": "B09_Exhibit_Preparation/narration/3_ar.wav",
+          "preview": "B09_Exhibit_Preparation/previews/3.png"
+        },
+        "B10_Hologram_Exhibition": {
+          "content": "B10_Hologram_Exhibition/content/3.json",
+          "preview": "B10_Hologram_Exhibition/previews/3.png"
+        }
+      },
+      "supported_stages": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B9",
+        "B10"
+      ],
+      "mapping_outcome": "Complete (empty layer)"
+    },
+    {
+      "case_id": "4",
+      "original_filename": "4.png",
+      "sha256": "4e656835ecc527f467b0ec9bf33d3d93dc49bee29e8426003bd262e55d501930",
+      "artifact": {
+        "accession_number": "30.3.1",
+        "title": "Large Kneeling Statue of Hatshepsut",
+        "title_ar": "تمثال راكع كبير للملكة حتشبسوت",
+        "object_date": "ca. 1473–1458 BCE",
+        "medium": "Granite",
+        "dimensions": "H. 295.9 cm (116 1/2 in); w. of base 81.3 cm (32 in); d. of base 145.4 cm (57 1/4 in)\r\nshipping weight in 2006, 3175.2 kg. (7000 lbs)",
+        "period": "New Kingdom",
+        "dynasty": "Dynasty 18",
+        "reign": "Joint reign of Hatshepsut and Thutmose III",
+        "department": "Egyptian Art",
+        "credit_line": "Rogers Fund, 1930",
+        "find_context": "From Upper Egypt, Thebes Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 544448,
+        "object_url": "https://www.metmuseum.org/art/collection/search/544448",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/21V_CAT092R3.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to a 1600-px long side (Lanczos)"
+      },
+      "expected_qc": "usable_without_valid_scale",
+      "computed_qc": "usable_without_valid_scale",
+      "review_scenario": "Reviewer accepts the unedited AI proposal.",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/4.png",
+          "data": "B01_Quality_Control/4.json"
+        },
+        "B02_Crack_Segmentation": {
+          "mask": "B02_Crack_Segmentation/masks/4.png",
+          "overlay": "B02_Crack_Segmentation/overlays/4.png",
+          "confidence": "B02_Crack_Segmentation/confidence/4.png",
+          "simulated_mean_confidence": 0.711,
+          "provider": "fixture-crack-seg@1.0.0"
+        },
+        "B03_Validated_Masks": {
+          "mask": "B03_Validated_Masks/4.png",
+          "preview": "B03_Validated_Masks/previews/4.png"
+        },
+        "B04_Measurements": {
+          "data": "B04_Measurements/4.json",
+          "preview": "B04_Measurements/4.png"
+        },
+        "B05_3D_Reconstruction": {
+          "model": "B05_3D_Reconstruction/models/4.glb",
+          "metadata": "B05_3D_Reconstruction/models/4.json",
+          "preview": "B05_3D_Reconstruction/previews/4.png"
+        },
+        "B06_3D_Crack_Mapping": {
+          "model": "B06_3D_Crack_Mapping/models/4.glb",
+          "data": "B06_3D_Crack_Mapping/4.json",
+          "overlay": "B06_3D_Crack_Mapping/overlays/4.png",
+          "preview": "B06_3D_Crack_Mapping/previews/4.png"
+        },
+        "B07_Conservation_Reports": {
+          "evidence": "B07_Conservation_Reports/evidence/4.json",
+          "structured_data": "B07_Conservation_Reports/structured_data/4.json",
+          "preview": "B07_Conservation_Reports/previews/4.png"
+        },
+        "B08_2D_Restoration": {
+          "candidate": "B08_2D_Restoration/candidates/4.png",
+          "preview": "B08_2D_Restoration/previews/4.png",
+          "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
+          "outside_mask_changed_pixels": 0
+        },
+        "B09_Exhibit_Preparation": {
+          "package": "B09_Exhibit_Preparation/packages/4.json",
+          "narration_en": "B09_Exhibit_Preparation/narration/4_en.wav",
+          "narration_ar": "B09_Exhibit_Preparation/narration/4_ar.wav",
+          "preview": "B09_Exhibit_Preparation/previews/4.png"
+        },
+        "B10_Hologram_Exhibition": {
+          "content": "B10_Hologram_Exhibition/content/4.json",
+          "preview": "B10_Hologram_Exhibition/previews/4.png"
+        }
+      },
+      "supported_stages": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "mapping_outcome": "Partial"
+    },
+    {
+      "case_id": "5",
+      "original_filename": "5.png",
+      "sha256": "20dc8ead40061c3cf49af9a0240f26e7b0af737813cad1693c9c7dac348d915e",
+      "artifact": {
+        "accession_number": "26.3.29",
+        "title": "Statue of Nebhepetre Mentuhotep II in the Jubilee Garment",
+        "title_ar": "تمثال للملك نب حبت رع منتوحتب الثاني في رداء اليوبيل",
+        "object_date": "ca. 2051–2000 B.C.",
+        "medium": "Sandstone, paint",
+        "dimensions": "H. 252.9 cm (99 9/16 in.); W. 47.7 cm (18 3/4 in.); D. 43.7 cm (17 3/16 in.)",
+        "period": "Middle Kingdom",
+        "dynasty": "Dynasty 11",
+        "reign": "reign of Mentuhotep II",
+        "department": "Egyptian Art",
+        "credit_line": "Rogers Fund, 1926",
+        "find_context": "From Upper Egypt, Thebes Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 544008,
+        "object_url": "https://www.metmuseum.org/art/collection/search/544008",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/DP302395.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to a 1600-px long side (Lanczos)"
+      },
+      "expected_qc": "usable_without_valid_scale",
+      "computed_qc": "usable_without_valid_scale",
+      "review_scenario": "Reviewer accepts the unedited AI proposal.",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/5.png",
+          "data": "B01_Quality_Control/5.json"
+        },
+        "B02_Crack_Segmentation": {
+          "mask": "B02_Crack_Segmentation/masks/5.png",
+          "overlay": "B02_Crack_Segmentation/overlays/5.png",
+          "confidence": "B02_Crack_Segmentation/confidence/5.png",
+          "simulated_mean_confidence": 0.699,
+          "provider": "fixture-crack-seg@1.0.0"
+        },
+        "B03_Validated_Masks": {
+          "mask": "B03_Validated_Masks/5.png",
+          "preview": "B03_Validated_Masks/previews/5.png"
+        },
+        "B04_Measurements": {
+          "data": "B04_Measurements/5.json",
+          "preview": "B04_Measurements/5.png"
+        },
+        "B05_3D_Reconstruction": {
+          "model": "B05_3D_Reconstruction/models/5.glb",
+          "metadata": "B05_3D_Reconstruction/models/5.json",
+          "preview": "B05_3D_Reconstruction/previews/5.png"
+        },
+        "B06_3D_Crack_Mapping": {
+          "model": null,
+          "data": "B06_3D_Crack_Mapping/5.json",
+          "overlay": "B06_3D_Crack_Mapping/overlays/5.png",
+          "preview": "B06_3D_Crack_Mapping/previews/5.png"
+        },
+        "B07_Conservation_Reports": {
+          "evidence": "B07_Conservation_Reports/evidence/5.json",
+          "structured_data": "B07_Conservation_Reports/structured_data/5.json",
+          "preview": "B07_Conservation_Reports/previews/5.png"
+        },
+        "B08_2D_Restoration": {
+          "candidate": "B08_2D_Restoration/candidates/5.png",
+          "preview": "B08_2D_Restoration/previews/5.png",
+          "method": "OpenCV Telea inpainting inside the B3 GF-validated mask (classical; fixture)",
+          "outside_mask_changed_pixels": 0
+        },
+        "B09_Exhibit_Preparation": {
+          "package": "B09_Exhibit_Preparation/packages/5.json",
+          "narration_en": "B09_Exhibit_Preparation/narration/5_en.wav",
+          "narration_ar": "B09_Exhibit_Preparation/narration/5_ar.wav",
+          "preview": "B09_Exhibit_Preparation/previews/5.png"
+        },
+        "B10_Hologram_Exhibition": {
+          "content": "B10_Hologram_Exhibition/content/5.json",
+          "preview": "B10_Hologram_Exhibition/previews/5.png"
+        }
+      },
+      "supported_stages": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "mapping_outcome": "Failed"
+    },
+    {
+      "case_id": "6",
+      "original_filename": "6.png",
+      "sha256": "5a22e0c798f1ecf0efb2a565a461d4af8140ff9440f1b70c553836dea4553f20",
+      "artifact": {
+        "accession_number": "2000.485",
+        "title": "Recumbent Lion",
+        "title_ar": null,
+        "object_date": "ca. 2575–2450 BCE",
+        "medium": "Granite",
+        "dimensions": "L. 201 cm (79 1/8 in); w. 73 cm (28 3/4 in); h. 87 cm (34 1/4 in)",
+        "period": "Old Kingdom",
+        "dynasty": "early dynasty 4–5",
+        "reign": "",
+        "department": "Egyptian Art",
+        "credit_line": "Purchase, Anonymous Gift, in honor of Annette de la Renta; Annette de la Renta Gift; and Anne and John V. Hansen Egyptian Purchase Fund, 2000",
+        "find_context": "From Fayum Entrance Area Egypt"
+      },
+      "source": {
+        "provider": "The Metropolitan Museum of Art Open Access",
+        "object_id": 549541,
+        "object_url": "https://www.metmuseum.org/art/collection/search/549541",
+        "image_url": "https://images.metmuseum.org/CRDImages/eg/original/DT2860.jpg",
+        "license": "CC0 1.0 (isPublicDomain=true in the Met API record)",
+        "usage": "Prototype demonstration only; photograph is not a StatueTwin inspection capture.",
+        "retrieved": "2026-12-10",
+        "processing": "Downscaled to 520 px and Gaussian-blurred (radius 4) to create a QC rejection case"
+      },
+      "expected_qc": "unusable",
+      "computed_qc": "unusable",
+      "review_scenario": "QC rejection case: the photograph was deliberately downscaled and blurred, so B1 rejects it and crack analysis cannot start.",
+      "label": "PROTOTYPE FIXTURE - simulated model output, not produced by a StatueTwin AI model",
+      "stages": {
+        "B01_Quality_Control": {
+          "preview": "B01_Quality_Control/6.png",
+          "data": "B01_Quality_Control/6.json"
+        }
+      },
+      "supported_stages": [
+        "B1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "relief_proxy_fixture",
+  "vertices": 2710,
+  "faces": 5060,
+  "source": "Displacement of the B01 photograph inside a GrabCut silhouette",
+  "is_photogrammetric": false,
+  "scale_validation": {
+    "status": "fixture",
+    "relative_scale_error_pct": null,
+    "note": "No reference distances exist for a single museum photograph."
+  },
+  "geometry_sha256": "bc06b61e611c8079d9dd8fccfa0177ad3cb9970d54109fab5435b7d4d7a90301",
+  "label": "PROTOTYPE FIXTURE - not reconstructed by StatueTwin"
+}

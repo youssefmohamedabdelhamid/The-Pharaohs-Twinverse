@@ -1,0 +1,46 @@
+{
+  "case_id": "1",
+  "artifact": {
+    "accession_number": "27.3.163",
+    "title": "Large Seated Statue of Hatshepsut",
+    "title_ar": "\u062a\u0645\u062b\u0627\u0644 \u062c\u0627\u0644\u0633 \u0643\u0628\u064a\u0631 \u0644\u0644\u0645\u0644\u0643\u0629 \u062d\u062a\u0634\u0628\u0633\u0648\u062a",
+    "object_date": "ca. 1473\u20131458 BCE",
+    "medium": "Granite",
+    "dimensions": "H. 229.9 \u00d7 W. 61 \u00d7 L. 142.2 cm (90 1/2 \u00d7 24 \u00d7 56 in.)",
+    "period": "New Kingdom",
+    "dynasty": "Dynasty 18, early",
+    "reign": "Joint reign of Hatshepsut and Thutmose III",
+    "department": "Egyptian Art",
+    "credit_line": "Rogers Fund, 1927",
+    "find_context": "From Upper Egypt, Thebes Egypt"
+  },
+  "measurement": {
+    "method": "classical-measure@1.0.0",
+    "calibrated": false,
+    "calibration_status": "NOT CALIBRATED",
+    "basis": "image-plane",
+    "crack_instances": 4,
+    "length": {
+      "value": 459.88,
+      "unit": "px"
+    },
+    "mean_width": {
+      "value": 4.1,
+      "unit": "px"
+    },
+    "max_width": {
+      "value": 7.21,
+      "unit": "px"
+    },
+    "area": {
+      "value": 1681.0,
+      "unit": "px\u00b2"
+    },
+    "affected_percent_of_image": 0.113,
+    "affected_percent_note": "Denominator is the whole image (prototype demonstration), not the statue surface.",
+    "severity": "Not Assessed"
+  },
+  "mapping_outcome": "Complete",
+  "condition_interpretation": "examination required",
+  "reason": "No verified conservation-corpus passage supports an interpretation of cause or treatment."
+}

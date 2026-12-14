@@ -1,0 +1,14 @@
+{
+  "verdict": "usable_without_valid_scale",
+  "width": 1067,
+  "height": 1600,
+  "format": "PNG",
+  "sharpness": 121.96,
+  "mean_luma": 116.11,
+  "clipped_fraction": 0.0003,
+  "scale_status": "no_valid_scale",
+  "reasons": [
+    "No calibration target detected: measurements will stay in pixels (NOT CALIBRATED)."
+  ],
+  "checker_version": "classical-qc@1.0.0"
+}

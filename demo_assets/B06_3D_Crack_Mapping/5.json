@@ -1,0 +1,14 @@
+{
+  "outcome": "Failed",
+  "mapped_fraction": 0.0,
+  "registration_residual_px": 0.64,
+  "registration_limit_px": 1.0,
+  "mapping_error_px": 2.31,
+  "mapping_error_tau_px": 1.0,
+  "crack_faces": 0,
+  "note": "Scripted failure: registration was verified (0.64 px), but the crack-projection error (2.31 px) exceeds tau = 1.0 px, so no crack layer is produced and the twin is unchanged.",
+  "label": "PROTOTYPE FIXTURE - scripted outcome; no geometric registration or projection was computed",
+  "twin_geometry_sha256": "bc06b61e611c8079d9dd8fccfa0177ad3cb9970d54109fab5435b7d4d7a90301",
+  "surface_scale": null,
+  "mapped_rows": null
+}

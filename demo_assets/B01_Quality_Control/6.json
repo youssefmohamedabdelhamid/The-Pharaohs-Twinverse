@@ -1,0 +1,15 @@
+{
+  "verdict": "unusable",
+  "width": 520,
+  "height": 314,
+  "format": "PNG",
+  "sharpness": 1.85,
+  "mean_luma": 102.64,
+  "clipped_fraction": 0.0002,
+  "scale_status": "no_valid_scale",
+  "reasons": [
+    "Resolution 520x314 px is below the minimum (1200 px long side, 640 px short side); thin cracks would vanish.",
+    "Image is blurred (sharpness 1.85 < 25.0)."
+  ],
+  "checker_version": "classical-qc@1.0.0"
+}
